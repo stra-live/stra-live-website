@@ -389,7 +389,7 @@ section.block { padding: 110px 0; position: relative; }
 
 /* footer */
 .site-footer { padding: 80px 0 36px; color: var(--muted); }
-.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; }
 .foot-grid h3 { color: var(--text); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
 .foot-grid li { margin-bottom: 10px; }
 .foot-grid a { text-decoration: none; }
@@ -464,3 +464,23 @@ section.block { padding: 110px 0; position: relative; }
 .text-link:hover { text-decoration: underline; }
 .spec-grid.two { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 700px) { .spec-grid.two { grid-template-columns: 1fr; } }
+
+/* legal pages */
+.legal-hero { padding-bottom: 32px; }
+.legal-hero .lead { font-size: 1rem; color: var(--muted); }
+.legal-body { padding: 0 0 100px; }
+.legal { max-width: 760px; color: var(--lead); font-size: 1.04rem; }
+.legal > p { margin-bottom: 16px; }
+.legal h2 { font-family: var(--font-display); color: var(--text); font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 44px 0 14px; padding-top: 28px; border-top: 1px solid var(--line-soft); }
+.legal h3 { color: var(--text); font-size: 1.08rem; margin: 22px 0 10px; }
+.legal ul { display: grid; gap: 10px; margin-bottom: 16px; }
+.legal ul li { position: relative; padding-left: 22px; }
+.legal ul li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+.legal strong { color: var(--text); }
+.legal .text-link { display: inline; }
+.legal-steps { display: grid; gap: 12px; counter-reset: ls; margin-bottom: 16px; }
+.legal-steps li { position: relative; padding: 14px 16px 14px 58px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--card); box-shadow: var(--card-shadow); }
+.legal-steps li::before { counter-increment: ls; content: counter(ls); position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 700; font-size: .9rem; }
+.legal .note { margin-top: 24px; padding: 14px 16px; border-radius: 12px; background: var(--brand-soft); color: var(--tip); font-size: .98rem; }
+@media (max-width: 1000px) { .foot-grid { grid-template-columns: 1fr 1fr 1fr; } .foot-about { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
