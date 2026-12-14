@@ -1,4 +1,4 @@
-/* Stra – 3D hero stage: a golden lotus, orbiting mandala rings, rising diya sparks and soft light rays.
+/* Stra – 3D hero stage: a golden lotus, orbiting mandala rings and rising diya sparks.
    Three.js loads from a CDN after the page. If it cannot load, or WebGL is off, the page looks the same without it. */
 const canvas = document.querySelector('.stage3d');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -141,33 +141,6 @@ function init(THREE) {
   dots.position.y = 0.2;
   lotus.add(dots);
 
-  /* ---------- light rays ---------- */
-  const beamMat = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-    uniforms: { uColor: { value: new THREE.Color(0xffb547) }, uTime: { value: 0 }, uStrength: { value: 0.28 } },
-    vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV;
-      void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0);
-        vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uColor; uniform float uTime; uniform float uStrength;
-      varying vec2 vUv; varying vec3 vN; varying vec3 vV;
-      void main(){ float along = pow(vUv.y, 1.7); float edge = pow(abs(dot(vN, vV)), 2.0);
-        float f = 0.88 + 0.12 * sin(uTime * 2.2 + vUv.y * 9.0);
-        gl_FragColor = vec4(uColor, along * edge * uStrength * f); }`,
-  });
-  const beamGeo = new THREE.ConeGeometry(2.6, 30, 48, 1, true);
-  beamGeo.translate(0, -15, 0);
-  const beams = (lite ? [{ x: 2, c: 0xffb547, p: 0 }] : [
-    { x: -9, c: 0xffb547, p: 0 }, { x: -1, c: 0xff6a20, p: 1.6 }, { x: 8, c: 0xffd9a0, p: 3.1 },
-  ]).map((d) => {
-    const m = beamMat.clone();
-    m.uniforms.uColor.value = new THREE.Color(d.c);
-    const mesh = new THREE.Mesh(beamGeo, m);
-    mesh.position.set(d.x, 12, -9);
-    mesh.userData = d;
-    scene.add(mesh);
-    return mesh;
-  });
-
   /* ---------- rising diya sparks ---------- */
   const N = lite ? (small ? 90 : 160) : (small ? 160 : 380);
   const sg = new THREE.BufferGeometry();
@@ -212,7 +185,6 @@ function init(THREE) {
     sparkMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
     sparkMat.uniforms.uLight.value = light ? 1 : 0;
     sparkMat.needsUpdate = true;
-    beams.forEach((b) => { b.material.uniforms.uStrength.value = light ? 0.0 : (lite ? 0.2 : 0.28); b.visible = !light; });
     halo.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
     halo.material.opacity = light ? 0.55 : 1;
     halo.material.needsUpdate = true;
@@ -306,12 +278,6 @@ function init(THREE) {
     });
     ringGroup.scale.setScalar(1 + progress * 0.25);
 
-    beams.forEach((b) => {
-      const d = b.userData;
-      b.rotation.z = Math.sin(t * 0.35 + d.p) * 0.32;
-      b.rotation.x = Math.cos(t * 0.27 + d.p) * 0.12;
-      b.material.uniforms.uTime.value = t;
-    });
 
     sparkMat.uniforms.uTime.value = t;
     sparkMat.uniforms.uWind.value += ((pointer.x * 0.8) - sparkMat.uniforms.uWind.value) * 0.03;
