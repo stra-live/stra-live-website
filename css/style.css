@@ -643,3 +643,9 @@ section.block { padding: 110px 0; position: relative; }
 
 /* keep 3D anchors from widening the page on phones */
 .page-hero, .hero { overflow-x: clip; }
+
+/* topics wheel: room for the nearest card, nothing clipped at the bottom */
+.topics { overflow-x: clip; overflow-y: visible; padding-bottom: 72px; }
+.ring-stage { height: 470px; }
+.ring { top: 46%; }
+@media (max-width: 700px) { .topics { padding-bottom: 40px; } .ring-stage { height: 330px; } }
