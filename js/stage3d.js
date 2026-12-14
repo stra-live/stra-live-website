@@ -243,6 +243,8 @@ function init(THREE) {
       cx = a.left + a.width / 2;
       cy = anchor.dataset.stageAnchor === 'bottom' ? a.bottom + a.height * 0.02 : a.top + a.height / 2;
       aw = a.width;
+      // the hero lotus keeps a large size even when the banner is small
+      if (anchor.dataset.stageAnchor === 'bottom') aw = Math.max(aw, Math.min(580, w * 0.9));
     }
     anchorGroup.position.set(((cx - cr.left) / w - 0.5) * worldW, -((cy - cr.top) / h - 0.5) * worldH, 0);
     baseScale = Math.max(0.55, Math.min(lite ? 1.25 : 2.0, ((aw / w) * worldW) / (anchor && anchor.dataset.stageAnchor === 'bottom' ? 4.0 : 6.2)));

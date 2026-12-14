@@ -610,3 +610,36 @@ section.block { padding: 110px 0; position: relative; }
   .hero-art { width: 100%; margin: 0; padding-bottom: 150px; align-self: auto; }
   .hero-art .banner { aspect-ratio: 16 / 11; }
 }
+
+/* hero float cards: small pills on the banner, clear of the lotus */
+.float-card { padding: 6px 14px 6px 6px; gap: 9px; border-radius: 999px; font-size: .8rem; }
+.float-card strong { font-size: .84rem; font-weight: 600; }
+.float-card small { display: none; }
+.float-card .icon-box { width: 28px; height: 28px; border-radius: 50%; }
+.float-card .icon-box svg { width: 15px; height: 15px; }
+.fc-1 { left: -26px; top: 58%; bottom: auto; }
+.fc-2 { right: -22px; top: 22px; bottom: auto; }
+.float-card.fc-1 { transform: translateZ(70px); }
+.float-card.fc-2 { transform: translateZ(100px); }
+@media (max-width: 900px) { .fc-1 { left: 10px; top: auto; bottom: 14px; } .fc-2 { right: 10px; top: 12px; } }
+
+/* topic wheel with paintings */
+.ring-stage { height: 420px; }
+.ring-card { width: 150px; padding: 6px 6px 12px; gap: 5px; margin: -112px 0 0 -75px; }
+.ring-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 22%; border-radius: 16px; margin-bottom: 6px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); background: var(--surface); }
+.ring-item.front .ring-img { box-shadow: 0 0 0 2px rgba(239,104,32,.55); }
+@media (max-width: 700px) {
+  .ring-stage { height: 340px; }
+  .ring-card { width: 124px; padding: 5px 5px 10px; gap: 4px; margin: -92px 0 0 -62px; }
+  .ring-img { border-radius: 12px; margin-bottom: 4px; }
+}
+
+/* learn page: path cards with an image on top */
+.path-card { padding-top: 0; overflow: hidden; }
+.path-img { display: block; width: calc(100% + 2 * var(--pad, 28px)); max-width: none; margin: 0 calc(-1 * var(--pad, 28px)) -22px; height: auto; aspect-ratio: 16 / 8; object-fit: cover;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.path-card .icon-box { position: relative; }
+
+/* keep 3D anchors from widening the page on phones */
+.page-hero, .hero { overflow-x: clip; }
