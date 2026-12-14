@@ -1,5 +1,30 @@
 // Stra website – small, dependency-free behaviour
 (function () {
+  // Light / dark theme: saved choice first, otherwise follow the system setting
+  var root = document.documentElement;
+  var themeBtn = document.querySelector('.theme-btn');
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  setTheme(root.getAttribute('data-theme') || 'dark');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: light)');
+    var follow = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) setTheme(e.matches ? 'light' : 'dark');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
+
   // Mobile menu
   var btn = document.querySelector('.menu-btn');
   var links = document.getElementById('nav-links');

@@ -7,7 +7,8 @@
   <meta name="description" content="Learn Sanatan Dharma on Stra: video courses and audiobooks on the Ramayana, Mahabharata, Gita and Puranas by verified Acharyas, in Hindi and English.">
   <link rel="canonical" href="https://stralive.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fdfaf7" media="(prefers-color-scheme: light)">
 
   <!-- Open Graph / social cards -->
   <meta property="og:type" content="website">
@@ -37,7 +38,7 @@
 
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w, /assets/img/hero-gita-1600.webp 1600w" imagesizes="(max-width: 900px) 100vw, 560px" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css">
-  <script>document.documentElement.classList.remove('no-js');</script>
+  <script>(function(d){d.classList.remove('no-js');var t;try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))})(document.documentElement);</script>
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -104,10 +105,13 @@
           <a href="#faq">FAQ</a>
           <a class="btn btn-primary nav-cta mobile" href="#download">Download Stra</a>
         </div>
-        <a class="btn btn-primary nav-cta desktop" href="#download">Download Stra</a>
-        <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
-          <svg><use href="/assets/icons.svg#i-menu"/></svg>
-        </button>
+        <div class="nav-actions">
+          <button class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ic-sun"><use href="/assets/icons.svg#i-sun"/></svg><svg class="ic-moon"><use href="/assets/icons.svg#i-moon"/></svg></button>
+          <a class="btn btn-primary nav-cta desktop" href="#download">Download Stra</a>
+          <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+            <svg><use href="/assets/icons.svg#i-menu"/></svg>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -241,26 +245,39 @@
     <!-- ===== How it works ===== -->
     <section class="block about" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="section-head reveal">
+        <div class="section-head center reveal">
           <span class="eyebrow">How it works</span>
           <h2 id="how-title">Start in <em>minutes.</em></h2>
+          <p>Whether you come to learn or to teach, getting started takes four simple steps.</p>
         </div>
         <div class="steps-switch" role="tablist" aria-label="Choose who you are">
           <button type="button" role="tab" id="tab-learner" aria-selected="true" aria-controls="steps-learner">I want to learn</button>
           <button type="button" role="tab" id="tab-acharya" aria-selected="false" aria-controls="steps-acharya">I want to teach</button>
         </div>
-        <ol class="steps" id="steps-learner" role="tabpanel" aria-labelledby="tab-learner">
-          <li class="step"><h3>Download Stra</h3><p>Sign in with your mobile number and a one-time code. Pick Hindi or English.</p></li>
-          <li class="step"><h3>Pick a course</h3><p>Explore by topic, read what you will learn and watch a free preview.</p></li>
-          <li class="step"><h3>Enrol</h3><p>Start free courses at once, or pay securely with UPI or card.</p></li>
-          <li class="step"><h3>Learn every day</h3><p>Watch or listen at your pace, ask doubts and keep your streak going.</p></li>
-        </ol>
-        <ol class="steps" id="steps-acharya" role="tabpanel" aria-labelledby="tab-acharya" hidden>
-          <li class="step"><h3>Join as an Acharya</h3><p>Download Stra Acharya, sign up with your mobile number and share your profile for approval.</p></li>
-          <li class="step"><h3>Verify once</h3><p>Add your bank details for KYC and record a short video KYC, right in the app or browser.</p></li>
-          <li class="step"><h3>Build your course</h3><p>Choose video course or audiobook, add chapters and lessons, a cover and your price.</p></li>
-          <li class="step"><h3>Go live and earn</h3><p>Send it for review. Once approved, learners can enrol and your earnings start to add up.</p></li>
-        </ol>
+        <div class="steps-panel" id="steps-learner" role="tabpanel" aria-labelledby="tab-learner">
+          <ol class="steps">
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg#i-phone"/></svg><b>1</b></span><div><h3>Download Stra</h3><p>Sign in with your mobile number and a one-time code. Pick Hindi or English.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg#i-eye"/></svg><b>2</b></span><div><h3>Pick a course</h3><p>Explore by topic, read what you will learn and watch a free preview.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg#i-shield"/></svg><b>3</b></span><div><h3>Enrol</h3><p>Start free courses at once, or pay securely with UPI or card.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg#i-flame"/></svg><b>4</b></span><div><h3>Learn every day</h3><p>Watch or listen at your pace, ask doubts and keep your streak going.</p></div></li>
+          </ol>
+          <div class="steps-foot">
+            <p>Browse as a guest first. Sign in only when you enrol.</p>
+            <a class="btn btn-primary" href="#download">Download Stra <svg><use href="/assets/icons.svg#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="steps-panel" id="steps-acharya" role="tabpanel" aria-labelledby="tab-acharya" hidden>
+          <ol class="steps">
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg#i-users"/></svg><b>1</b></span><div><h3>Join as an Acharya</h3><p>Download Stra Acharya, sign up with your mobile number and share your profile for approval.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg#i-shield"/></svg><b>2</b></span><div><h3>Verify once</h3><p>Add your bank details for KYC and record a short video KYC, in the app or browser.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg#i-upload"/></svg><b>3</b></span><div><h3>Build your course</h3><p>Choose video course or audiobook, add lessons, a cover and your price.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg#i-wallet"/></svg><b>4</b></span><div><h3>Go live and earn</h3><p>Send it for review. Once approved, learners can enrol and your earnings add up.</p></div></li>
+          </ol>
+          <div class="steps-foot">
+            <p>Want the full walkthrough, with file sizes and tips?</p>
+            <a class="btn btn-primary" href="/acharya/#steps">See the Acharya guide <svg><use href="/assets/icons.svg#i-arrow"/></svg></a>
+          </div>
+        </div>
       </div>
     </section>
 

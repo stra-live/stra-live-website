@@ -7,7 +7,8 @@
   <meta name="description" content="Learn the Ramayana, Mahabharata, Gita and Puranas with video courses and audiobooks by verified Acharyas. Free previews, in Hindi and English.">
   <link rel="canonical" href="https://stralive.com/learn/">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fdfaf7" media="(prefers-color-scheme: light)">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Stra">
@@ -30,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
   <link rel="stylesheet" href="/css/style.css">
-  <script>document.documentElement.classList.remove('no-js');</script>
+  <script>(function(d){d.classList.remove('no-js');var t;try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))})(document.documentElement);</script>
 
   <script type="application/ld+json">
   {
@@ -82,10 +83,13 @@
           <a href="/#faq">FAQ</a>
           <a class="btn btn-primary nav-cta mobile" href="#download">Download Stra</a>
         </div>
-        <a class="btn btn-primary nav-cta desktop" href="#download">Download Stra</a>
-        <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
-          <svg><use href="/assets/icons.svg#i-menu"/></svg>
-        </button>
+        <div class="nav-actions">
+          <button class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ic-sun"><use href="/assets/icons.svg#i-sun"/></svg><svg class="ic-moon"><use href="/assets/icons.svg#i-moon"/></svg></button>
+          <a class="btn btn-primary nav-cta desktop" href="#download">Download Stra</a>
+          <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+            <svg><use href="/assets/icons.svg#i-menu"/></svg>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
