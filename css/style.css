@@ -626,7 +626,7 @@ section.block { padding: 110px 0; position: relative; }
 /* topic wheel with paintings */
 .ring-stage { height: 420px; }
 .ring-card { width: 150px; padding: 6px 6px 12px; gap: 5px; margin: -112px 0 0 -75px; }
-.ring-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 22%; border-radius: 16px; margin-bottom: 6px; pointer-events: none;
+.ring-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 50%; border-radius: 16px; margin-bottom: 6px; pointer-events: none;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); background: var(--surface); }
 .ring-item.front .ring-img { box-shadow: 0 0 0 2px rgba(239,104,32,.55); }
 @media (max-width: 700px) {
@@ -637,8 +637,8 @@ section.block { padding: 110px 0; position: relative; }
 
 /* learn page: path cards with an image on top */
 .path-card { padding-top: 0; overflow: hidden; }
-.path-img { display: block; width: calc(100% + 2 * var(--pad, 28px)); max-width: none; margin: 0 calc(-1 * var(--pad, 28px)) -22px; height: auto; aspect-ratio: 16 / 8; object-fit: cover;
-  -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.path-img { display: block; width: calc(100% + 2 * var(--pad, 28px)); max-width: none; margin: 0 calc(-1 * var(--pad, 28px)) -22px; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
 .path-card .icon-box { position: relative; }
 
 /* keep 3D anchors from widening the page on phones */
