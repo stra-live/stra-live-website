@@ -580,7 +580,7 @@ section.block { padding: 110px 0; position: relative; }
 /* spinning logo coin */
 .coin { width: 84px; height: 84px; perspective: 600px; margin-bottom: 22px; }
 .coin-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: coin 6s linear infinite; }
-.coin-face { position: absolute; inset: 0; border-radius: 50%; backface-visibility: hidden; background: #fff url("../assets/img/logo.png") center / 82% no-repeat;
+.coin-face { position: absolute; inset: 0; border-radius: 50%; backface-visibility: hidden; background: #fff url("../assets/img/logo-256.png") center / 82% no-repeat;
   box-shadow: inset 0 0 0 4px rgba(255,255,255,.85), 0 18px 30px -12px rgba(0,0,0,.45); }
 .coin-face.back { transform: rotateY(180deg); }
 .coin-inner::before { content: ""; position: absolute; inset: 0; border-radius: 50%; transform: translateZ(-3px); background: #a83a0a; }
@@ -599,4 +599,14 @@ section.block { padding: 110px 0; position: relative; }
   html { scroll-behavior: auto; }
   .hero-art .banner, .float-card, .coin-inner { animation: none; }
   .rot-cube { transition: none; }
+}
+
+/* hero: smaller banner so the lotus beneath it stays in view */
+.hero-art { width: min(100%, 420px); margin-left: auto; margin-right: 40px; padding-bottom: 220px; align-self: start; margin-top: 8px; }
+.hero-art .banner { aspect-ratio: 1 / 1.04; }
+.hero { padding-bottom: 24px; }
+@media (max-height: 820px) and (min-width: 901px) { .hero-art { width: min(100%, 340px); padding-bottom: 190px; margin-right: 70px; } .hero { padding-top: 48px; } }
+@media (max-width: 900px) {
+  .hero-art { width: 100%; margin: 0; padding-bottom: 150px; align-self: auto; }
+  .hero-art .banner { aspect-ratio: 16 / 11; }
 }

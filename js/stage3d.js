@@ -245,7 +245,7 @@ function init(THREE) {
       aw = a.width;
     }
     anchorGroup.position.set(((cx - cr.left) / w - 0.5) * worldW, -((cy - cr.top) / h - 0.5) * worldH, 0);
-    baseScale = Math.max(0.55, Math.min(lite ? 1.25 : 2.0, ((aw / w) * worldW) / (anchor && anchor.dataset.stageAnchor === 'bottom' ? 4.6 : 6.2)));
+    baseScale = Math.max(0.55, Math.min(lite ? 1.25 : 2.0, ((aw / w) * worldW) / (anchor && anchor.dataset.stageAnchor === 'bottom' ? 4.0 : 6.2)));
     anchorGroup.scale.setScalar(baseScale);
     void r;
   }
