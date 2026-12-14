@@ -34,6 +34,7 @@
   <!-- Fonts: one display serif for headings only; body uses the system font like the apps -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
 
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w, /assets/img/hero-gita-1600.webp 1600w" imagesizes="(max-width: 900px) 100vw, 560px" fetchpriority="high">
@@ -119,10 +120,15 @@
   <main id="main">
     <!-- ===== Hero ===== -->
     <section class="hero" aria-labelledby="hero-title">
+      <canvas class="stage3d" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">Courses · Audiobooks · Acharyas</span>
           <h1 id="hero-title">Learn Sanatan Dharma from <em>real Acharyas.</em></h1>
+          <p class="hero-rotator"><span>Explore</span>
+            <span class="rotator" aria-hidden="true"><span class="rot-cube"><span class="rot-face">Bhagavad Gita</span><span class="rot-face">Ramayana</span><span class="rot-face">Mahabharata</span><span class="rot-face">Shiv Purana</span></span></span>
+            <span class="sr-only">the Bhagavad Gita, Ramayana, Mahabharata and Shiv Purana</span>
+          </p>
           <p class="lead">Video courses and audiobooks on the Ramayana, Mahabharata, Bhagavad Gita, Puranas and more. Learn at your own pace, ask your Acharya when you are stuck, and build a little practice every day.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#download">Download Stra <svg><use href="/assets/icons.svg#i-arrow"/></svg></a>
@@ -134,32 +140,50 @@
             <li><svg><use href="/assets/icons.svg#i-eye"/></svg>Free previews</li>
           </ul>
         </div>
-        <div class="hero-art">
-          <div class="banner">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w, /assets/img/hero-gita-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 560px">
-              <img src="/assets/img/hero-gita.jpg" width="1600" height="900" fetchpriority="high"
-                   alt="Krishna guiding Arjuna on the chariot at Kurukshetra, in white line art on saffron">
-            </picture>
-          </div>
-          <div class="float-card fc-1">
-            <span class="icon-box"><svg><use href="/assets/icons.svg#i-flame"/></svg></span>
-            <span><strong>Daily streak</strong><small>Learn a little, every day</small></span>
-          </div>
-          <div class="float-card fc-2">
-            <span class="icon-box"><svg><use href="/assets/icons.svg#i-chat"/></svg></span>
-            <span><strong>Ask a doubt</strong><small>Your Acharya replies</small></span>
+        <div class="hero-art" data-stage-anchor="bottom">
+          <div class="hero-3d">
+            <div class="banner">
+              <picture>
+                <source type="image/webp" srcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w, /assets/img/hero-gita-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 560px">
+                <img src="/assets/img/hero-gita.jpg" width="1600" height="900" fetchpriority="high"
+                     alt="Krishna guiding Arjuna on the chariot at Kurukshetra, in white line art on saffron">
+              </picture>
+            </div>
+            <div class="float-card fc-1">
+              <span class="icon-box"><svg><use href="/assets/icons.svg#i-flame"/></svg></span>
+              <span><strong>Daily streak</strong><small>Learn a little, every day</small></span>
+            </div>
+            <div class="float-card fc-2">
+              <span class="icon-box"><svg><use href="/assets/icons.svg#i-chat"/></svg></span>
+              <span><strong>Ask a doubt</strong><small>Your Acharya replies</small></span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Topics strip ===== -->
-    <section class="topics" aria-label="Topics you can learn">
-      <p class="topics-label">Explore the traditions</p>
-      <div class="marquee">
-        <span class="pill">Ramayana</span><span class="pill">Mahabharata</span><span class="pill">Bhagavad Gita</span><span class="pill">Shiv Purana</span><span class="pill">Skanda Purana</span><span class="pill">Lord Vishnu</span><span class="pill">Hanuman</span><span class="pill">Ganesha</span><span class="pill">Radha Krishna</span><span class="pill">Festivals &amp; observances</span><span class="pill">Rashmirathi</span><span class="pill">Traditions &amp; Sampradaya</span>
-        <span aria-hidden="true" style="display:contents"><span class="pill">Ramayana</span><span class="pill">Mahabharata</span><span class="pill">Bhagavad Gita</span><span class="pill">Shiv Purana</span><span class="pill">Skanda Purana</span><span class="pill">Lord Vishnu</span><span class="pill">Hanuman</span><span class="pill">Ganesha</span><span class="pill">Radha Krishna</span><span class="pill">Festivals &amp; observances</span><span class="pill">Rashmirathi</span><span class="pill">Traditions &amp; Sampradaya</span></span>
+    <!-- ===== Topics wheel ===== -->
+    <section class="topics" aria-labelledby="topics-title">
+      <div class="wrap section-head center reveal">
+        <span class="eyebrow">Explore the traditions</span>
+        <h2 id="topics-title">Stories, scriptures and <em>sacred wisdom.</em></h2>
+        <p>Deities, scriptures, festivals and traditions, all in one place. Drag the wheel to explore.</p>
+      </div>
+      <div class="ring-stage" data-ring>
+        <ul class="ring" aria-label="Topics you can learn on Stra">
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-book"/></svg></span><b>Ramayana</b><small>Scripture</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-book"/></svg></span><b>Mahabharata</b><small>Scripture</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-book"/></svg></span><b>Bhagavad Gita</b><small>Scripture</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-book"/></svg></span><b>Shiv Purana</b><small>Purana</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-book"/></svg></span><b>Skanda Purana</b><small>Purana</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-flame"/></svg></span><b>Lord Vishnu</b><small>Deity</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-flame"/></svg></span><b>Hanuman</b><small>Deity</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-flame"/></svg></span><b>Ganesha</b><small>Deity</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-flame"/></svg></span><b>Radha Krishna</b><small>Deity</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-sparkle"/></svg></span><b>Festivals</b><small>Observance</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-book"/></svg></span><b>Rashmirathi</b><small>Literature</small></span></li>
+          <li class="ring-item"><span class="ring-card"><span class="icon-box"><svg><use href="/assets/icons.svg#i-users"/></svg></span><b>Sampradaya</b><small>Tradition</small></span></li>
+        </ul>
       </div>
     </section>
 
@@ -284,7 +308,8 @@
     <!-- ===== Streak ===== -->
     <section class="block" aria-labelledby="streak-title">
       <div class="wrap split">
-        <div class="phone reveal" aria-hidden="true">
+        <div class="phone-stage reveal" aria-hidden="true">
+        <div class="phone" data-scroll3d>
           <div class="screen">
             <h4>Your streak</h4>
             <div class="app-card">
@@ -302,6 +327,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
         <div>
           <div class="section-head reveal" style="margin-bottom:24px">
@@ -360,6 +386,7 @@
       <div class="wrap">
         <div class="cta-band reveal">
           <div>
+            <div class="coin" aria-hidden="true"><div class="coin-inner"><span class="coin-face"></span><span class="coin-face back"></span></div></div>
             <h2 id="download-title">Begin your next lesson today.</h2>
             <p>Download Stra to learn, or Stra Acharya to teach. Free to start, on Android and iOS.</p>
           </div>
@@ -402,14 +429,6 @@
           </ul>
         </div>
         <div>
-          <h3>Company</h3>
-          <ul>
-            <!-- TODO: add Contact email, Privacy policy, Terms, Refund policy and Delete account pages -->
-            <li><a href="#about">About Stra</a></li>
-            <li><a href="#faq">Help</a></li>
-          </ul>
-        </div>
-        <div>
           <h3>Legal</h3>
           <ul>
             <li><a href="/privacy/">Privacy Policy</a></li>
@@ -427,5 +446,6 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script type="module" src="/js/stage3d.js"></script>
 </body>
 </html>

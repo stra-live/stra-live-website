@@ -15,11 +15,13 @@
   <meta property="og:description" content="The terms for using Stra: accounts, purchases, course content, Acharya responsibilities and acceptable use.">
   <meta property="og:url" content="https://stralive.com/terms/">
   <meta property="og:image" content="https://stralive.com/assets/img/og-stra.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
   <link rel="stylesheet" href="/css/style.css">
   <script>(function(d){d.classList.remove('no-js');var t;try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))})(document.documentElement);</script>
@@ -67,6 +69,8 @@
   <main id="main">
     <!-- TODO: legal text is a draft based on how the apps work today. It must be reviewed and approved by the Stra team before launch. -->
     <section class="page-hero legal-hero" aria-labelledby="page-title">
+      <canvas class="stage3d" data-scene="lite" aria-hidden="true"></canvas>
+      <div class="stage-anchor" data-stage-anchor aria-hidden="true"></div>
       <div class="wrap">
         <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Terms of Use</li></ol>
         <h1 id="page-title">Terms of Use</h1>
@@ -158,13 +162,6 @@
           </ul>
         </div>
         <div>
-          <h3>Company</h3>
-          <ul>
-            <li><a href="/#about">About Stra</a></li>
-            <li><a href="/#faq">Help</a></li>
-          </ul>
-        </div>
-        <div>
           <h3>Legal</h3>
           <ul>
             <li><a href="/privacy/">Privacy Policy</a></li>
@@ -182,5 +179,6 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script type="module" src="/js/stage3d.js"></script>
 </body>
 </html>

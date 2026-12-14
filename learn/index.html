@@ -29,6 +29,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
   <link rel="stylesheet" href="/css/style.css">
   <script>(function(d){d.classList.remove('no-js');var t;try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))})(document.documentElement);</script>
@@ -96,6 +97,8 @@
 
   <main id="main">
     <section class="page-hero" aria-labelledby="page-title">
+      <canvas class="stage3d" data-scene="lite" aria-hidden="true"></canvas>
+      <div class="stage-anchor" data-stage-anchor aria-hidden="true"></div>
       <div class="wrap">
         <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">For learners</li></ol>
         <span class="eyebrow">Stra for learners</span>
@@ -173,7 +176,7 @@
             <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg#i-shield"/></svg></span><div><h3>Secure payments</h3><p>Pay with UPI or a card through a secure checkout. Your courses stay in your account.</p></div></li>
           </ul>
         </div>
-        <div class="phone reveal" aria-hidden="true">
+        <div class="phone-stage reveal" aria-hidden="true"><div class="phone" data-scroll3d>
           <div class="screen" style="padding:0;overflow:hidden">
             <picture>
               <source type="image/webp" srcset="/assets/img/hero-gita-640.webp">
@@ -191,6 +194,7 @@
               <span class="btn btn-primary" style="width:100%;min-height:46px">Enrol</span>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -259,13 +263,6 @@
           </ul>
         </div>
         <div>
-          <h3>Company</h3>
-          <ul>
-            <li><a href="/#about">About Stra</a></li>
-            <li><a href="/#faq">Help</a></li>
-          </ul>
-        </div>
-        <div>
           <h3>Legal</h3>
           <ul>
             <li><a href="/privacy/">Privacy Policy</a></li>
@@ -283,5 +280,6 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script type="module" src="/js/stage3d.js"></script>
 </body>
 </html>
