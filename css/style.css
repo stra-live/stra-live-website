@@ -959,3 +959,5 @@ main > section { overflow-x: clip; }
 .hero .stage3d { height: calc(100% + 420px);
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%); }
+/* the screens row scrolls only left and right; up and down always moves the page */
+.shots { overflow-y: hidden; overscroll-behavior-x: contain; }
