@@ -1,16 +1,25 @@
 // Stra website – small, dependency-free behaviour (theme, menu, tabs, 3D effects)
 (function () {
   var root = document.documentElement;
+  var hi = root.lang === 'hi';
+  function L(en, h) { return hi ? h : en; }
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (reduced) root.classList.add('reduce-motion');
+
+  /* ---------- Language: remember the visitor's choice, like the theme ---------- */
+  document.querySelectorAll('.lang-btn').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('lang', a.getAttribute('hreflang')); } catch (e) {}
+    });
+  });
 
   /* ---------- Light / dark theme: saved choice first, otherwise the system setting ---------- */
   var themeBtn = document.querySelector('.theme-btn');
   var metas = document.querySelectorAll('meta[name="theme-color"]');
   function setTheme(t) {
     root.setAttribute('data-theme', t);
-    if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? L('Switch to light theme', 'लाइट थीम पर जाएँ') : L('Switch to dark theme', 'डार्क थीम पर जाएँ'));
     metas.forEach(function (m) { m.setAttribute('content', t === 'dark' ? '#000000' : '#fdfaf7'); });
   }
   setTheme(root.getAttribute('data-theme') || 'dark');
@@ -38,14 +47,14 @@
     if (!links || !links.classList.contains('open')) return;
     links.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-label', 'Open menu');
+    btn.setAttribute('aria-label', L('Open menu', 'मेन्यू खोलें'));
   }
   if (btn && links) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var open = links.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      btn.setAttribute('aria-label', open ? L('Close menu', 'मेन्यू बंद करें') : L('Open menu', 'मेन्यू खोलें'));
     });
     links.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
     document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) closeMenu(); });

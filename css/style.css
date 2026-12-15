@@ -649,3 +649,30 @@ section.block { padding: 110px 0; position: relative; }
 .ring-stage { height: 470px; }
 .ring { top: 46%; }
 @media (max-width: 700px) { .topics { padding-bottom: 40px; } .ring-stage { height: 330px; } }
+
+/* language switch, next to the theme button */
+.lang-btn { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--field); color: var(--text); font: 600 .95rem/1 var(--font); text-decoration: none; flex: none; }
+.lang-btn:hover { border-color: var(--brand-2); color: var(--brand-2); }
+.lang-btn[lang="hi"] .lang-label { font-family: "Noto Sans Devanagari", var(--font); font-size: 1.02rem; }
+
+/* Hindi pages: Devanagari fonts, no fake italics, roomier lines */
+:root:lang(hi) { --font: "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-display: "Tiro Devanagari Hindi", "Fraunces", Georgia, serif; }
+:lang(hi) body { line-height: 1.75; }
+:lang(hi) .hero h1, :lang(hi) .page-hero h1, :lang(hi) .section-head h2, :lang(hi) .cta-band h2 { line-height: 1.3; }
+:lang(hi) .hero h1 em, :lang(hi) .page-hero h1 em, :lang(hi) .section-head h2 em, :lang(hi) em { font-style: normal; }
+:lang(hi) .eyebrow, :lang(hi) .ring-card small, :lang(hi) .store small { letter-spacing: 0; text-transform: none; }
+
+/* keep the top menu on one line on mid-size screens (both languages) */
+.nav-links a, .nav-cta { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 10px 9px; font-size: .9rem; }
+  .nav-actions { gap: 8px; }
+  .nav-cta.desktop { padding-left: 16px; padding-right: 16px; }
+}
+@media (min-width: 901px) and (max-width: 1040px) {
+  .brand span { display: none; }
+  .nav-links a { padding: 10px 7px; font-size: .86rem; }
+}

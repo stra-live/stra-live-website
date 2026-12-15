@@ -36,6 +36,21 @@ site.webmanifest  App name and icon for browsers
 .htaccess         HTTPS + non-www redirect, caching, 404 (Hostinger)
 ```
 
+## Hindi version
+
+Every page has a Hindi copy under `/hi/` (for example `/learn/` and `/hi/learn/`).
+The EN / हिं button in the header switches between them and the choice is remembered.
+
+The Hindi pages are generated. Do not edit files in `hi/` by hand:
+
+1. Change the English page.
+2. Add the Hindi for any new or changed text to `tools/hi.json`.
+3. Run `python tools/i18n.py build`. It lists any text that has no Hindi yet.
+4. Run `python tools/i18n.py check`. It must print "ok, no English left".
+
+Each new page also needs its pair of `hreflang` links, an entry in `PAGES` in
+`tools/i18n.py`, and both URLs in `sitemap.xml`.
+
 ## SEO checklist for every new page
 
 - Unique `<title>` (under ~60 characters) and `<meta name="description">` (under ~155)

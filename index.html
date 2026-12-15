@@ -6,6 +6,9 @@
   <title>Stra – Learn Sanatan Dharma from Real Acharyas</title>
   <meta name="description" content="Learn Sanatan Dharma on Stra: video courses and audiobooks on the Ramayana, Mahabharata, Gita and Puranas by verified Acharyas, in Hindi and English.">
   <link rel="canonical" href="https://stralive.com/">
+  <link rel="alternate" hreflang="en" href="https://stralive.com/">
+  <link rel="alternate" hreflang="hi" href="https://stralive.com/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://stralive.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#fdfaf7" media="(prefers-color-scheme: light)">
@@ -39,7 +42,7 @@
 
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w, /assets/img/hero-gita-1600.webp 1600w" imagesizes="(max-width: 900px) 100vw, 460px" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css">
-  <script>(function(d){d.classList.remove('no-js');var t;try{t=localStorage.getItem('theme')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))})(document.documentElement);</script>
+  <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.hash)}}})(document.documentElement);</script>
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -107,6 +110,7 @@
           <a class="btn btn-primary nav-cta mobile" href="#download">Download Stra</a>
         </div>
         <div class="nav-actions">
+          <a class="lang-btn" href="/hi/" hreflang="hi" lang="hi" aria-label="हिन्दी में पढ़ें" title="हिन्दी में पढ़ें"><span class="lang-label">हिं</span></a>
           <button class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ic-sun"><use href="/assets/icons.svg#i-sun"/></svg><svg class="ic-moon"><use href="/assets/icons.svg#i-moon"/></svg></button>
           <a class="btn btn-primary nav-cta desktop" href="#download">Download Stra</a>
           <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
