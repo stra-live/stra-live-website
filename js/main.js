@@ -267,7 +267,7 @@
 
   /* ---------- 3D tilt cards with depth and glare ---------- */
   if (finePointer && !reduced) {
-    document.querySelectorAll('.feature, .audience, .spec, .vm-card, .earn-card, .tl-item, .ring-card').forEach(function (el) {
+    document.querySelectorAll('.feature, .audience, .spec, .vm-card, .earn-card, .tl-item, .ring-card, .pcard').forEach(function (el) {
       if (!el.classList.contains('ring-card')) el.classList.add('tilt');
       var max = el.classList.contains('audience') || el.classList.contains('tl-item') ? 6 : 10;
       el.addEventListener('pointermove', function (e) {

@@ -79,6 +79,10 @@
   [
    "<span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>",
    "<span>र</span><span>सो</span><span>मं</span><span>बु</span><span>गु</span><span>शु</span><span>श</span>"
+  ],
+  [
+   "The people <em>behind Stra.</em>",
+   "Stra के <em>पीछे के लोग।</em>"
   ]
  ],
  "text": {
@@ -652,7 +656,16 @@
   "Search": "खोजें",
   "Progress": "प्रगति",
   "Streak": "स्ट्रीक",
-  "Profile": "प्रोफ़ाइल"
+  "Profile": "प्रोफ़ाइल",
+  "Founding team": "संस्थापक टीम",
+  "Stra is built by a small team that takes it from the first idea to the app in your hands: product, engineering and testing.": "Stra को एक छोटी टीम बनाती है, जो पहले विचार से लेकर आपके हाथ में ऐप तक सब संभालती है: प्रोडक्ट, इंजीनियरिंग और टेस्टिंग।",
+  "Founder": "संस्थापक",
+  "Co-founder": "सह-संस्थापक",
+  "QA Tester": "QA टेस्टर",
+  "Team": "टीम",
+  "Backend &amp; DevOps Engineer": "बैकएंड और डेवऑप्स इंजीनियर",
+  "Mobile App &amp; DevOps Engineer": "मोबाइल ऐप और डेवऑप्स इंजीनियर",
+  "Frontend Developer &amp; QA Tester": "फ्रंटएंड डेवलपर और QA टेस्टर"
  },
  "keep": [
   "Ramapanchayan, Raja Ravi Varma (Lithograph)",
@@ -681,6 +694,22 @@
   "Space",
   "Esc",
   "&lsaquo;",
-  "&rsaquo;"
+  "&rsaquo;",
+  "Pranav Prattap Singh",
+  "Shubham Mukharjee",
+  "Harshith Kothamashu",
+  "Utkarsh Kumar Verma",
+  "Akhand Pratap Singh",
+  "Ayush Kumar Srivastava",
+  "Pranav",
+  "Shubham",
+  "Harshith",
+  "Utkarsh",
+  "Akhand",
+  "Ayush",
+  "PS",
+  "SM",
+  "HK",
+  "AS"
  ]
 }
