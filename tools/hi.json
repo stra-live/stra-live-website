@@ -130,7 +130,6 @@
   "Explore the traditions": "परंपराओं को जानिए",
   "Stories, scriptures and": "कहानियाँ, ग्रंथ और",
   "sacred wisdom.": "धर्म का ज्ञान।",
-  "Deities, scriptures, festivals and traditions, all in one place. Drag the wheel to explore.": "भगवान, ग्रंथ, त्योहार और परंपराएँ, सब एक ही जगह। देखने के लिए पहिए को घुमाइए।",
   "Topics you can learn on Stra": "Stra पर सीखने के विषय",
   "Rama, Sita, Lakshmana and Hanuman, painting by Raja Ravi Varma": "श्रीराम, सीता, लक्ष्मण और हनुमान, राजा रवि वर्मा की पेंटिंग",
   "Scripture": "ग्रंथ",
@@ -603,7 +602,9 @@
   "hides decoration such as the 3D lotus, floating labels and glows, so only the content is left.": "3D कमल, तैरते लेबल और चमक जैसी सजावट छिप जाती है, और सिर्फ़ ज़रूरी कंटेंट दिखता है।",
   "There are no videos or sounds that play on their own, no pop-ups and no time limits. This website has no forms to fill in.": "यहाँ कोई वीडियो या आवाज़ अपने-आप नहीं चलती, कोई पॉप-अप नहीं आता और कोई टाइम लिमिट नहीं है। इस वेबसाइट पर कोई फ़ॉर्म भी नहीं भरना होता।",
   "The menu is in the same place on every page, and every page follows the same simple order: a heading, a short summary, then the details.": "मेन्यू हर पेज पर एक ही जगह है, और हर पेज एक ही आसान क्रम में है: पहले हेडिंग, फिर छोटा-सा सार, फिर पूरी जानकारी।",
-  "We write in short, simple sentences and explain each step one at a time.": "हम छोटे और आसान वाक्यों में लिखते हैं, और हर स्टेप एक-एक करके समझाते हैं।"
+  "We write in short, simple sentences and explain each step one at a time.": "हम छोटे और आसान वाक्यों में लिखते हैं, और हर स्टेप एक-एक करके समझाते हैं।",
+  "Deities, scriptures, festivals and traditions, all in one place.": "भगवान, ग्रंथ, त्योहार और परंपराएँ, सब एक ही जगह।",
+  "Drag the wheel to explore.": "देखने के लिए पहिए को घुमाइए।"
  },
  "keep": [
   "Ramapanchayan, Raja Ravi Varma (Lithograph)",

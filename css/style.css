@@ -130,6 +130,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
   border: 1px solid var(--line); border-radius: var(--radius-pill);
   background: var(--pill-bg); color: var(--text); font-size: .95rem;
+  line-height: 1.4; white-space: nowrap; /* same height for every pill, in English and Hindi */
 }
 .icon-box {
   width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
@@ -240,7 +241,10 @@ section.block { padding: 110px 0; position: relative; }
 .audience {
   position: relative; padding: 40px; border-radius: 28px;
   border: 1px solid var(--line); background: var(--card-2); box-shadow: var(--card-shadow);
+  /* column layout so both cards keep their button on the same line at the bottom */
+  display: flex; flex-direction: column; align-items: flex-start;
 }
+.audience > .checks { align-self: stretch; margin-bottom: 26px; }
 .audience.acharya { background: linear-gradient(135deg, #c4500f 0%, #8f3208 100%); border-color: transparent; color: #fff; box-shadow: none; }
 .audience .tag { display: inline-block; padding: 6px 14px; border-radius: var(--radius-pill); background: var(--brand-soft); color: var(--brand-2); font-size: .82rem; font-weight: 600; }
 .audience.acharya .tag { background: rgba(0,0,0,.22); color: #fff; }
@@ -251,7 +255,7 @@ section.block { padding: 110px 0; position: relative; }
 .audience.acharya .checks li { border-color: rgba(255,255,255,.2); }
 .checks svg { width: 20px; height: 20px; flex: none; margin-top: 3px; color: var(--brand-2); }
 .audience.acharya .checks svg { color: #fff; }
-.audience .btn { margin-top: 26px; }
+.audience .btn { margin-top: auto; }
 .audience.acharya .btn-primary { background: #000; box-shadow: none; }
 .audience.acharya .btn-primary:hover { background: #1d1d1f; }
 @media (max-width: 860px) { .audience-grid { grid-template-columns: 1fr; } .audience { padding: 30px 24px; } }
@@ -274,7 +278,7 @@ section.block { padding: 110px 0; position: relative; }
 }
 .step-dot svg { width: 26px; height: 26px; }
 .step-dot b {
-  position: absolute; top: -4px; right: -6px; display: grid; place-items: center; width: 26px; height: 26px;
+  position: absolute; top: -4px; right: -6px; display: grid; place-items: center; width: 1.65rem; height: 1.65rem; line-height: 1; letter-spacing: 0;
   border-radius: 50%; background: var(--btn); color: #fff; font-size: .8rem; font-weight: 700; border: 3px solid var(--card);
 }
 .step h3 { font-size: 1.15rem; margin-bottom: 8px; }
@@ -315,7 +319,7 @@ section.block { padding: 110px 0; position: relative; }
 .phone {
   --text: #f5f5f7; --muted: #a1a1a6; --dim: #86868b; --brand-2: #f38744; --brand-soft: #3d2214; --line: #38383a; --line-soft: #2a2a2c;
   --card: #1d1d1f; --card-2: #161415; --field: #111112; --hover: #1a1a1c; --pill-bg: rgba(29,29,31,.6); color: var(--text);
-  width: min(340px, 100%); margin-inline: auto; padding: 14px; border-radius: 44px;
+  width: min(21.25rem, 100%); margin-inline: auto; padding: 14px; border-radius: 44px;
   background: #0a0a0a; border: 1px solid #2c2c2e; box-shadow: 0 50px 90px -40px rgba(239,104,32,.6);
 }
 .screen { border-radius: 32px; background: radial-gradient(120% 60% at 50% 0%, #2a1408, #0c0b0b 60%); padding: 26px 18px; min-height: 560px; }
@@ -327,7 +331,7 @@ section.block { padding: 110px 0; position: relative; }
 .app-card p { color: var(--muted); font-size: .88rem; margin-top: 6px; }
 .bar { height: 8px; border-radius: 8px; background: #2c2523; margin: 14px 0 8px; overflow: hidden; }
 .bar i { display: block; height: 100%; width: 72%; background: var(--brand); border-radius: 8px; }
-.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: .8rem; color: var(--muted); }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; font-size: min(.8rem, 4vw); color: var(--muted); }
 .cal span { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; }
 .cal .on { background: var(--btn); color: #fff; font-weight: 600; }
 .cal .today { outline: 2px solid var(--brand-2); color: var(--text); }
@@ -505,14 +509,16 @@ section.block { padding: 110px 0; position: relative; }
 
 /* rotating topic cube */
 .hero-rotator { display: flex; align-items: center; gap: 14px; margin: -4px 0 24px; color: var(--muted); font-weight: 600; font-size: 1.1rem; }
-.rotator { display: inline-block; height: 2.2em; perspective: 600px; }
-.rot-cube { position: relative; display: inline-block; height: 100%; min-width: 12ch; transform-style: preserve-3d; transform: translateZ(-1.1em) rotateX(var(--rot, 0deg)); transition: transform .9s cubic-bezier(.65,0,.35,1); }
-.rot-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 14px; border-radius: 10px; white-space: nowrap;
+/* all four words sit in one grid cell, so the box is always as wide as the longest word (English or Hindi)
+   and keeps the same size while it turns; half the height is used for the 3D depth, in rem so faces line up */
+.rotator { display: inline-block; height: 2.6rem; perspective: 600px; }
+.rot-cube { position: relative; display: inline-grid; height: 100%; transform-style: preserve-3d; transform: translateZ(-1.3rem) rotateX(var(--rot, 0deg)); transition: transform .9s cubic-bezier(.65,0,.35,1); }
+.rot-face { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 10px; white-space: nowrap; line-height: 1;
   background: var(--brand-soft); color: var(--brand-2); border: 1px solid rgba(239,104,32,.35); backface-visibility: hidden; font-family: var(--font-display); font-size: 1.2rem; }
-.rot-face:nth-child(1) { transform: rotateX(0deg) translateZ(1.1em); }
-.rot-face:nth-child(2) { transform: rotateX(-90deg) translateZ(1.1em); }
-.rot-face:nth-child(3) { transform: rotateX(-180deg) translateZ(1.1em); }
-.rot-face:nth-child(4) { transform: rotateX(-270deg) translateZ(1.1em); }
+.rot-face:nth-child(1) { transform: rotateX(0deg) translateZ(1.3rem); }
+.rot-face:nth-child(2) { transform: rotateX(-90deg) translateZ(1.3rem); }
+.rot-face:nth-child(3) { transform: rotateX(-180deg) translateZ(1.3rem); }
+.rot-face:nth-child(4) { transform: rotateX(-270deg) translateZ(1.3rem); }
 
 /* hero art in 3D */
 .hero-art { perspective: 1300px; }
@@ -801,3 +807,12 @@ html.nav-compact .nav .nav-cta.desktop, html.nav-compact .nav-pill { display: no
 html.nav-compact .nav-links .nav-cta.mobile { display: inline-flex; }
 html.nav-compact .a11y { position: static; }
 html.nav-compact .a11y-panel { top: calc(100% + 8px); }
+
+/* the wheel becomes a plain grid when motion is off, so the drag hint is not shown */
+.reduce-motion .wheel-hint { display: none; }
+
+/* 3D tilted mockups may poke a few px past the screen edge on small phones: clip each section sideways only */
+main > section { overflow-x: clip; }
+/* the app mockup keeps normal letter spacing in readable mode, so its small calendar still fits */
+.a11y-readable .phone * { letter-spacing: 0; word-spacing: normal; }
+.cal span { line-height: 1; }
