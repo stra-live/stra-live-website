@@ -333,7 +333,7 @@
     floor.className = 'ring-floor';
     floor.setAttribute('aria-hidden', 'true');
     stage.insertBefore(floor, stage.firstChild);
-    var angle = 0, vel = 0.0022, dragging = false, lastX = 0, ringVisible = true, R = 420, Rx = 420, lift = 70;
+    var angle = 0, vel = 0.0022, dragging = false, lastX = 0, ringVisible = true, R = 420, Rx = 420, lift = 70, narrow = false;
     var target = null, paused = false;
     // keyboard: focus the wheel and turn it with the arrow keys; it also holds still while hovered or focused
     stage.tabIndex = 0;
@@ -352,8 +352,11 @@
     var sizeRing = function () {
       var w = stage.clientWidth;
       R = Math.max(170, Math.min(470, w * 0.36));
-      Rx = w < 700 ? w * 0.56 : R;
-      lift = w < 700 ? 46 : 70;
+      narrow = w < 700;
+      // the side spread is set from the card size, not the screen, so the front card and its
+      // neighbours always stand apart with clear space; on phones the rest sit off to the sides
+      Rx = narrow ? 340 : Math.max(R, 440);
+      lift = narrow ? 46 : 70;
     };
     sizeRing();
     window.addEventListener('resize', sizeRing);
@@ -387,7 +390,8 @@
         var y = -lift * (1 - depth) + 10;
         var face = Math.atan2(Math.sin(a), Math.cos(a)) * 0.4; // keep cards facing the viewer, never mirrored
         li.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + face.toFixed(3) + 'rad)';
-        li.style.opacity = (0.28 + depth * 0.72).toFixed(3);
+        // on phones the cards at the back fade out more, so the row behind does not crowd the front
+        li.style.opacity = (narrow ? Math.max(0, depth * 1.3 - 0.3) : 0.28 + depth * 0.72).toFixed(3);
         li.style.zIndex = String(Math.round(depth * 100));
         li.style.filter = depth < 0.35 ? 'blur(' + ((0.35 - depth) * 6).toFixed(1) + 'px)' : 'none';
         if (depth > best) { best = depth; frontIdx = i; }
