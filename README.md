@@ -73,3 +73,10 @@ and is skipped if WebGL is not available, so the content never depends on it.
 ## Workflow
 
 Work on a branch, open a pull request into `main`, and merge after review.
+
+## Preview on GitHub Pages
+
+Every push to `main` publishes a preview copy to https://stra-live.github.io/stra-live-website/
+(`.github/workflows/pages.yml`). Pages serves the site under `/stra-live-website/`, so
+`tools/pages_build.py` puts that path in front of the site's links and adds `noindex` to the copy.
+The source files stay unchanged and still work on the real domain.
