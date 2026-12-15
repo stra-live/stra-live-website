@@ -75,6 +75,10 @@
   [
    "See Stra <em>in action.</em>",
    "देखिए, <em>Stra कैसे काम करता है।</em>"
+  ],
+  [
+   "<span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>",
+   "<span>र</span><span>सो</span><span>मं</span><span>बु</span><span>गु</span><span>शु</span><span>श</span>"
   ]
  ],
  "text": {
@@ -640,7 +644,15 @@
   "The progress screen with a course to resume and the watch history": "प्रोग्रेस स्क्रीन, आगे देखने वाला कोर्स और देखे गए लेसन की लिस्ट",
   "The search screen with category chips and a list of courses with ratings and prices": "सर्च स्क्रीन, कैटेगरी और रेटिंग व दाम के साथ कोर्स की लिस्ट",
   "Your progress": "आपकी प्रोग्रेस",
-  "The Stra streak screen, with your day streak, an offer to repair a missed day and this month's calendar": "Stra की स्ट्रीक स्क्रीन, जिसमें आपकी दिनों की स्ट्रीक, छूटा दिन ठीक करने का विकल्प और इस महीने का कैलेंडर है"
+  "Done today": "आज पूरा",
+  "Keep it going!": "इसे जारी रखें!",
+  "Longest streak: 12 days": "सबसे लंबी स्ट्रीक: 12 दिन",
+  "December 2026": "दिसंबर 2026",
+  "12 active days": "12 सक्रिय दिन",
+  "Search": "खोजें",
+  "Progress": "प्रगति",
+  "Streak": "स्ट्रीक",
+  "Profile": "प्रोफ़ाइल"
  },
  "keep": [
   "Ramapanchayan, Raja Ravi Varma (Lithograph)",
@@ -667,6 +679,8 @@
   "Shift",
   "Enter",
   "Space",
-  "Esc"
+  "Esc",
+  "&lsaquo;",
+  "&rsaquo;"
  ]
 }

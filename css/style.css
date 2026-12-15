@@ -961,6 +961,26 @@ main > section { overflow-x: clip; }
           mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%); }
 /* the screens row scrolls only left and right; up and down always moves the page */
 .shots { overflow-y: hidden; overscroll-behavior-x: contain; }
-/* a real app screen inside a .phone frame */
-.screen.screen-real { padding: 30px 0 0; min-height: 0; background: #0a0a0a; overflow: hidden; }
-.screen-real img { display: block; width: 100%; height: auto; }
+/* streak phone: laid out like the app's own streak screen */
+.screen.st-app { display: flex; flex-direction: column; padding: 34px 14px 0; background: #0b0b0b; overflow: hidden; }
+.st-head { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 14px; }
+.st-head h4 { margin: 0; }
+.st-info { width: 22px; height: 22px; color: var(--muted); }
+.st-app .app-card { border-color: #5a3018; background: linear-gradient(160deg, #1f1d1d, #161414); }
+.st-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.st-app .streak-num p { margin: 0; }
+.st-pill { flex: none; font-size: .72rem; font-weight: 600; color: var(--brand-2); background: var(--brand-soft); border-radius: 999px; padding: 5px 10px; }
+.st-app .st-lead { color: var(--text); font-weight: 700; font-size: .98rem; margin-top: 14px; }
+.st-app .bar i { width: 86%; }
+.st-app .app-card p + p { margin-top: 4px; }
+.st-month { display: flex; align-items: center; justify-content: space-between; text-align: center; margin-bottom: 12px; }
+.st-month strong { display: block; font-size: .95rem; }
+.st-month small { color: var(--muted); font-size: .76rem; }
+.st-chev { color: var(--muted); font-size: 1.4rem; line-height: 1; padding: 0 6px; }
+.st-app .cal .on { background: var(--brand); }
+.st-nav { margin: auto -14px 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 10px 4px 14px; border-top: 1px solid #1f1f21; background: #101011; }
+.st-nav span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .62rem; color: var(--muted); }
+.st-nav svg { width: 20px; height: 20px; }
+.st-nav i { display: grid; place-items: center; width: 44px; height: 26px; margin-top: -3px; border-radius: 999px; background: var(--brand-soft); }
+.st-nav .on { color: var(--brand); }
+.phone .st-nav { transform: translateZ(30px); }

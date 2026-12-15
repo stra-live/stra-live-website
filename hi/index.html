@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
 
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/app/learner-home-300.webp 300w, /assets/img/app/learner-home-600.webp 600w" imagesizes="(max-width: 360px) 220px, (max-width: 900px) 270px, 300px" fetchpriority="high">
-  <link rel="stylesheet" href="/css/style.css?v=1a4e4124">
+  <link rel="stylesheet" href="/css/style.css?v=d555cd13">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.hash)}}})(document.documentElement);</script>
 
   <!-- Structured data -->
@@ -448,10 +448,34 @@
     <!-- ===== Streak ===== -->
     <section class="block" aria-labelledby="streak-title">
       <div class="wrap split">
-        <div class="phone-stage reveal">
+        <div class="phone-stage reveal" aria-hidden="true">
         <div class="phone" data-scroll3d>
-          <div class="screen screen-real">
-            <img src="/assets/img/app/streak-600.webp" srcset="/assets/img/app/streak-300.webp 300w, /assets/img/app/streak-600.webp 600w" sizes="300px" width="600" height="1242" loading="lazy" decoding="async" alt="Stra की स्ट्रीक स्क्रीन, जिसमें आपकी दिनों की स्ट्रीक, छूटा दिन ठीक करने का विकल्प और इस महीने का कैलेंडर है">
+          <div class="screen st-app">
+            <div class="st-head"><h4>आपकी स्ट्रीक</h4><svg class="st-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01" stroke-linecap="round"/></svg></div>
+            <div class="app-card st-card">
+              <div class="st-top">
+                <div class="streak-num"><svg><use href="/assets/icons.svg?v=a0cff0e5#i-flame"/></svg><div><b>12</b><p>दिन की स्ट्रीक</p></div></div>
+                <span class="st-pill">आज पूरा</span>
+              </div>
+              <p class="st-lead">इसे जारी रखें!</p>
+              <div class="bar"><i></i></div>
+              <p>14 दिन पूरे होने में बस 2 दिन बाकी</p>
+              <p>सबसे लंबी स्ट्रीक: 12 दिन</p>
+            </div>
+            <div class="app-card st-cal">
+              <div class="st-month"><span class="st-chev">&lsaquo;</span><div><strong>दिसंबर 2026</strong><small>12 सक्रिय दिन</small></div><span class="st-chev">&rsaquo;</span></div>
+              <div class="cal">
+                <span>र</span><span>सो</span><span>मं</span><span>बु</span><span>गु</span><span>शु</span><span>श</span>
+                <span></span><span></span><span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="on">4</span><span class="on">5</span><span class="on">6</span><span class="on">7</span><span class="on">8</span><span class="on">9</span><span class="on">10</span><span class="on">11</span><span class="on">12</span><span class="today">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+              </div>
+            </div>
+            <nav class="st-nav">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>होम</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>खोजें</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="10" width="4.5" height="10" rx="1"/><rect x="9.75" y="6" width="4.5" height="14" rx="1"/><rect x="16.5" y="4" width="4.5" height="16" rx="1"/></svg>प्रगति</span>
+              <span class="on"><i><svg><use href="/assets/icons.svg?v=a0cff0e5#i-flame"/></svg></i>स्ट्रीक</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>प्रोफ़ाइल</span>
+            </nav>
           </div>
         </div>
         </div>
