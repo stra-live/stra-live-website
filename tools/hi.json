@@ -21,10 +21,6 @@
    "<em>पैसे देने से पहले</em> जानिए, आपको क्या मिलेगा।"
   ],
   [
-   "<span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>",
-   "<span>र</span><span>सो</span><span>मं</span><span>बु</span><span>गु</span><span>शु</span><span>श</span>"
-  ],
-  [
    "<p>Choose <strong>Video course</strong> or <strong>Audiobook</strong>. Write a title, or let the assistant suggest a few from your idea. Your course starts as a draft that only you can see.</p>",
    "<p><strong>वीडियो कोर्स</strong> या <strong>ऑडियोबुक</strong> चुनें। टाइटल ख़ुद लिखें, या अपना आइडिया बताकर कुछ सुझाव ले लें। आपका कोर्स पहले ड्राफ़्ट में बनता है, जिसे सिर्फ़ आप देख सकते हैं।</p>"
   ],
@@ -643,7 +639,8 @@
   "The lesson list of a course, with what you will learn and free preview lessons marked": "एक कोर्स के लेसन की लिस्ट, क्या सीखेंगे और कौन से लेसन फ़्री हैं",
   "The progress screen with a course to resume and the watch history": "प्रोग्रेस स्क्रीन, आगे देखने वाला कोर्स और देखे गए लेसन की लिस्ट",
   "The search screen with category chips and a list of courses with ratings and prices": "सर्च स्क्रीन, कैटेगरी और रेटिंग व दाम के साथ कोर्स की लिस्ट",
-  "Your progress": "आपकी प्रोग्रेस"
+  "Your progress": "आपकी प्रोग्रेस",
+  "The Stra streak screen, with your day streak, an offer to repair a missed day and this month's calendar": "Stra की स्ट्रीक स्क्रीन, जिसमें आपकी दिनों की स्ट्रीक, छूटा दिन ठीक करने का विकल्प और इस महीने का कैलेंडर है"
  },
  "keep": [
   "Ramapanchayan, Raja Ravi Varma (Lithograph)",

@@ -961,3 +961,6 @@ main > section { overflow-x: clip; }
           mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%); }
 /* the screens row scrolls only left and right; up and down always moves the page */
 .shots { overflow-y: hidden; overscroll-behavior-x: contain; }
+/* a real app screen inside a .phone frame */
+.screen.screen-real { padding: 30px 0 0; min-height: 0; background: #0a0a0a; overflow: hidden; }
+.screen-real img { display: block; width: 100%; height: auto; }
