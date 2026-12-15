@@ -951,3 +951,11 @@ main > section { overflow-x: clip; }
 @media (max-width: 600px) { .shot { flex-basis: 210px; } .shots { gap: 18px; } }
 /* 901-1180px: keep the right-hand chips inside the screen, scrollbar included */
 @media (min-width: 901px) and (max-width: 1180px) { .hero-art .fc-2, .hero-art .fc-3 { right: -44px; } }
+
+/* the cursor glow runs on below the hero and fades out, so it never ends in a straight line at the next section */
+.cursor-glow { bottom: -320px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 420px), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 420px), transparent 100%); }
+.hero .stage3d { height: calc(100% + 420px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%); }
