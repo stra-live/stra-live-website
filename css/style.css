@@ -999,8 +999,8 @@ main > section { overflow-x: clip; }
   font: 800 clamp(3.4rem, 6vw, 5.4rem)/.9 var(--font); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap;
   color: transparent; -webkit-text-stroke: 1.5px rgba(243,135,68,.55); opacity: .7; }
 .pcard-photo { position: absolute; inset: 0 0 34% 0; display: grid; place-items: center; }
-.pcard-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.05); transition: filter .5s; }
-.pcard:hover .pcard-photo img { filter: none; }
+.pcard-photo > img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.05); transition: filter .5s; }
+.pcard:hover .pcard-photo > img { filter: none; }
 .pcard-initials { display: grid; place-items: center; width: 46%; aspect-ratio: 1; border-radius: 50%;
   font: 600 clamp(1.8rem, 3.4vw, 2.6rem)/1 var(--font-display); color: #f38744;
   background: radial-gradient(circle at 35% 30%, #4a2410, #1b1311); border: 1px solid #5a3018; box-shadow: 0 20px 50px -20px rgba(239,104,32,.6); }
@@ -1030,3 +1030,21 @@ main > section { overflow-x: clip; }
 .pcard-device .pd-phone { height: 78%; padding: 28px 14px 0; gap: 10px; }
 .pcard-device .pd-phone img { width: 70%; }
 .pcard-device .pd-phone i { height: 5px; width: 86%; } .pcard-device .pd-phone i.s { width: 54%; }
+
+/* Founding team in the light theme: warm paper cards instead of dark ones */
+[data-theme="light"] .team::before { background: radial-gradient(closest-side, rgba(239,104,32,.10), transparent); }
+[data-theme="light"] .pcard { color: #1d1d1f; border-color: #efd9c8;
+  background: radial-gradient(120% 70% at 50% 0%, #ffd9bf, #fff4ec 52%, #fffaf6);
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 50px -32px rgba(168,68,12,.45); }
+[data-theme="light"] .pcard-bgname { -webkit-text-stroke-color: rgba(239,104,32,.38); opacity: 1; }
+[data-theme="light"] .pcard-info { background: linear-gradient(to top, rgba(255,250,246,.98) 55%, rgba(255,250,246,0)); }
+[data-theme="light"] .pcard-no { color: #c4500f; }
+[data-theme="light"] .pcard h3 { color: #1d1d1f; }
+[data-theme="light"] .pcard-role { color: #5e5e66; }
+[data-theme="light"] .pcard-initials { color: #c4500f; border-color: #f4c7a6;
+  background: radial-gradient(circle at 35% 30%, #fff, #ffe6d4); box-shadow: 0 18px 40px -18px rgba(196,80,15,.45); }
+[data-theme="light"] .pd-phone { border-color: #e9b994; background: linear-gradient(170deg, #fff, #fdebdd); box-shadow: 0 22px 50px -22px rgba(196,80,15,.5); }
+[data-theme="light"] .pd-phone::before, [data-theme="light"] .pd-phone i { background: #f3d6c1; }
+[data-theme="light"] .pd-phone b { background: #e9b994; }
+[data-theme="light"] .pd-phone img { box-shadow: 0 8px 22px -8px rgba(196,80,15,.55); }
+[data-theme="light"] .tilt.pcard:hover { box-shadow: 0 30px 60px -30px rgba(196,80,15,.4); }
