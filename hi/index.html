@@ -41,8 +41,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
 
-  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w" imagesizes="(max-width: 900px) 260px, 300px" fetchpriority="high">
-  <link rel="stylesheet" href="/css/style.css?v=84fe9d62">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/app/learner-home-300.webp 300w, /assets/img/app/learner-home-600.webp 600w" imagesizes="(max-width: 360px) 220px, (max-width: 900px) 270px, 300px" fetchpriority="high">
+  <link rel="stylesheet" href="/css/style.css?v=a112afb2">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.hash)}}})(document.documentElement);</script>
 
   <!-- Structured data -->
@@ -226,25 +226,9 @@
         <div class="hero-art">
           <div class="hero-aura" aria-hidden="true"></div>
           <div class="hero-3d">
-            <div class="banner hero-phone" data-stage-anchor="bottom" role="img" aria-label="Stra ऐप में भगवद् गीता का लेसन चल रहा है, और नीचे अगले लेसन की लिस्ट है">
-              <div class="hp-screen">
-                <div class="hp-bar"><span class="hp-tag">कोर्स</span><span class="hp-lang">हिंदी · इंग्लिश</span></div>
-                <div class="hp-cover">
-                  <picture>
-                    <source type="image/webp" srcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w" sizes="(max-width: 900px) 260px, 300px">
-                    <img src="/assets/img/hero-gita.jpg" width="1600" height="900" fetchpriority="high" alt="">
-                  </picture>
-                  <span class="hp-play"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-play"/></svg></span>
-                </div>
-                <p class="hp-kicker">भगवद् गीता</p>
-                <p class="hp-title">अध्याय 2 · सांख्य योग</p>
-                <div class="hp-progress"><i></i></div>
-                <div class="hp-time"><span>08:12</span><span>21:40</span></div>
-                <ul class="hp-lessons">
-                  <li class="done"><span class="hp-dot"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-check"/></svg></span><span>अर्जुन का सवाल</span></li>
-                  <li class="now"><span class="hp-dot"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-play"/></svg></span><span>आत्मा कभी नहीं मरती</span><span class="hp-eq"><i></i><i></i><i></i></span></li>
-                  <li><span class="hp-dot"></span><span>बिना मोह के कर्म करें</span><span class="hp-free">फ़्री</span></li>
-                </ul>
+            <div class="banner hero-phone" data-stage-anchor="bottom" data-stage-calm role="img" aria-label="Stra ऐप की होम स्क्रीन, आगे देखने वाले लेसन और आपके कोर्स के साथ">
+              <div class="hp-screen hp-real">
+                <img src="/assets/img/app/learner-home-600.webp" srcset="/assets/img/app/learner-home-300.webp 300w, /assets/img/app/learner-home-600.webp 600w" sizes="(max-width: 360px) 220px, (max-width: 900px) 270px, 300px" width="600" height="1242" fetchpriority="high" alt="">
               </div>
             </div>
             <div class="float-card fc-1" aria-hidden="true">
@@ -286,6 +270,60 @@
           <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/rashmirathi.webp" alt="कुरुक्षेत्र में रथ पर कर्ण, पुरानी पेंटिंग" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>रश्मिरथी</b><small>साहित्य</small></span></li>
           <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/sampradaya.webp" alt="आदि शंकराचार्य, राजा रवि वर्मा की पेंटिंग" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>संप्रदाय</b><small>परंपरा</small></span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ===== Inside the app ===== -->
+    <section class="block shots-block" id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">ऐप के अंदर</span>
+          <h2 id="app-title">देखिए, <em>Stra कैसे काम करता है।</em></h2>
+          <p>वो स्क्रीन देखिए जो आप रोज़ इस्तेमाल करेंगे, सीखने वाले के रूप में भी और आचार्य के रूप में भी।</p>
+        </div>
+        <ul class="shots" data-shots tabindex="0" aria-label="ऐप की स्क्रीन">
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/learner-home-300.webp" srcset="/assets/img/app/learner-home-300.webp 300w, /assets/img/app/learner-home-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="Stra की होम स्क्रीन, एक ख़ास कथा, आगे देखने वाले लेसन और आपके कोर्स के साथ"></div>
+              <figcaption><b>होम</b><span>जहाँ छोड़ा था वहीं से शुरू करें, और अपने सारे कोर्स एक जगह देखें।</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/search-300.webp" srcset="/assets/img/app/search-300.webp 300w, /assets/img/app/search-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="सर्च स्क्रीन, कैटेगरी और रेटिंग व दाम के साथ कोर्स की लिस्ट"></div>
+              <figcaption><b>खोजें और देखें</b><span>देवता, ग्रंथ, त्योहार या परंपरा के हिसाब से कोर्स खोजें।</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/course-300.webp" srcset="/assets/img/app/course-300.webp 300w, /assets/img/app/course-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="रामायण के एक कोर्स का पेज, उसकी रेटिंग, लेसन की गिनती और फ़्री प्रीव्यू के साथ"></div>
+              <figcaption><b>कोर्स का पेज</b><span>जुड़ने से पहले रेटिंग, चैप्टर, लेसन और फ़्री प्रीव्यू देख लें।</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/lessons-300.webp" srcset="/assets/img/app/lessons-300.webp 300w, /assets/img/app/lessons-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="एक कोर्स के लेसन की लिस्ट, क्या सीखेंगे और कौन से लेसन फ़्री हैं"></div>
+              <figcaption><b>चैप्टर और लेसन</b><span>पहले जानें कि क्या सीखेंगे, फिर लेसन क्रम से चलाएँ।</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/progress-300.webp" srcset="/assets/img/app/progress-300.webp 300w, /assets/img/app/progress-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="प्रोग्रेस स्क्रीन, आगे देखने वाला कोर्स और देखे गए लेसन की लिस्ट"></div>
+              <figcaption><b>आपकी प्रोग्रेस</b><span>ठीक उसी सेकंड से आगे देखें, और जो देखा उसकी लिस्ट पाएँ।</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/acharya-home-300.webp" srcset="/assets/img/app/acharya-home-300.webp 300w, /assets/img/app/acharya-home-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="Stra Acharya की होम स्क्रीन, कमाई, छात्र, लाइव कोर्स और जवाब देने वाले सवालों के साथ"></div>
+              <figcaption><b>Stra Acharya</b><span>आचार्य अपने छात्र, बिक्री, कमाई और सवाल एक जगह देखते हैं।</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+        <div class="shots-nav">
+          <button class="shots-btn prev" type="button" data-dir="-1" aria-label="पिछली स्क्रीन"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-arrow"/></svg></button>
+          <button class="shots-btn" type="button" data-dir="1" aria-label="अगली स्क्रीन"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-arrow"/></svg></button>
+        </div>
+        <p class="shots-note">ये Stra ऐप की स्क्रीन हैं। कोर्स के नाम, दाम और आँकड़े सिर्फ़ नमूने के लिए हैं।</p>
       </div>
     </section>
 
@@ -549,7 +587,7 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=6bffb38f" defer></script>
-  <script type="module" src="/js/stage3d.js?v=eda62696"></script>
+  <script src="/js/main.js?v=0d9cf323" defer></script>
+  <script type="module" src="/js/stage3d.js?v=930f1f1c"></script>
 </body>
 </html>

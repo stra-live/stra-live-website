@@ -326,6 +326,41 @@
   }
 
   /* ---------- Topics: draggable 3D wheel ---------- */
+  /* ---------- app screens: a row you can swipe, with arrow buttons ---------- */
+  var shots = document.querySelector('[data-shots]');
+  if (shots) {
+    var shotBtns = document.querySelectorAll('.shots-btn');
+    // each click moves to the next or previous card's start; quick clicks build on the last target
+    var shotTarget = null, shotTimer = 0;
+    var go = function (dir) {
+      var max = shots.scrollWidth - shots.clientWidth;
+      var from = shotTarget === null ? shots.scrollLeft : shotTarget;
+      var stops = Array.prototype.map.call(shots.children, function (li) { return Math.min(max, li.offsetLeft - shots.firstElementChild.offsetLeft); });
+      var to = dir > 0 ? stops.filter(function (x) { return x > from + 4; })[0] : stops.filter(function (x) { return x < from - 4; }).pop();
+      if (to === undefined) to = dir > 0 ? max : 0;
+      shotTarget = to;
+      clearTimeout(shotTimer); shotTimer = setTimeout(function () { shotTarget = null; }, 700);
+      shots.scrollTo({ left: to, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    var syncShots = function () {
+      var max = shots.scrollWidth - shots.clientWidth - 2;
+      shotBtns.forEach(function (b) {
+        var off = b.getAttribute('data-dir') === '-1' ? shots.scrollLeft <= 2 : shots.scrollLeft >= max;
+        b.disabled = off;
+      });
+      shots.classList.toggle('at-start', shots.scrollLeft <= 2);
+      shots.classList.toggle('at-end', shots.scrollLeft >= max);
+    };
+    shotBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        go(Number(b.getAttribute('data-dir')));
+      });
+    });
+    shots.addEventListener('scroll', syncShots, { passive: true });
+    window.addEventListener('resize', syncShots);
+    syncShots();
+  }
+
   var stage = document.querySelector('[data-ring]');
   if (stage && !reduced) {
     var ringItems = Array.prototype.slice.call(stage.querySelectorAll('.ring-item'));

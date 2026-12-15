@@ -918,3 +918,36 @@ main > section { overflow-x: clip; }
   .audience { padding: 32px 24px 30px; }
   .audience h3 { margin: 20px 0 12px; }
 }
+
+/* ================= Home hero: the real app screen, with a calm lotus behind it ================= */
+.hp-screen.hp-real { padding: 30px 0 0; background: #0a0a0a; } /* a status-bar strip, so the notch never sits on the app header */
+.hp-real img { display: block; width: 100%; height: auto; }
+.hero .stage3d.is-on { opacity: .32; }
+.hero-aura { opacity: .4; }
+
+/* ================= Inside the app: a row of phone screens ================= */
+.shots { display: flex; gap: 24px; margin: 0 -20px; padding: 10px 20px 26px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 48px), transparent);
+          mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 48px), transparent);
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.shots.at-end { -webkit-mask-image: none; mask-image: none; }
+.shots:focus-visible { outline-offset: 4px; border-radius: 20px; }
+.shot { flex: 0 0 240px; scroll-snap-align: start; }
+.shot figure { margin: 0; }
+.shot-phone { padding: 7px; border-radius: 34px; background: linear-gradient(160deg, #3a2a22, #0b0a0a 55%); border: 1px solid rgba(243,135,68,.4);
+  box-shadow: 0 30px 60px -30px rgba(239,104,32,.5); }
+.shot-phone img { display: block; width: 100%; height: auto; aspect-ratio: 300 / 621; object-fit: cover; object-position: top; border-radius: 27px; }
+.shot figcaption { padding: 16px 4px 0; }
+.shot figcaption b { display: block; font-size: 1.02rem; color: var(--text); }
+.shot figcaption span { display: block; margin-top: 4px; color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.shots-nav { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+.shots-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card-2); color: var(--text); cursor: pointer; transition: border-color .2s, opacity .2s; }
+.shots-btn:hover:not(:disabled) { border-color: var(--brand-2); }
+.shots-btn:disabled { opacity: .35; cursor: default; }
+.shots-btn svg { width: 18px; height: 18px; }
+.shots-btn.prev svg { transform: scaleX(-1); }
+.shots-note { margin-top: 14px; color: var(--muted); font-size: .85rem; }
+.no-js .shots-nav { display: none; }
+@media (max-width: 600px) { .shot { flex-basis: 210px; } .shots { gap: 18px; } }
+/* 901-1180px: keep the right-hand chips inside the screen, scrollbar included */
+@media (min-width: 901px) and (max-width: 1180px) { .hero-art .fc-2, .hero-art .fc-3 { right: -44px; } }

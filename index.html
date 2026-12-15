@@ -40,8 +40,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
 
-  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w" imagesizes="(max-width: 900px) 260px, 300px" fetchpriority="high">
-  <link rel="stylesheet" href="/css/style.css?v=84fe9d62">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/app/learner-home-300.webp 300w, /assets/img/app/learner-home-600.webp 600w" imagesizes="(max-width: 360px) 220px, (max-width: 900px) 270px, 300px" fetchpriority="high">
+  <link rel="stylesheet" href="/css/style.css?v=a112afb2">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.hash)}}})(document.documentElement);</script>
 
   <!-- Structured data -->
@@ -168,25 +168,9 @@
         <div class="hero-art">
           <div class="hero-aura" aria-hidden="true"></div>
           <div class="hero-3d">
-            <div class="banner hero-phone" data-stage-anchor="bottom" role="img" aria-label="The Stra app playing a Bhagavad Gita lesson, with the next lessons listed below">
-              <div class="hp-screen">
-                <div class="hp-bar"><span class="hp-tag">Course</span><span class="hp-lang">Hindi · English</span></div>
-                <div class="hp-cover">
-                  <picture>
-                    <source type="image/webp" srcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w" sizes="(max-width: 900px) 260px, 300px">
-                    <img src="/assets/img/hero-gita.jpg" width="1600" height="900" fetchpriority="high" alt="">
-                  </picture>
-                  <span class="hp-play"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-play"/></svg></span>
-                </div>
-                <p class="hp-kicker">Bhagavad Gita</p>
-                <p class="hp-title">Chapter 2 · Sankhya Yoga</p>
-                <div class="hp-progress"><i></i></div>
-                <div class="hp-time"><span>08:12</span><span>21:40</span></div>
-                <ul class="hp-lessons">
-                  <li class="done"><span class="hp-dot"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-check"/></svg></span><span>Arjuna's question</span></li>
-                  <li class="now"><span class="hp-dot"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-play"/></svg></span><span>The soul never dies</span><span class="hp-eq"><i></i><i></i><i></i></span></li>
-                  <li><span class="hp-dot"></span><span>Act without attachment</span><span class="hp-free">Free</span></li>
-                </ul>
+            <div class="banner hero-phone" data-stage-anchor="bottom" data-stage-calm role="img" aria-label="The Stra app home screen, with lessons to continue and your enrolled courses">
+              <div class="hp-screen hp-real">
+                <img src="/assets/img/app/learner-home-600.webp" srcset="/assets/img/app/learner-home-300.webp 300w, /assets/img/app/learner-home-600.webp 600w" sizes="(max-width: 360px) 220px, (max-width: 900px) 270px, 300px" width="600" height="1242" fetchpriority="high" alt="">
               </div>
             </div>
             <div class="float-card fc-1" aria-hidden="true">
@@ -228,6 +212,60 @@
           <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/rashmirathi.webp" alt="Karna on his chariot at Kurukshetra, old painting" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>Rashmirathi</b><small>Literature</small></span></li>
           <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/sampradaya.webp" alt="Adi Shankaracharya, painting by Raja Ravi Varma" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>Sampradaya</b><small>Tradition</small></span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ===== Inside the app ===== -->
+    <section class="block shots-block" id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Inside the app</span>
+          <h2 id="app-title">See Stra <em>in action.</em></h2>
+          <p>A quick look at the screens you will use every day, as a learner and as an Acharya.</p>
+        </div>
+        <ul class="shots" data-shots tabindex="0" aria-label="App screens">
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/learner-home-300.webp" srcset="/assets/img/app/learner-home-300.webp 300w, /assets/img/app/learner-home-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="The Stra home screen with a featured story, lessons to continue and enrolled courses"></div>
+              <figcaption><b>Home</b><span>Pick up where you left off, and see all your courses in one place.</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/search-300.webp" srcset="/assets/img/app/search-300.webp 300w, /assets/img/app/search-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="The search screen with category chips and a list of courses with ratings and prices"></div>
+              <figcaption><b>Browse and search</b><span>Find courses by deity, scripture, festival or tradition.</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/course-300.webp" srcset="/assets/img/app/course-300.webp 300w, /assets/img/app/course-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="A course page for a Ramayana course, with its rating, number of lessons and free previews"></div>
+              <figcaption><b>Course page</b><span>See the rating, chapters, lessons and free previews before you enrol.</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/lessons-300.webp" srcset="/assets/img/app/lessons-300.webp 300w, /assets/img/app/lessons-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="The lesson list of a course, with what you will learn and free preview lessons marked"></div>
+              <figcaption><b>Chapters and lessons</b><span>Know what you will learn, then play any lesson in order.</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/progress-300.webp" srcset="/assets/img/app/progress-300.webp 300w, /assets/img/app/progress-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="The progress screen with a course to resume and the watch history"></div>
+              <figcaption><b>Your progress</b><span>Resume from the exact second, and see what you watched.</span></figcaption>
+            </figure>
+          </li>
+          <li class="shot reveal">
+            <figure>
+              <div class="shot-phone"><img src="/assets/img/app/acharya-home-300.webp" srcset="/assets/img/app/acharya-home-300.webp 300w, /assets/img/app/acharya-home-600.webp 600w" sizes="240px" width="300" height="621" loading="lazy" decoding="async" alt="The Stra Acharya home screen with earnings, students, live courses and doubts to answer"></div>
+              <figcaption><b>Stra Acharya</b><span>Acharyas track students, sales, earnings and doubts.</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+        <div class="shots-nav">
+          <button class="shots-btn prev" type="button" data-dir="-1" aria-label="Previous screens"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-arrow"/></svg></button>
+          <button class="shots-btn" type="button" data-dir="1" aria-label="Next screens"><svg aria-hidden="true"><use href="/assets/icons.svg?v=a0cff0e5#i-arrow"/></svg></button>
+        </div>
+        <p class="shots-note">Screens from the Stra app. Course names, prices and numbers are sample data.</p>
       </div>
     </section>
 
@@ -491,7 +529,7 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=6bffb38f" defer></script>
-  <script type="module" src="/js/stage3d.js?v=eda62696"></script>
+  <script src="/js/main.js?v=0d9cf323" defer></script>
+  <script type="module" src="/js/stage3d.js?v=930f1f1c"></script>
 </body>
 </html>

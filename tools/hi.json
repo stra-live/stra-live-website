@@ -75,6 +75,10 @@
   [
    "<li>Press <kbd>Enter</kbd> or <kbd>Space</kbd> to open menus and buttons, and <kbd>Esc</kbd> to close them.</li>",
    "<li>मेन्यू और बटन खोलने के लिए <kbd>Enter</kbd> या <kbd>Space</kbd> दबाएँ, और बंद करने के लिए <kbd>Esc</kbd>।</li>"
+  ],
+  [
+   "See Stra <em>in action.</em>",
+   "देखिए, <em>Stra कैसे काम करता है।</em>"
   ]
  ],
  "text": {
@@ -617,7 +621,29 @@
   "The soul never dies": "आत्मा कभी नहीं मरती",
   "Act without attachment": "बिना मोह के कर्म करें",
   "Free": "फ़्री",
-  "The Stra app playing a Bhagavad Gita lesson, with the next lessons listed below": "Stra ऐप में भगवद् गीता का लेसन चल रहा है, और नीचे अगले लेसन की लिस्ट है"
+  "The Stra app playing a Bhagavad Gita lesson, with the next lessons listed below": "Stra ऐप में भगवद् गीता का लेसन चल रहा है, और नीचे अगले लेसन की लिस्ट है",
+  "A course page for a Ramayana course, with its rating, number of lessons and free previews": "रामायण के एक कोर्स का पेज, उसकी रेटिंग, लेसन की गिनती और फ़्री प्रीव्यू के साथ",
+  "A quick look at the screens you will use every day, as a learner and as an Acharya.": "वो स्क्रीन देखिए जो आप रोज़ इस्तेमाल करेंगे, सीखने वाले के रूप में भी और आचार्य के रूप में भी।",
+  "Acharyas track students, sales, earnings and doubts.": "आचार्य अपने छात्र, बिक्री, कमाई और सवाल एक जगह देखते हैं।",
+  "App screens": "ऐप की स्क्रीन",
+  "Browse and search": "खोजें और देखें",
+  "Chapters and lessons": "चैप्टर और लेसन",
+  "Course page": "कोर्स का पेज",
+  "Find courses by deity, scripture, festival or tradition.": "देवता, ग्रंथ, त्योहार या परंपरा के हिसाब से कोर्स खोजें।",
+  "Know what you will learn, then play any lesson in order.": "पहले जानें कि क्या सीखेंगे, फिर लेसन क्रम से चलाएँ।",
+  "Next screens": "अगली स्क्रीन",
+  "Pick up where you left off, and see all your courses in one place.": "जहाँ छोड़ा था वहीं से शुरू करें, और अपने सारे कोर्स एक जगह देखें।",
+  "Previous screens": "पिछली स्क्रीन",
+  "Resume from the exact second, and see what you watched.": "ठीक उसी सेकंड से आगे देखें, और जो देखा उसकी लिस्ट पाएँ।",
+  "Screens from the Stra app. Course names, prices and numbers are sample data.": "ये Stra ऐप की स्क्रीन हैं। कोर्स के नाम, दाम और आँकड़े सिर्फ़ नमूने के लिए हैं।",
+  "See the rating, chapters, lessons and free previews before you enrol.": "जुड़ने से पहले रेटिंग, चैप्टर, लेसन और फ़्री प्रीव्यू देख लें।",
+  "The Stra Acharya home screen with earnings, students, live courses and doubts to answer": "Stra Acharya की होम स्क्रीन, कमाई, छात्र, लाइव कोर्स और जवाब देने वाले सवालों के साथ",
+  "The Stra app home screen, with lessons to continue and your enrolled courses": "Stra ऐप की होम स्क्रीन, आगे देखने वाले लेसन और आपके कोर्स के साथ",
+  "The Stra home screen with a featured story, lessons to continue and enrolled courses": "Stra की होम स्क्रीन, एक ख़ास कथा, आगे देखने वाले लेसन और आपके कोर्स के साथ",
+  "The lesson list of a course, with what you will learn and free preview lessons marked": "एक कोर्स के लेसन की लिस्ट, क्या सीखेंगे और कौन से लेसन फ़्री हैं",
+  "The progress screen with a course to resume and the watch history": "प्रोग्रेस स्क्रीन, आगे देखने वाला कोर्स और देखे गए लेसन की लिस्ट",
+  "The search screen with category chips and a list of courses with ratings and prices": "सर्च स्क्रीन, कैटेगरी और रेटिंग व दाम के साथ कोर्स की लिस्ट",
+  "Your progress": "आपकी प्रोग्रेस"
  },
  "keep": [
   "Ramapanchayan, Raja Ravi Varma (Lithograph)",

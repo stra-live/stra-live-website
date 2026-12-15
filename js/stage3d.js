@@ -199,6 +199,9 @@ function init(THREE) {
 
   /* ---------- layout: sit behind the anchor element ---------- */
   const anchor = host.querySelector('[data-stage-anchor]');
+  // data-stage-calm: a smaller, slower lotus that stays in the background (the home hero, so the app stands out)
+  const calm = !!(anchor && anchor.hasAttribute('data-stage-calm'));
+  const k = calm ? 0.3 : 1;
   let worldW = 1, worldH = 1, baseScale = 1;
   function layout() {
     const r = host.getBoundingClientRect();
@@ -216,7 +219,7 @@ function init(THREE) {
       cy = anchor.dataset.stageAnchor === 'bottom' ? a.bottom + a.height * 0.02 : a.top + a.height / 2;
       aw = a.width;
       // the hero lotus keeps a large size even when the banner is small
-      if (anchor.dataset.stageAnchor === 'bottom') aw = Math.max(aw, Math.min(460, w * 0.9));
+      if (anchor.dataset.stageAnchor === 'bottom') aw = Math.max(aw, Math.min(calm ? 240 : 460, w * 0.9));
     }
     anchorGroup.position.set(((cx - cr.left) / w - 0.5) * worldW, -((cy - cr.top) / h - 0.5) * worldH, 0);
     // a page can lower the smallest size with --stage-min on the anchor (the short legal heroes do)
@@ -250,7 +253,7 @@ function init(THREE) {
 
     // scroll gives the lotus a spin and opens it a little
     const sy = window.scrollY, ds = sy - lastScroll; lastScroll = sy;
-    scrollSpin += ds * 0.0025;
+    scrollSpin += ds * 0.0025 * k;
     scrollSpin *= 0.94;
     const hr = host.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, -hr.top / Math.max(1, hr.height)));
@@ -259,9 +262,9 @@ function init(THREE) {
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
 
-    lotus.rotation.y += dt * 0.18 + scrollSpin * 0.05;
-    lotus.rotation.x = 0.42 + pointer.y * 0.18 + progress * 0.35;
-    lotus.rotation.z = -pointer.x * 0.12;
+    lotus.rotation.y += dt * (calm ? 0.08 : 0.18) + scrollSpin * 0.05;
+    lotus.rotation.x = 0.42 + pointer.y * 0.18 * k + progress * 0.35;
+    lotus.rotation.z = -pointer.x * 0.12 * k;
     lotus.position.y = Math.sin(t * 0.9) * 0.12;
 
     petals.forEach((m) => {
@@ -274,8 +277,8 @@ function init(THREE) {
 
     rings.forEach(({ g, d, beads }, i) => {
       g.rotation.z += dt * d.speed + scrollSpin * 0.01 * (i % 2 ? -1 : 1);
-      g.rotation.x = d.tx + pointer.y * 0.12;
-      g.rotation.y = d.ty + pointer.x * 0.15;
+      g.rotation.x = d.tx + pointer.y * 0.12 * k;
+      g.rotation.y = d.ty + pointer.x * 0.15 * k;
       beads.forEach((b) => { const a = b.userData.a + t * d.speed * 3; b.position.set(Math.cos(a) * d.r, Math.sin(a) * d.r, 0); });
     });
     ringGroup.scale.setScalar(1 + progress * 0.25);
@@ -284,8 +287,8 @@ function init(THREE) {
     sparkMat.uniforms.uTime.value = t;
     sparkMat.uniforms.uWind.value += ((pointer.x * 0.8) - sparkMat.uniforms.uWind.value) * 0.03;
 
-    camera.position.x = pointer.x * 0.8;
-    camera.position.y = -pointer.y * 0.5 - progress * 2;
+    camera.position.x = pointer.x * 0.8 * k;
+    camera.position.y = -pointer.y * 0.5 * k - progress * 2;
     camera.lookAt(0, -progress * 1.2, 0);
 
     renderer.render(scene, camera);
