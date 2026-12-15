@@ -907,3 +907,12 @@ main > section { overflow-x: clip; }
 @media (min-width: 600px) and (max-width: 900px) {
   .legal-hero .stage-anchor { right: -6%; width: 40vw; }
 }
+
+/* ================= Narrow screens: cards keep their content flat ================= */
+/* the depth lift on a card's label, heading and button pushes them outward on tall narrow cards,
+   so the label touched the border and the button left the text line; keep the gentle tilt only */
+@media (max-width: 860px) {
+  .tilt > *, .tilt .spec-icon { transform: none !important; }
+  .audience { padding: 32px 24px 30px; }
+  .audience h3 { margin: 20px 0 12px; }
+}
