@@ -1048,3 +1048,13 @@ main > section { overflow-x: clip; }
 [data-theme="light"] .pd-phone b { background: #e9b994; }
 [data-theme="light"] .pd-phone img { box-shadow: 0 8px 22px -8px rgba(196,80,15,.55); }
 [data-theme="light"] .tilt.pcard:hover { box-shadow: 0 30px 60px -30px rgba(196,80,15,.4); }
+/* a card with a real photo: the cut-out fills the card, name and details sit over it */
+.pcard--photo .pcard-photo { inset: 0; display: block; }
+.pcard--photo .pcard-photo > img { object-position: 50% 0; }
+.pcard--photo .pcard-info { padding-top: 64px; }
+.pcard-edu { display: flex; gap: 7px; align-items: flex-start; margin: 8px 0 0; font-size: .76rem; line-height: 1.35; color: #a9a29d; }
+.pcard-edu svg { flex: none; width: 15px; height: 15px; margin-top: 1px; color: #f38744; }
+[data-theme="light"] .pcard-edu { color: #6e6e76; }
+[data-theme="light"] .pcard-edu svg { color: #c4500f; }
+.pcard--photo .pcard-photo > img { -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 92%); mask-image: linear-gradient(to bottom, #000 62%, transparent 92%); }
+@media (max-width: 520px) { .pcard-initials { width: 34%; } }
