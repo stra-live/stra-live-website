@@ -3,7 +3,8 @@
   var root = document.documentElement;
   var hi = root.lang === 'hi';
   function L(en, h) { return hi ? h : en; }
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // motion is off if the device asks for it, or if the visitor chose "Stop animations"
+  var reduced = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || root.classList.contains('a11y-still');
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (reduced) root.classList.add('reduce-motion');
 
@@ -41,24 +42,156 @@
   }
 
   /* ---------- Mobile menu ---------- */
+  // if the desktop menu does not fit on one line (large text, longer Hindi labels), switch to the compact menu
+  var navEl = document.querySelector('.nav');
+  function fitNav() {
+    if (!navEl) return;
+    root.classList.remove('nav-compact');
+    if (window.innerWidth > 900 && navEl.scrollWidth > navEl.clientWidth + 1) root.classList.add('nav-compact');
+  }
+  fitNav();
+  window.addEventListener('resize', fitNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
   var btn = document.querySelector('.menu-btn');
   var links = document.getElementById('nav-links');
-  function closeMenu() {
+  function closeMenu(focusBtn) {
     if (!links || !links.classList.contains('open')) return;
     links.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-label', L('Open menu', 'मेन्यू खोलें'));
+    if (focusBtn) btn.focus();
   }
   if (btn && links) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
+      closeA11y();
       var open = links.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? L('Close menu', 'मेन्यू बंद करें') : L('Open menu', 'मेन्यू खोलें'));
     });
     links.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
     document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) closeMenu(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); } });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && links.classList.contains('open')) closeMenu(links.contains(document.activeElement) || document.activeElement === btn);
+    });
+  }
+
+  /* ---------- Accessibility options: text size, contrast, links, readable text, motion ---------- */
+  var SIZES = [90, 100, 110, 125, 150];
+  var a11y = {};
+  try { a11y = JSON.parse(localStorage.getItem('a11y') || '{}') || {}; } catch (e) { a11y = {}; }
+  var aBox = document.querySelector('.a11y');
+  var aBtn = document.querySelector('.a11y-btn');
+  var aPanel = document.getElementById('a11y-panel');
+  function saveA11y() { try { localStorage.setItem('a11y', JSON.stringify(a11y)); } catch (e) {} }
+  function applyA11y() {
+    var size = a11y.size || 100;
+    root.style.fontSize = size === 100 ? '' : size + '%';
+    ['contrast', 'links', 'readable', 'still', 'guide', 'simple'].forEach(function (k) { root.classList.toggle('a11y-' + k, !!a11y[k]); });
+    if (!aPanel) return;
+    fitNav();
+    aPanel.querySelector('.a11y-size-value').textContent = size + '%';
+    aPanel.querySelector('[data-size="-1"]').setAttribute('aria-disabled', String(size <= SIZES[0]));
+    aPanel.querySelector('[data-size="1"]').setAttribute('aria-disabled', String(size >= SIZES[SIZES.length - 1]));
+    aPanel.querySelectorAll('[data-opt]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!a11y[b.getAttribute('data-opt')])); });
+  }
+  function openA11y(focusEl) {
+    closeMenu();
+    aPanel.hidden = false;
+    aBtn.setAttribute('aria-expanded', 'true');
+    (focusEl || aPanel.querySelector('button')).focus();
+  }
+  function closeA11y(focusBtn) {
+    if (!aPanel || aPanel.hidden) return;
+    aPanel.hidden = true;
+    aBtn.setAttribute('aria-expanded', 'false');
+    if (focusBtn) aBtn.focus();
+  }
+  // "Stop animations" needs a fresh page so every moving part starts in the right mode
+  function reloadKeepingPanel(opt) {
+    try { sessionStorage.setItem('a11y-reopen', opt); } catch (e) {}
+    location.reload();
+  }
+  if (aBtn && aPanel) {
+    applyA11y();
+    aBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (aPanel.hidden) openA11y(); else closeA11y(false);
+    });
+    aPanel.querySelector('.a11y-close').addEventListener('click', function () { closeA11y(true); });
+    aPanel.querySelectorAll('[data-size]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-disabled') === 'true') return;
+        var i = SIZES.indexOf(a11y.size || 100);
+        if (i < 0) i = 1;
+        i = Math.max(0, Math.min(SIZES.length - 1, i + Number(b.getAttribute('data-size'))));
+        a11y.size = SIZES[i];
+        saveA11y(); applyA11y();
+      });
+    });
+    aPanel.querySelectorAll('[data-opt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-opt');
+        a11y[k] = !a11y[k];
+        saveA11y();
+        if (k === 'still') { reloadKeepingPanel(k); return; }
+        applyA11y();
+      });
+    });
+    aPanel.querySelector('.a11y-reset').addEventListener('click', function () {
+      var wasStill = !!a11y.still;
+      a11y = {};
+      saveA11y();
+      if (wasStill) { reloadKeepingPanel('reset'); return; }
+      applyA11y();
+    });
+    document.addEventListener('click', function (e) { if (aBox && !aBox.contains(e.target)) closeA11y(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !aPanel.hidden) closeA11y(true); });
+    aBox.addEventListener('focusout', function (e) { if (e.relatedTarget && !aBox.contains(e.relatedTarget)) closeA11y(false); });
+    // reading guide: follows the mouse, a finger, or the element that has keyboard focus
+    var guide = document.createElement('div');
+    guide.className = 'reading-guide';
+    guide.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(guide);
+    // the band grows with the text under it, so big headings are covered too
+    var guideFor = function (el) {
+      var base = parseFloat(getComputedStyle(root).fontSize) * 4.5, h = base;
+      if (el && el.nodeType === 1 && !guide.contains(el)) {
+        var cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight);
+        if (isNaN(lh)) lh = parseFloat(cs.fontSize) * 1.3;
+        h = Math.max(base, Math.min(lh * 2.2, window.innerHeight * 0.45));
+      }
+      return h;
+    };
+    var moveGuide = function (y, el) {
+      var h = guideFor(el);
+      guide.style.setProperty('--gh', Math.round(h) + 'px');
+      guide.style.setProperty('--gy', Math.round(y - h / 2) + 'px');
+    };
+    document.addEventListener('pointermove', function (e) {
+      if (!root.classList.contains('a11y-guide')) return;
+      // find the text under the pointer, skipping decoration layers that sit on top of it
+      var hit = (document.elementsFromPoint ? document.elementsFromPoint(e.clientX, e.clientY) : []).filter(function (el) {
+        return Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      })[0];
+      var y = e.clientY;
+      if (hit) {
+        // snap to the middle of the text line under the pointer, so the band never cuts a line in half
+        var cs = getComputedStyle(hit), lh = parseFloat(cs.lineHeight), box = hit.getBoundingClientRect();
+        if (isNaN(lh)) lh = parseFloat(cs.fontSize) * 1.3;
+        var top = box.top + parseFloat(cs.paddingTop || 0);
+        y = top + (Math.floor(Math.max(0, e.clientY - top) / lh) + 0.5) * lh;
+      }
+      moveGuide(y, hit);
+    }, { passive: true });
+    document.addEventListener('focusin', function (e) {
+      if (!root.classList.contains('a11y-guide') || aBox.contains(e.target)) return;
+      var r = e.target.getBoundingClientRect();
+      moveGuide(r.top + r.height / 2, e.target);
+    });
+    var reopen = null;
+    try { reopen = sessionStorage.getItem('a11y-reopen'); sessionStorage.removeItem('a11y-reopen'); } catch (e) {}
+    if (reopen) openA11y(reopen === 'reset' ? aPanel.querySelector('.a11y-reset') : aPanel.querySelector('[data-opt="' + reopen + '"]'));
   }
 
   /* ---------- Nav: sliding pill follows hover, rests on the current page ---------- */
@@ -201,6 +334,21 @@
     floor.setAttribute('aria-hidden', 'true');
     stage.insertBefore(floor, stage.firstChild);
     var angle = 0, vel = 0.0022, dragging = false, lastX = 0, ringVisible = true, R = 420, Rx = 420, lift = 70;
+    var target = null, paused = false;
+    // keyboard: focus the wheel and turn it with the arrow keys; it also holds still while hovered or focused
+    stage.tabIndex = 0;
+    stage.setAttribute('role', 'group');
+    stage.setAttribute('aria-label', L('Topics wheel. Use the left and right arrow keys to turn it.', 'विषयों का पहिया। घुमाने के लिए बाएँ और दाएँ ऐरो की दबाएँ।'));
+    stage.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var step = (Math.PI * 2) / stage.querySelectorAll('.ring-item').length;
+      target = (target === null ? angle : target) + (e.key === 'ArrowLeft' ? step : -step);
+    });
+    stage.addEventListener('mouseenter', function () { paused = true; });
+    stage.addEventListener('mouseleave', function () { paused = false; });
+    stage.addEventListener('focus', function () { paused = true; });
+    stage.addEventListener('blur', function () { paused = false; target = null; });
     var sizeRing = function () {
       var w = stage.clientWidth;
       R = Math.max(170, Math.min(470, w * 0.36));
@@ -227,7 +375,11 @@
     var n = ringItems.length;
     var spin = function () {
       if (!ringVisible) return;
-      if (!dragging) { vel += (0.0022 - vel) * 0.02; angle += vel; }
+      if (target !== null) {
+        angle += (target - angle) * 0.14;
+        if (Math.abs(target - angle) < 0.001) { angle = target; target = null; }
+        vel = 0;
+      } else if (!dragging && !paused) { vel += (0.0022 - vel) * 0.02; angle += vel; }
       var frontIdx = 0, best = -2;
       ringItems.forEach(function (li, i) {
         var a = angle + (i / n) * Math.PI * 2;

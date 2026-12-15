@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/css/style.css">
-  <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.hash)}}})(document.documentElement);</script>
+  <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.hash)}}})(document.documentElement);</script>
 
   <script type="application/ld+json">
 {
@@ -70,6 +70,27 @@
           <a class="btn btn-primary nav-cta mobile" href="/hi/#download">Stra डाउनलोड करें</a>
         </div>
         <div class="nav-actions">
+          <div class="a11y">
+            <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="आसानी से पढ़ने के ऑप्शन" title="आसानी से पढ़ने के ऑप्शन"><svg aria-hidden="true"><use href="/assets/icons.svg#i-a11y"/></svg></button>
+            <div class="a11y-panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-title" hidden>
+              <div class="a11y-head"><p class="a11y-title" id="a11y-title">एक्सेसिबिलिटी</p><button class="a11y-close" type="button" aria-label="ऑप्शन बंद करें"><svg aria-hidden="true"><use href="/assets/icons.svg#i-close"/></svg></button></div>
+              <p class="a11y-label" id="a11y-size-label">टेक्स्ट का साइज़</p>
+              <div class="a11y-size" role="group" aria-labelledby="a11y-size-label">
+                <button type="button" data-size="-1" aria-label="टेक्स्ट छोटा करें">A−</button>
+                <output class="a11y-size-value" aria-live="polite">100%</output>
+                <button type="button" data-size="1" aria-label="टेक्स्ट बड़ा करें">A+</button>
+              </div>
+              <div class="a11y-opts">
+                <button type="button" class="a11y-opt" data-opt="contrast" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#i-contrast"/></svg><span>हाई कंट्रास्ट</span></button>
+                <button type="button" class="a11y-opt" data-opt="links" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#i-link"/></svg><span>लिंक पर अंडरलाइन</span></button>
+                <button type="button" class="a11y-opt" data-opt="readable" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#i-text"/></svg><span>आसानी से पढ़ें</span></button>
+                <button type="button" class="a11y-opt" data-opt="guide" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#i-guide"/></svg><span>लाइन हाइलाइट</span></button>
+                <button type="button" class="a11y-opt" data-opt="simple" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#i-simple"/></svg><span>सादा लेआउट</span></button>
+                <button type="button" class="a11y-opt" data-opt="still" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg#i-pause"/></svg><span>एनिमेशन बंद करें</span></button>
+              </div>
+              <div class="a11y-foot"><button type="button" class="a11y-reset"><svg aria-hidden="true"><use href="/assets/icons.svg#i-reset"/></svg><span>सब पहले जैसा करें</span></button><a class="a11y-more" href="/hi/accessibility/">एक्सेसिबिलिटी के बारे में</a></div>
+            </div>
+          </div>
           <a class="lang-btn" href="/credits/" hreflang="en" lang="en" aria-label="Read in English" title="Read in English" data-lang="en"><span class="lang-label">EN</span></a>
           <button class="theme-btn" type="button" aria-label="थीम बदलें" title="थीम बदलें"><svg class="ic-sun"><use href="/assets/icons.svg#i-sun"/></svg><svg class="ic-moon"><use href="/assets/icons.svg#i-moon"/></svg></button>
           <a class="btn btn-primary nav-cta desktop" href="/hi/#download">Stra डाउनलोड करें</a>
@@ -173,6 +194,7 @@
             <li><a href="/hi/refund-policy/">रिफ़ंड पॉलिसी</a></li>
             <li><a href="/hi/delete-account/">अकाउंट डिलीट करें</a></li>
             <li><a href="/hi/credits/">फ़ोटो क्रेडिट</a></li>
+            <li><a href="/hi/accessibility/">एक्सेसिबिलिटी</a></li>
           </ul>
         </div>
       </div>

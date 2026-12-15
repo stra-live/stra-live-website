@@ -35,6 +35,7 @@ PAGES = {
     "refund-policy/index.html": "hi/refund-policy/index.html",
     "delete-account/index.html": "hi/delete-account/index.html",
     "credits/index.html": "hi/credits/index.html",
+    "accessibility/index.html": "hi/accessibility/index.html",
 }
 URLS = {"/" + k.replace("index.html", ""): "/" + v.replace("index.html", "") for k, v in PAGES.items()}
 
@@ -47,7 +48,7 @@ DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 # words that may stay in Latin script on a Hindi page
 BRAND_WORDS = {"Stra", "Acharya", "Google", "Play", "App", "Store", "Android", "iOS", "OTP", "UPI", "KYC", "GB",
                "PDF", "AI", "JPG", "PNG", "WebP", "MP4", "MOV", "MKV", "WebM", "MP3", "M4A", "AAC", "WAV", "OGG",
-               "FLAC", "px", "Creative", "Commons", "Wikimedia", "BY-SA", "English"}
+               "FLAC", "px", "WCAG", "IS", "AA", "Tab", "Shift", "Enter", "Space", "Esc", "Creative", "Commons", "Wikimedia", "BY-SA", "English"}
 
 DATA = json.loads(DICT.read_text(encoding="utf-8"))
 TEXT, OVERRIDES, KEEP = DATA["text"], DATA["html"], set(DATA["keep"])

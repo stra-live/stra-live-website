@@ -1,7 +1,7 @@
 /* Stra – 3D hero stage: a golden lotus, orbiting mandala rings and rising diya sparks.
    Three.js loads from a CDN after the page. If it cannot load, or WebGL is off, the page looks the same without it. */
 const canvas = document.querySelector('.stage3d');
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still');
 
 if (canvas && !reduced) {
   import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')
