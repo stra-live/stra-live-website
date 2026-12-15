@@ -592,8 +592,10 @@ section.block { padding: 110px 0; position: relative; }
 .coin-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: coin 6s linear infinite; }
 .coin-face { position: absolute; inset: 0; border-radius: 50%; backface-visibility: hidden; background: #fff url("../assets/img/logo-256.png") center / 82% no-repeat;
   box-shadow: inset 0 0 0 4px rgba(255,255,255,.85), 0 18px 30px -12px rgba(0,0,0,.45); }
-.coin-face.back { transform: rotateY(180deg); }
-.coin-inner::before { content: ""; position: absolute; inset: 0; border-radius: 50%; transform: translateZ(-3px); background: #a83a0a; }
+/* the two faces sit either side of the edge disc, so the logo shows from the front and from the back */
+.coin-face { transform: translateZ(2px); }
+.coin-face.back { transform: rotateY(180deg) translateZ(2px); }
+.coin-inner::before { content: ""; position: absolute; inset: 0; border-radius: 50%; transform: translateZ(0); background: #a83a0a; }
 @keyframes coin { to { transform: rotateY(360deg); } }
 
 /* nav pill */
