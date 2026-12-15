@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
 
-  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w, /assets/img/hero-gita-1600.webp 1600w" imagesizes="(max-width: 900px) 100vw, 460px" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w" imagesizes="(max-width: 900px) 260px, 300px" fetchpriority="high">
   <link rel="stylesheet" href="/css/style.css">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.hash)}}})(document.documentElement);</script>
 
@@ -166,21 +166,40 @@
           </ul>
         </div>
         <div class="hero-art">
+          <div class="hero-aura" aria-hidden="true"></div>
           <div class="hero-3d">
-            <div class="banner" data-stage-anchor="bottom">
-              <picture>
-                <source type="image/webp" srcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w, /assets/img/hero-gita-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 460px">
-                <img src="/assets/img/hero-gita.jpg" width="1600" height="900" fetchpriority="high"
-                     alt="Krishna guiding Arjuna on the chariot at Kurukshetra, in white line art on saffron">
-              </picture>
+            <div class="banner hero-phone" data-stage-anchor="bottom" role="img" aria-label="The Stra app playing a Bhagavad Gita lesson, with the next lessons listed below">
+              <div class="hp-screen">
+                <div class="hp-bar"><span class="hp-tag">Course</span><span class="hp-lang">Hindi · English</span></div>
+                <div class="hp-cover">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/img/hero-gita-640.webp 640w, /assets/img/hero-gita-1024.webp 1024w" sizes="(max-width: 900px) 260px, 300px">
+                    <img src="/assets/img/hero-gita.jpg" width="1600" height="900" fetchpriority="high" alt="">
+                  </picture>
+                  <span class="hp-play"><svg aria-hidden="true"><use href="/assets/icons.svg#i-play"/></svg></span>
+                </div>
+                <p class="hp-kicker">Bhagavad Gita</p>
+                <p class="hp-title">Chapter 2 · Sankhya Yoga</p>
+                <div class="hp-progress"><i></i></div>
+                <div class="hp-time"><span>08:12</span><span>21:40</span></div>
+                <ul class="hp-lessons">
+                  <li class="done"><span class="hp-dot"><svg aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg></span><span>Arjuna's question</span></li>
+                  <li class="now"><span class="hp-dot"><svg aria-hidden="true"><use href="/assets/icons.svg#i-play"/></svg></span><span>The soul never dies</span><span class="hp-eq"><i></i><i></i><i></i></span></li>
+                  <li><span class="hp-dot"></span><span>Act without attachment</span><span class="hp-free">Free</span></li>
+                </ul>
+              </div>
             </div>
-            <div class="float-card fc-1">
-              <span class="icon-box"><svg><use href="/assets/icons.svg#i-flame"/></svg></span>
-              <span><strong>Daily streak</strong><small>Learn a little, every day</small></span>
+            <div class="float-card fc-1" aria-hidden="true">
+              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg#i-flame"/></svg></span>
+              <span><strong>12-day streak</strong><small>Keep it going</small></span>
             </div>
-            <div class="float-card fc-2">
-              <span class="icon-box"><svg><use href="/assets/icons.svg#i-chat"/></svg></span>
-              <span><strong>Ask a doubt</strong><small>Your Acharya replies</small></span>
+            <div class="float-card fc-2" aria-hidden="true">
+              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg#i-chat"/></svg></span>
+              <span><strong>Doubt answered</strong><small>by your Acharya</small></span>
+            </div>
+            <div class="float-card fc-3" aria-hidden="true">
+              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg#i-headphones"/></svg></span>
+              <span><strong>Audiobook</strong><small>Ramayana · Hindi</small></span>
             </div>
           </div>
         </div>
