@@ -1,7 +1,7 @@
 """Builds the Hindi pages of the site from the English pages.
 
     python tools/i18n.py extract   list English strings that have no Hindi yet
-    python tools/i18n.py build     write the /hi/ pages
+    python tools/i18n.py build     stamp asset versions, then write the /hi/ pages
     python tools/i18n.py check     fail if a Hindi page still has English text
 
 The English pages are the source. Edit them, add the Hindi for any new text to
@@ -13,6 +13,10 @@ tools/hi.json has three parts:
     text  English text -> Hindi text, for every text, alt, aria-label, title,
           meta description and JSON-LD name/description on the site
     keep  English text that stays as it is on Hindi pages (file names, etc.)
+
+build also adds ?v=<hash> to the CSS, JS and icon links on every page, so
+browsers that cached an older file (the server caches them for 30 days or more)
+fetch the new one as soon as it changes.
 
 Only the Python standard library is needed.
 """
@@ -218,6 +222,22 @@ def json_texts(obj):
             yield from json_texts(v)
 
 
+ASSETS = ("/css/style.css", "/js/main.js", "/js/stage3d.js", "/assets/icons.svg")
+
+
+def stamp_assets():
+    """Put a short content hash after each asset link on the English pages and 404.html."""
+    import hashlib
+    ver = {a: hashlib.sha1((ROOT / a.lstrip("/")).read_bytes()).hexdigest()[:8] for a in ASSETS}
+    pat = re.compile("(" + "|".join(re.escape(a) for a in ASSETS) + r")(\?v=[0-9a-f]+)?")
+    for rel in list(PAGES) + ["404.html"]:
+        f = ROOT / rel
+        old = f.read_text(encoding="utf-8")
+        new = pat.sub(lambda m: m.group(1) + "?v=" + ver[m.group(1)], old)
+        if new != old:
+            f.write_text(new, encoding="utf-8", newline="\n")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
     if cmd == "extract":
@@ -226,6 +246,7 @@ def main():
             translate_page(apply_overrides((ROOT / src).read_text(encoding="utf-8"), used), missing)
         print(json.dumps({k: "" for k in sorted(missing)}, ensure_ascii=False, indent=1))
     elif cmd == "build":
+        stamp_assets()
         missing, used = set(), set()
         for src, dst in PAGES.items():
             build_page(src, dst, missing, used)

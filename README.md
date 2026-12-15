@@ -48,6 +48,10 @@ The Hindi pages are generated. Do not edit files in `hi/` by hand:
 3. Run `python tools/i18n.py build`. It lists any text that has no Hindi yet.
 4. Run `python tools/i18n.py check`. It must print "ok, no English left".
 
+Run `build` after every change to the CSS, JS or icons too, even when no text
+changed. It adds a `?v=` version to those links on every page, so visitors who
+have an older copy cached get the new file straight away.
+
 Each new page also needs its pair of `hreflang` links, an entry in `PAGES` in
 `tools/i18n.py`, and both URLs in `sitemap.xml`.
 
