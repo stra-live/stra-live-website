@@ -219,7 +219,9 @@ function init(THREE) {
       if (anchor.dataset.stageAnchor === 'bottom') aw = Math.max(aw, Math.min(460, w * 0.9));
     }
     anchorGroup.position.set(((cx - cr.left) / w - 0.5) * worldW, -((cy - cr.top) / h - 0.5) * worldH, 0);
-    baseScale = Math.max(0.55, Math.min(lite ? 1.25 : 2.0, ((aw / w) * worldW) / (anchor && anchor.dataset.stageAnchor === 'bottom' ? 4.0 : 6.2)));
+    // a page can lower the smallest size with --stage-min on the anchor (the short legal heroes do)
+    const minScale = (anchor && parseFloat(getComputedStyle(anchor).getPropertyValue('--stage-min'))) || 0.55;
+    baseScale = Math.max(minScale, Math.min(lite ? 1.25 : 2.0, ((aw / w) * worldW) / (anchor && anchor.dataset.stageAnchor === 'bottom' ? 4.0 : 6.2)));
     anchorGroup.scale.setScalar(baseScale);
     void r;
   }

@@ -891,3 +891,19 @@ main > section { overflow-x: clip; }
 .reduce-motion .hp-play::after, .reduce-motion .hp-eq i, .reduce-motion .hero-aura { animation: none; }
 @media (prefers-reduced-motion: reduce) { .hp-play::after, .hp-eq i, .hero-aura, .hero-art .fc-3 { animation: none; } }
 .a11y-simple .hero-aura, .a11y-simple .hp-play::after { display: none; }
+
+/* ================= Legal pages: the lotus is never cut by the next section ================= */
+/* the hero here is short, so the canvas runs on below it and fades out softly instead of ending in a hard line */
+.legal-hero .stage3d { height: calc(100% + 140px + 280px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 58%, transparent 96%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 58%, transparent 96%); }
+.legal-hero .stage-anchor {
+  /* sized from the free space right of the text column, so the rings never reach the text or the screen edge */
+  width: clamp(110px, calc(23.8vw - 110px), 260px); right: clamp(84px, calc(13.1vw - 15px), 260px);
+  top: 50%; transform: translateY(-36%); --stage-min: .3; }
+@media (max-width: 900px) {
+  .legal-hero .stage-anchor { right: -18%; top: 0; width: 64vw; transform: none; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .legal-hero .stage-anchor { right: -6%; width: 40vw; }
+}
