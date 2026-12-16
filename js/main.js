@@ -257,7 +257,15 @@
   if ('IntersectionObserver' in window && !reduced) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); settle(en.target); io.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        // team cards sit at different heights (zig-zag), so show the whole team at once:
+        // otherwise a lower card can stay hidden after jumping to #team
+        var team = en.target.closest('.team-cards');
+        var show = team ? team.querySelectorAll('.reveal') : [en.target];
+        [].forEach.call(show, function (el) {
+          if (el.classList.contains('in')) return;
+          el.classList.add('in'); settle(el); io.unobserve(el);
+        });
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     items.forEach(function (el) { io.observe(el); });
@@ -729,6 +737,32 @@
     stack.addEventListener('click', function () { if (!moved) show((cur + 1) % tabs.length); moved = false; });
     show(0);
   });
+
+  /* ---------- Team cards: fit the big background name ----------
+     The vertical name behind each photo reads from the bottom up, so its first letter sits
+     lowest in the card. On some cards that letter went behind the dark name panel and
+     looked cut. Each name is shrunk, only as much as needed, so it ends just above that
+     panel. Names that already fit keep the full size. */
+  var bgCards = [].slice.call(document.querySelectorAll('.team-cards .pcard'));
+  if (bgCards.length) {
+    var fitNames = function () {
+      bgCards.forEach(function (c) {
+        var n = c.querySelector('.pcard-bgname'), info = c.querySelector('.pcard-info');
+        if (!n || !info) return;
+        n.style.fontSize = '';
+        var len = n.offsetHeight; // layout size, not changed by the card's reveal or tilt animation
+        var room = info.offsetTop + 6 - n.offsetTop;
+        if (len > 0 && room > 0 && len > room) {
+          n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * room / len).toFixed(1) + 'px';
+        }
+      });
+    };
+    var fitTimer;
+    var refit = function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitNames, 120); };
+    fitNames();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
+    window.addEventListener('resize', refit);
+  }
 
   /* ---------- Team photos: load all six together ----------
      They are lazy, so each one started only when it came near the screen, and the lower
