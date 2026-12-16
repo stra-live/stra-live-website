@@ -58,7 +58,7 @@
       date: '2026-12-12', cover: IMG + 'gita-wide.webp',
       content: [
         ['p', 'The Bhagavad Gita is a conversation between Krishna and Arjuna on the battlefield of Kurukshetra, just before the war of the Mahabharata begins. Arjuna does not want to fight his own family, and Krishna answers his doubts.'],
-        ['h2', 'Read a little, every day'],
+        ['h2', 'Read a little every day'],
         ['p', 'You do not need to finish it in a week. Read a few verses a day, with their meaning. Ten minutes is enough to start.'],
         ['h2', 'Start with a translation you understand'],
         ['p', 'Pick an edition with the Sanskrit verse, the meaning of each word and a simple explanation in Hindi or English. Read the explanation first, then go back to the verse.'],
@@ -81,17 +81,17 @@
       slug: 'why-we-light-diyas-on-diwali',
       title: 'Why we light diyas on Diwali',
       title_hi: 'दिवाली पर दीये क्यों जलाते हैं',
-      excerpt: 'The story of Ram’s return to Ayodhya, the puja of Lakshmi, and what the small flame of a diya stands for.',
+      excerpt: 'The story of Rama’s return to Ayodhya, the puja of Lakshmi, and what the small flame of a diya stands for.',
       excerpt_hi: 'राम के अयोध्या लौटने की कथा, लक्ष्मी पूजा, और दीये की छोटी-सी लौ का मतलब।',
-      category: 'Festivals', category_hi: 'त्योहार',
+      category: 'Festival', category_hi: 'त्योहार',
       author: 'Meera Joshi', author_hi: 'मीरा जोशी', authorRole: 'Acharya', authorRole_hi: 'आचार्य',
       date: '2026-12-08', cover: IMG + 'festivals-wide.webp',
       content: [
         ['p', 'Diwali falls on amavasya, the new-moon night, in the month of Kartik. On the darkest night of the month, homes are lit with rows of diyas.'],
-        ['h2', 'Ram comes home'],
-        ['p', 'In the Ramayana tradition, Diwali marks the day Ram returned to Ayodhya with Sita and Lakshman after fourteen years in exile. The people of Ayodhya lit lamps to welcome him.'],
+        ['h2', 'Rama comes home'],
+        ['p', 'In the Ramayana tradition, Diwali marks the day Rama returned to Ayodhya with Sita and Lakshmana after fourteen years in exile. The people of Ayodhya lit lamps to welcome him.'],
         ['h2', 'Lakshmi puja'],
-        ['p', 'On Diwali evening, families worship Lakshmi, the goddess of wealth and well-being, along with Ganesh. Homes are cleaned before the festival so that she is welcomed into a clean, bright house.'],
+        ['p', 'On Diwali evening, families worship Lakshmi, the goddess of wealth and well-being, along with Ganesha. Homes are cleaned before the festival so that she is welcomed into a clean, bright house.'],
         ['h2', 'What the diya stands for'],
         ['p', 'A diya is a small thing: clay, oil and a wick. Yet it pushes back the dark. That is why it is often seen as a sign of knowledge driving away ignorance.'],
         ['p', 'Different regions add their own stories. In some places, the day before Diwali is Naraka Chaturdashi, which remembers Krishna’s victory over the demon Narakasura.']
@@ -113,7 +113,7 @@
       title_hi: 'हनुमान चालीसा: किसने लिखी और इसमें क्या है',
       excerpt: 'Forty verses in Awadhi by Goswami Tulsidas, and why so many people recite them every day.',
       excerpt_hi: 'गोस्वामी तुलसीदास की अवधी में लिखी चालीस चौपाइयाँ, और क्यों इतने लोग इन्हें रोज़ पढ़ते हैं।',
-      category: 'Deity', category_hi: 'देवता',
+      category: 'Deity', category_hi: 'भगवान',
       author: 'Dev Prakash Mishra', author_hi: 'देव प्रकाश मिश्रा', authorRole: 'Acharya', authorRole_hi: 'आचार्य',
       date: '2026-12-03', cover: IMG + 'hanuman.webp',
       content: [
@@ -121,7 +121,7 @@
         ['h2', 'Why “Chalisa”'],
         ['p', 'Chalis means forty. The hymn has forty verses called chaupais, with dohas, or couplets, at the start and at the end.'],
         ['h2', 'What it speaks about'],
-        ['p', 'The verses praise Hanuman’s strength, wisdom and devotion to Ram, and recall moments from the Ramayana: finding Sita in Lanka, bringing the sanjeevani herb for Lakshman, and serving Ram with his whole heart.'],
+        ['p', 'The verses praise Hanuman’s strength, wisdom and devotion to Rama, and recall moments from the Ramayana: finding Sita in Lanka, bringing the sanjeevani herb for Lakshmana, and serving Rama with his whole heart.'],
         ['h2', 'Reciting it with meaning'],
         ['p', 'Many people recite the Chalisa every day, often on Tuesdays and Saturdays. Knowing the meaning of each verse makes it more personal. Try reading one verse and its meaning each day.']
       ],
@@ -139,19 +139,19 @@
       slug: 'valmiki-ramayana-and-ramcharitmanas',
       title: 'Valmiki Ramayana and Ramcharitmanas: what is the difference?',
       title_hi: 'वाल्मीकि रामायण और रामचरितमानस में क्या अंतर है?',
-      excerpt: 'Both tell the story of Ram. One is the ancient Sanskrit epic, the other a 16th-century retelling in Awadhi.',
+      excerpt: 'Both tell the story of Rama. One is the ancient Sanskrit epic, the other a 16th-century retelling in Awadhi.',
       excerpt_hi: 'दोनों में राम की कथा है। एक प्राचीन संस्कृत महाकाव्य है, और दूसरा 16वीं सदी में अवधी में लिखा गया।',
       category: 'Scripture', category_hi: 'शास्त्र',
       author: 'Meera Joshi', author_hi: 'मीरा जोशी', authorRole: 'Acharya', authorRole_hi: 'आचार्य',
       date: '2026-11-27', cover: IMG + 'ramayana.webp',
       content: [
-        ['p', 'When people say “Ramayana”, they may mean one of two famous works. Both tell the story of Ram, but they were written centuries apart, in different languages.'],
+        ['p', 'When people say “Ramayana”, they may mean one of two famous works. Both tell the story of Rama, but they were written centuries apart, in different languages.'],
         ['h2', 'Valmiki Ramayana'],
         ['p', 'Composed in Sanskrit by the sage Valmiki, it is called the adi kavya, the first poem. It has about 24,000 shlokas in seven kands, or books.'],
         ['h2', 'Ramcharitmanas'],
-        ['p', 'Written by Goswami Tulsidas in the 16th century in Awadhi, so that everyone could read and sing the story. It also has seven kands, and it is the version recited in many homes and at Ramlila.'],
+        ['p', 'Goswami Tulsidas wrote it in Awadhi in the 16th century, so that everyone could read and sing the story. It also has seven kands, and it is the version recited in many homes and at Ramlila.'],
         ['h2', 'What changes between them'],
-        ['p', 'The main story is the same. Tulsidas puts more weight on bhakti, devotion to Ram, and some events are told differently. Reading both side by side shows how a story lives on across the centuries.']
+        ['p', 'The main story is the same. Tulsidas puts more weight on bhakti, devotion to Rama, and some events are told differently. Reading both side by side shows how a story lives on across the centuries.']
       ],
       content_hi: [
         ['p', 'जब लोग “रामायण” कहते हैं, तो उनका मतलब दो मशहूर ग्रंथों में से किसी एक से हो सकता है। दोनों में राम की कथा है, पर वे सदियों के अंतर पर, अलग-अलग भाषाओं में लिखे गए।'],

@@ -1222,7 +1222,9 @@ main .section-head { translate: 0 var(--par, 0px); }
   .g-tabs::-webkit-scrollbar { display: none; }
   .g-tab { flex: none; width: auto; max-width: 250px; scroll-snap-align: start; padding: 10px 12px; }
   .g-txt small { display: none; }
-  .g-txt b { font-size: .88rem; white-space: nowrap; }
+  /* long step names wrap to two lines so they stay inside the pill */
+  .g-txt { min-width: 0; }
+  .g-txt b { font-size: .88rem; }
   .g-num { width: 28px; height: 28px; font-size: .8rem; }
   .g-phone-wrap, .g-side { grid-column: 1; grid-row: auto; }
   .g-phone-wrap { width: 240px; margin: 0 auto; }
@@ -1377,7 +1379,10 @@ html.reduce-motion .course-skel { animation: none; }
 .blog-big .blog-title { font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2rem); -webkit-line-clamp: 4; }
 .blog-big .blog-excerpt { font-size: 1rem; -webkit-line-clamp: 4; }
 .blog-big .blog-meta { margin-top: 8px; }
-.blog-filters { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin-bottom: 28px; }
+.blog-filters { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin-bottom: 28px;
+  /* = padding + border + half a button: a full pill on one row, and on phones, where the
+     topics wrap to two rows, the corners follow the buttons instead of cutting into "All" */
+  border-radius: 22px; }
 .blog-filters[hidden] { display: none; }
 /* one blog */
 .blog-post-wrap { max-width: 760px; }
