@@ -29,6 +29,7 @@ css/style.css         All styles; light and dark colour tokens match the Stra ap
 js/main.js            Theme toggle, menu, tabs, 3D tilt, reveal, topics wheel, counters
 js/stage3d.js         WebGL lotus scene in the page heroes (Three.js from a CDN, optional)
 js/courses.js         Featured courses on the home page (sample data, or the backend API)
+js/blogs.js           Blogs: home section, /blogs/ and one blog at /blogs/post/?p=<slug>
 assets/icons.svg      Line icon sprite, used as <svg><use href="/assets/icons.svg#i-name"/></svg>
 assets/img/           Logo, favicon, hero images (WebP + JPG), social share image
 robots.txt        Crawling rules + sitemap link
@@ -102,6 +103,76 @@ The API must allow the site in CORS (`Access-Control-Allow-Origin: https://stral
 snake_case versions (`offer_price`, `avg_rating`, ...) work too. If the backend uses
 other names, add them in `toCourse()` in `js/courses.js`. Text from the API is always
 shown as plain text, never as HTML.
+
+## Blogs
+
+Three places show blogs, all from `js/blogs.js`:
+
+| Where | Element | Shows |
+|---|---|---|
+| Home page | `<section data-blogs data-limit="4">` | the newest 4 blogs |
+| `/blogs/` | `<section data-blog-list>` | every blog, newest first, with topic filters |
+| `/blogs/post/?p=<slug>` | `<article data-blog-post>` | one blog, plus 3 more to read |
+
+**Until the API is ready** they show five sample blogs (`SAMPLE` in `js/blogs.js`, in English
+and Hindi), with a "sample" note.
+
+**To connect the backend**, set `data-api` to the URL that returns the approved blogs, on all
+three elements (in `index.html`, `blogs/index.html` and `blogs/post/index.html`), then run
+`python -X utf8 tools/i18n.py build` so the Hindi pages get it too. On the post page you can
+also set `data-api-post` to the URL of one blog, with `{slug}` where the slug goes
+(for example `https://api.example.com/blogs/{slug}`). Without it, the list is fetched and the
+blog is found in it. If a call fails or takes more than 10 seconds, a short message is shown,
+never the sample blogs.
+
+**Approval.** A blog someone writes goes to the admin first, and only approved blogs may appear on
+the site. The public API should send approved blogs only. As a second check, `isApproved()` hides
+any blog that has a `status` (or `state`, `approvalStatus`) other than `approved`, `published`,
+`live`, `active` or `public`, or an `approved` / `isApproved` / `isPublished` flag that is not true.
+
+Field names it understands (add more in `toBlog()`):
+
+| Field | Names accepted |
+|---|---|
+| slug | `slug`, `id`, `_id`, `uuid` |
+| title | `title`, `heading`, `name` |
+| short text | `excerpt`, `summary`, `shortDescription`, `subtitle`, `metaDescription` |
+| content | `content`, `body`, `blocks`, `contentHtml`, `html`, `text` |
+| topic | `category`, `category.name`, `tags.0.name`, `categories.0.name` |
+| author | `author`, `author.name`, `authorName`, `createdBy.name`, `user.name` |
+| author role / photo | `authorRole`, `author.role`; `authorPhoto`, `author.avatar` |
+| date | `publishedAt`, `approvedAt`, `createdAt`, `date` |
+| cover | `cover`, `coverImage`, `image`, `thumbnail`, `banner` |
+| read time | `readMinutes`, `readTime` (otherwise worked out from the words) |
+
+Content can be HTML, plain text (blank line = new paragraph, `## ` = heading, `- ` = list item)
+or a list of blocks. HTML is cleaned first: only simple tags (paragraphs, headings, lists, bold,
+italic, quotes, links, images) are kept, and scripts, styles and all other attributes are removed.
+
+**Writing a blog.** The `/blogs/` page has a form (`<section id="write" data-blog-form
+data-submit-api="">`). Set `data-submit-api` to the backend URL that saves a new blog, then run the
+Hindi build. The form sends one `POST` with this JSON:
+
+```json
+{ "name": "...", "email": "...", "category": "Scripture", "language": "en",
+  "title": "...", "excerpt": "...", "content": "...", "status": "pending", "source": "website" }
+```
+
+`content` is plain text (blank line = new paragraph, `## ` = heading, `- ` = list item). The backend
+should always save the blog as pending, whatever the request says, and send it to the admin. Only
+after the admin approves it should it appear in the list API above. Any `2xx` answer counts as sent;
+anything else, or no answer within 15 seconds, shows "could not be sent" and keeps the draft.
+
+The form checks every field in the browser (name, a valid email, a topic, a title of 10+ characters,
+a blog of 300+ characters, and the consent box). The backend must check them again, limit how
+often one person can send, and clean the text, because anyone can call the API directly. A hidden
+`website` field catches simple bots: if it is filled, nothing is sent. Until `data-submit-api` is
+set, the form checks the blog and keeps the draft on the device, but says sending opens soon.
+
+**SEO.** Each blog page sets its own title, description, canonical URL, `og:` tags and
+`BlogPosting` structured data. When real blogs arrive, add their URLs
+(`https://stralive.com/blogs/post/?p=<slug>`) to `sitemap.xml`, or have the backend serve a
+sitemap of blogs.
 
 ## SEO checklist for every new page
 

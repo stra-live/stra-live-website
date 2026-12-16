@@ -730,6 +730,34 @@
     show(0);
   });
 
+  /* ---------- Team photos: load all six together ----------
+     They are lazy, so each one started only when it came near the screen, and the lower
+     cards (the zig-zag ones) arrived last. Once the page has loaded, and right away when a
+     link to #team is used, all six are asked for at the same time. */
+  var teamImgs = [].slice.call(document.querySelectorAll('.team-cards img[loading="lazy"]'));
+  if (teamImgs.length) {
+    var teamLoaded = false;
+    var loadTeam = function () {
+      if (teamLoaded) return;
+      teamLoaded = true;
+      teamImgs.forEach(function (img) { img.loading = 'eager'; });
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href$="#team"]');
+      if (a) loadTeam();
+    }, true);
+    if (location.hash === '#team') loadTeam();
+    var whenIdle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 1200); };
+    if (document.readyState === 'complete') whenIdle(loadTeam);
+    else window.addEventListener('load', function () { whenIdle(loadTeam); });
+    if ('IntersectionObserver' in window) {
+      var tio = new IntersectionObserver(function (en) {
+        if (en.some(function (x) { return x.isIntersecting; })) { loadTeam(); tio.disconnect(); }
+      }, { rootMargin: '1200px 0px' });
+      tio.observe(teamImgs[0].closest('section') || teamImgs[0]);
+    }
+  }
+
   /* ---------- Footer year ---------- */
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

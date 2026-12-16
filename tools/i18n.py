@@ -40,6 +40,8 @@ PAGES = {
     "delete-account/index.html": "hi/delete-account/index.html",
     "credits/index.html": "hi/credits/index.html",
     "accessibility/index.html": "hi/accessibility/index.html",
+    "blogs/index.html": "hi/blogs/index.html",
+    "blogs/post/index.html": "hi/blogs/post/index.html",
 }
 URLS = {"/" + k.replace("index.html", ""): "/" + v.replace("index.html", "") for k, v in PAGES.items()}
 
@@ -224,7 +226,7 @@ def json_texts(obj):
             yield from json_texts(v)
 
 
-ASSETS = ("/css/style.css", "/js/main.js", "/js/courses.js", "/js/stage3d.js", "/assets/icons.svg")
+ASSETS = ("/css/style.css", "/js/main.js", "/js/courses.js", "/js/blogs.js", "/js/stage3d.js", "/assets/icons.svg")
 
 
 def stamp_assets():
