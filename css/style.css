@@ -919,7 +919,7 @@ main > section { overflow-x: clip; }
   .audience h3 { margin: 20px 0 12px; }
 }
 
-/* ================= Home hero: the real app screen, with a calm lotus behind it ================= */
+/* ================= Home hero: the real app screen, with soft sparks behind it ================= */
 .hp-screen.hp-real { padding: 30px 0 0; background: #0a0a0a; } /* a status-bar strip, so the notch never sits on the app header */
 .hp-real img { display: block; width: 100%; height: auto; }
 .hero .stage3d.is-on { opacity: .32; }

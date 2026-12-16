@@ -202,6 +202,8 @@ function init(THREE) {
   // data-stage-calm: a smaller, slower lotus that stays in the background (the home hero, so the app stands out)
   const calm = !!(anchor && anchor.hasAttribute('data-stage-calm'));
   const k = calm ? 0.3 : 1;
+  // data-stage-nolotus: only the rising sparks, no lotus and no rings (the home hero)
+  if (anchor && anchor.hasAttribute('data-stage-nolotus')) { lotus.visible = false; ringGroup.visible = false; }
   let worldW = 1, worldH = 1, baseScale = 1;
   function layout() {
     const r = host.getBoundingClientRect();
