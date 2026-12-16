@@ -179,6 +179,8 @@ def build_page(src_rel, dst_rel, missing, used):
     page = page.replace("family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap",
                         "family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600"
                         "&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap")
+    # app screenshots: Hindi pages show the Hindi app (same file names under assets/img/app/hi/)
+    page = page.replace("/assets/img/app/", "/assets/img/app/hi/")
     page = page.replace("<!DOCTYPE html>\n", "<!DOCTYPE html>\n<!-- Built by tools/i18n.py from /" + src_rel + ". Do not edit by hand. -->\n", 1)
     dst = ROOT / dst_rel
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -222,7 +224,7 @@ def json_texts(obj):
             yield from json_texts(v)
 
 
-ASSETS = ("/css/style.css", "/js/main.js", "/js/stage3d.js", "/assets/icons.svg")
+ASSETS = ("/css/style.css", "/js/main.js", "/js/courses.js", "/js/stage3d.js", "/assets/icons.svg")
 
 
 def stamp_assets():

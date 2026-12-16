@@ -488,6 +488,248 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  /* ---------- Hero: the phone plays a short tour of the app (tap, next screen) ---------- */
+  var screenNames = { home: L('Home', 'होम'), search: L('Search', 'खोजें'), course: L('Course', 'कोर्स'), lessons: L('Lessons', 'पाठ'), progress: L('Progress', 'प्रगति') };
+  document.querySelectorAll('[data-demo]').forEach(function (demo) {
+    var shots = [].slice.call(demo.querySelectorAll('.hp-shot'));
+    var tap = demo.querySelector('.hp-tap');
+    var names = shots.map(function (s) { return screenNames[s.getAttribute('data-screen')] || ''; });
+    var cur = 0, timer = null, tapTimer = null, hold = false, visible = true, resumeAt = 0;
+    var art = demo.closest('.hero-3d');
+    var dots = document.createElement('div');
+    dots.className = 'hp-dots';
+    dots.setAttribute('role', 'group');
+    dots.setAttribute('aria-label', L('App screens', 'ऐप की स्क्रीन'));
+    var btns = shots.map(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', names[i] || String(i + 1));
+      b.addEventListener('click', function () { userGo(i); });
+      dots.appendChild(b);
+      return b;
+    });
+    var label = document.createElement('span');
+    label.className = 'hp-label';
+    label.setAttribute('aria-hidden', 'true');
+    dots.appendChild(label);
+    art.appendChild(dots);
+    demo.setAttribute('data-demo-ready', '');
+
+    function show(i) {
+      i = (i + shots.length) % shots.length;
+      shots.forEach(function (s, j) {
+        s.classList.toggle('is-on', j === i);
+        s.classList.toggle('is-off', j !== i && j === cur);
+      });
+      btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      label.textContent = names[i] || '';
+      cur = i;
+    }
+    function tapAt(x, y) {
+      if (reduced || !tap) return;
+      tap.style.left = x + 'px';
+      tap.style.top = y + 'px';
+      tap.classList.remove('is-tapping');
+      void tap.offsetWidth;
+      tap.classList.add('is-tapping');
+    }
+    // tap where a person would tap on this screen to get to the next one
+    function tapSpot() {
+      var s = shots[cur], p = (s.getAttribute('data-tap') || '50,50').split(',');
+      tapAt(s.offsetLeft + s.offsetWidth * p[0] / 100, s.offsetTop + s.offsetHeight * p[1] / 100);
+    }
+    function schedule() {
+      clearTimeout(timer); clearTimeout(tapTimer);
+      if (reduced || hold || !visible || document.hidden) return;
+      var wait = Math.max(0, resumeAt - Date.now());
+      tapTimer = setTimeout(tapSpot, wait + 2600);
+      timer = setTimeout(function () { show(cur + 1); schedule(); }, wait + 3100);
+    }
+    function userGo(i) { show(i); resumeAt = Date.now() + 5000; schedule(); }
+
+    // click (or tap) on the screen: a tap ring where you pressed, then the next screen
+    demo.addEventListener('click', function (e) {
+      var r = demo.getBoundingClientRect();
+      tapAt(e.clientX - r.left, e.clientY - r.top);
+      setTimeout(function () { userGo(cur + 1); }, reduced ? 0 : 260);
+    });
+    // swipe sideways on the screen
+    var sx = null, sy = null;
+    demo.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    demo.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); userGo(cur + (dx < 0 ? 1 : -1)); }
+    });
+    // stop while the mouse rests on the phone, or the hero is off screen
+    if (finePointer) {
+      demo.addEventListener('pointerenter', function () { hold = true; schedule(); });
+      demo.addEventListener('pointerleave', function () { hold = false; schedule(); });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; schedule(); }).observe(demo);
+    }
+    document.addEventListener('visibilitychange', schedule);
+    show(0);
+    schedule();
+  });
+
+  /* ---------- Section headings: words rise in one by one ---------- */
+  if (!reduced && 'IntersectionObserver' in window) {
+    var heads = document.querySelectorAll('main h2');
+    var wio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('words-in'); wio.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    heads.forEach(function (h) {
+      var i = 0;
+      function wrap(node) {
+        var parts = node.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+        parts.forEach(function (t) {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+          var w = document.createElement('span');
+          w.className = 'w';
+          w.style.setProperty('--i', i++);
+          w.textContent = t;
+          frag.appendChild(w);
+        });
+        node.parentNode.replaceChild(frag, node);
+      }
+      [].slice.call(h.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) { if (n.textContent.trim()) wrap(n); }
+        else if (n.nodeType === 1) { n.classList.add('w'); n.style.setProperty('--i', i++); }   // <em> moves as one piece, keeping its gradient
+      });
+      h.classList.add('words');
+      wio.observe(h);
+    });
+  }
+
+  /* ---------- Gentle parallax: section headings drift a little slower than the page ---------- */
+  var parEls = reduced ? [] : [].slice.call(document.querySelectorAll('main .section-head'));
+  /* ---------- Section dots: where you are on the page, click to jump ---------- */
+  var secs = [].slice.call(document.querySelectorAll('main > section[aria-labelledby]')).filter(function (sec) {
+    return document.getElementById(sec.getAttribute('aria-labelledby'));
+  });
+  var secDots = null, secBtns = [];
+  if (secs.length >= 4) {
+    secDots = document.createElement('nav');
+    secDots.className = 'sec-dots';
+    secDots.setAttribute('aria-label', L('Page sections', 'पेज के हिस्से'));
+    secs.forEach(function (sec, i) {
+      var t = document.getElementById(sec.getAttribute('aria-labelledby')).textContent.replace(/\s+/g, ' ').trim();
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', t);
+      b.innerHTML = '<span class="sec-tip" aria-hidden="true"></span>';
+      b.firstChild.textContent = t;
+      b.addEventListener('click', function () {
+        var y = i === 0 ? 0 : sec.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
+      });
+      secDots.appendChild(b);
+      secBtns.push(b);
+    });
+    document.body.appendChild(secDots);
+  }
+  var secCur = -1, ptick = false;
+  function onScroll2() {
+    ptick = false;
+    var vh = window.innerHeight;
+    parEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var p = ((r.top + r.height / 2) - vh / 2) / vh;   // -1 .. 1 around the middle of the screen
+      el.style.setProperty('--par', (Math.max(-1, Math.min(1, p)) * 18).toFixed(1) + 'px');
+    });
+    if (secDots) {
+      var cur = 0;
+      secs.forEach(function (sec, i) { if (sec.getBoundingClientRect().top <= vh * 0.4) cur = i; });
+      if (cur !== secCur) {
+        secBtns.forEach(function (b, i) { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        secCur = cur;
+      }
+      secDots.classList.toggle('is-shown', window.scrollY > vh * 0.35);
+    }
+  }
+  window.addEventListener('scroll', function () { if (!ptick) { ptick = true; requestAnimationFrame(onScroll2); } }, { passive: true });
+  window.addEventListener('resize', onScroll2);
+  onScroll2();
+
+  /* ---------- Learner guide: pick a step, see its app screen ---------- */
+  document.querySelectorAll('[data-guide]').forEach(function (g) {
+    var tabs = Array.prototype.slice.call(g.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var shots = Array.prototype.slice.call(g.querySelectorAll('.hp-shot'));
+    var hint = g.querySelector('.g-hint');
+    var stack = g.querySelector('.hp-stack');
+    var list = g.querySelector('.g-tabs');
+    var prev = g.querySelector('.g-prev');
+    var next = g.querySelector('.g-next');
+    var nextHTML = next.innerHTML;
+    var cur = 0;
+    function placeHint() {
+      // the selected language sits in a different row on the English and Hindi screens
+      var t = ((hi && shots[cur].getAttribute('data-tap-hi')) || shots[cur].getAttribute('data-tap') || '50,50').split(',');
+      hint.style.left = t[0] + '%';
+      // the screen starts below the phone's status-bar strip (--sb)
+      hint.style.top = 'calc(var(--sb, 0px) + (100% - var(--sb, 0px)) * ' + (t[1] / 100) + ')';
+    }
+    function show(i, focus) {
+      if (i < 0 || i >= tabs.length) return;
+      cur = i;
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        t.classList.toggle('is-done', k < i);
+        panels[k].hidden = !on;
+        shots[k].classList.toggle('is-on', on);
+        shots[k].classList.toggle('is-off', k < i);
+      });
+      placeHint();
+      prev.disabled = i === 0;
+      var last = i === tabs.length - 1;
+      next.innerHTML = last ? L('Get the app', 'ऐप डाउनलोड करें') : nextHTML;
+      // keep the chosen step in view when the steps scroll sideways (phones)
+      if (list.scrollWidth > list.clientWidth + 2) {
+        var r = tabs[i].getBoundingClientRect(), lr = list.getBoundingClientRect();
+        if (r.left < lr.left || r.right > lr.right) list.scrollTo({ left: list.scrollLeft + r.left - lr.left - 20, behavior: reduced ? 'auto' : 'smooth' });
+      }
+      if (focus) tabs[i].focus({ preventScroll: true });
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { show(k); });
+      t.addEventListener('keydown', function (e) {
+        var to = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') to = (k + 1) % tabs.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') to = (k - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = tabs.length - 1;
+        if (to !== null) { e.preventDefault(); show(to, true); }
+      });
+    });
+    prev.addEventListener('click', function () { show(cur - 1); });
+    next.addEventListener('click', function () {
+      if (cur < tabs.length - 1) { show(cur + 1); return; }
+      var d = document.getElementById('download');
+      if (d) d.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    });
+    // tap the phone for the next step, swipe it sideways to move either way
+    stack.style.cursor = 'pointer';
+    var x0 = null, moved = false;
+    stack.addEventListener('pointerdown', function (e) { x0 = e.clientX; moved = false; });
+    stack.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { moved = true; show(dx < 0 ? Math.min(cur + 1, tabs.length - 1) : Math.max(cur - 1, 0)); }
+    });
+    stack.addEventListener('click', function () { if (!moved) show((cur + 1) % tabs.length); moved = false; });
+    show(0);
+  });
+
   /* ---------- Footer year ---------- */
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

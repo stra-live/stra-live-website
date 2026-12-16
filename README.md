@@ -28,6 +28,7 @@ delete-account/       How to delete an account (needed for Google Play)
 css/style.css         All styles; light and dark colour tokens match the Stra apps
 js/main.js            Theme toggle, menu, tabs, 3D tilt, reveal, topics wheel, counters
 js/stage3d.js         WebGL lotus scene in the page heroes (Three.js from a CDN, optional)
+js/courses.js         Featured courses on the home page (sample data, or the backend API)
 assets/icons.svg      Line icon sprite, used as <svg><use href="/assets/icons.svg#i-name"/></svg>
 assets/img/           Logo, favicon, hero images (WebP + JPG), social share image
 robots.txt        Crawling rules + sitemap link
@@ -54,6 +55,53 @@ have an older copy cached get the new file straight away.
 
 Each new page also needs its pair of `hreflang` links, an entry in `PAGES` in
 `tools/i18n.py`, and both URLs in `sitemap.xml`.
+
+## Featured courses
+
+The home page has a "Featured courses" section (`#courses`). Its cards are built by
+`js/courses.js`.
+
+**Until the API is ready** it shows six sample courses (in `SAMPLE` in `js/courses.js`),
+with a "Sample courses" note under them. Keep sample prices fair for the course length
+(about ₹100 an hour).
+
+**To connect the backend:**
+
+1. In `index.html`, put the API URL in the section's `data-api` attribute:
+   `<section ... id="courses" data-courses data-api="https://api.example.com/courses/featured" data-limit="6">`
+2. Run `python tools/i18n.py build` so `/hi/` gets the same URL.
+
+That is all. The page then calls the URL with a GET request, shows the first
+`data-limit` courses in the order the API sends them (so the API decides what is
+"featured" or "top rated"), and hides the sample note. If the call fails or takes
+more than 10 seconds, a short message with a link to the app is shown instead.
+The sample data is never shown once `data-api` is set.
+
+The API must allow the site in CORS (`Access-Control-Allow-Origin: https://stralive.com`).
+
+**The response** can be a list, or an object with the list in `data`, `courses`,
+`items` or `results`. For each course these fields are read (the first name found is used):
+
+| Shown on the card | Field names accepted |
+|---|---|
+| Title | `title`, `name` (on Hindi pages `title_hi` first, if sent) |
+| Cover (16:9) | `thumbnail`, `thumbnailUrl`, `cover`, `image` (https or site path) |
+| Video or audiobook | `type`, `courseType`, `contentType` (anything with "audio" = audiobook) |
+| Category | `category`, `category.name`, `categoryName`, `categories[0].name` |
+| Acharya | `acharya`, `acharya.name`, `mentor.name`, `trainer.name`, `creator.name`, `instructor.name` |
+| Rating, count | `rating`, `avgRating` · `ratingCount`, `reviewsCount` |
+| Learners | `learners`, `enrolledCount`, `studentsCount` |
+| Length | `durationMinutes`, or seconds in `durationSeconds`, `totalDuration`, `duration` |
+| Lessons | `lessons`, `lessonsCount`, `totalLessons` |
+| Free previews | `freePreviews`, `freePreviewCount`, `previewCount` |
+| Price | `offerPrice` / `discountPrice` / `salePrice`, else `price` (0 = free) |
+| Struck price | `mrp`, `originalPrice`, `listPrice`, or `price` when an offer price is sent |
+| Free course | `isFree: true`, or a price of 0 |
+| Card link | `url`, `webUrl`, `shareUrl`, `deepLink` (otherwise the download section) |
+
+snake_case versions (`offer_price`, `avg_rating`, ...) work too. If the backend uses
+other names, add them in `toCourse()` in `js/courses.js`. Text from the API is always
+shown as plain text, never as HTML.
 
 ## SEO checklist for every new page
 

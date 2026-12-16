@@ -202,8 +202,9 @@ function init(THREE) {
   // data-stage-calm: a smaller, slower lotus that stays in the background (the home hero, so the app stands out)
   const calm = !!(anchor && anchor.hasAttribute('data-stage-calm'));
   const k = calm ? 0.3 : 1;
-  // data-stage-nolotus: only the rising sparks, no lotus and no rings (the home hero)
-  if (anchor && anchor.hasAttribute('data-stage-nolotus')) { lotus.visible = false; ringGroup.visible = false; }
+  const noLotus = !!(anchor && anchor.hasAttribute('data-stage-nolotus'));
+  // data-stage-nolotus: the rings, dotted circle and sparks stay, the lotus flower goes (the home hero)
+  if (noLotus) { petals.forEach((m) => { m.visible = false; }); bindu.visible = false; halo.visible = false; core.visible = false; }
   let worldW = 1, worldH = 1, baseScale = 1;
   function layout() {
     const r = host.getBoundingClientRect();
@@ -219,6 +220,8 @@ function init(THREE) {
       const a = anchor.getBoundingClientRect();
       cx = a.left + a.width / 2;
       cy = anchor.dataset.stageAnchor === 'bottom' ? a.bottom + a.height * 0.02 : a.top + a.height / 2;
+      // with no lotus under the phone, the rings sit higher, behind its lower half
+      if (noLotus) cy = a.top + a.height * 0.62;
       aw = a.width;
       // the hero lotus keeps a large size even when the banner is small
       if (anchor.dataset.stageAnchor === 'bottom') aw = Math.max(aw, Math.min(calm ? 240 : 460, w * 0.9));
