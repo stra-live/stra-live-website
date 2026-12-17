@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=61db13ca">
+  <link rel="stylesheet" href="/css/style.css?v=4655ef19">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.search+location.hash)}}})(document.documentElement);</script>
 
   <script type="application/ld+json">
@@ -111,13 +111,12 @@
       <div class="wrap">
         <ol class="crumbs" aria-label="आप यहाँ हैं"><li><a href="/hi/">होम</a></li><li aria-current="page">ब्लॉग</li></ol>
         <h1 id="page-title">Stra ब्लॉग</h1>
-        <p class="lead">सनातन धर्म की कथाएँ, उनके अर्थ और आसान गाइड, Stra के आचार्यों और शिक्षार्थियों की ओर से। हर ब्लॉग लाइव होने से पहले Stra की टीम चेक करती है।</p>
-        <p class="blog-hero-cta"><a class="btn btn-primary" href="#write">ब्लॉग लिखें</a></p>
+        <p class="lead">सनातन धर्म की कथाएँ, उनके अर्थ और आसान गाइड, Stra के आचार्यों की ओर से।</p>
       </div>
     </section>
 
-    <!-- data-api: the backend URL that returns approved blogs (GET, JSON). Leave it empty for the sample blogs. See README, "Blogs". -->
-    <section class="block blog-list" style="padding-top:8px" data-blog-list data-api="" aria-label="सारे ब्लॉग">
+    <!-- Every blog from the Stra API, newest first, loaded by js/blogs.js. See README, "Blogs". -->
+    <section class="block blog-list" style="padding-top:8px" data-blog-list aria-label="सारे ब्लॉग">
       <div class="wrap">
         <div class="course-filters blog-filters" role="group" aria-label="विषय के हिसाब से ब्लॉग दिखाएँ" hidden></div>
         <ul class="blog-grid" aria-busy="true" aria-label="सारे ब्लॉग">
@@ -126,89 +125,6 @@
           <li class="course-skel" aria-hidden="true"></li>
         </ul>
         <noscript><p class="course-note">ब्लॉग पढ़ने के लिए ब्राउज़र में जावास्क्रिप्ट चालू करें।</p></noscript>
-        <p class="course-note blog-sample">ये नमूने के ब्लॉग हैं। असली ब्लॉग पब्लिश होने तक नाम और तारीख़ें सिर्फ़ उदाहरण हैं।</p>
-      </div>
-    </section>
-
-    <!-- ===== Write a blog =====
-         data-submit-api: the backend URL that receives a new blog (POST, JSON). The blog is saved as
-         "pending" and is shown on the site only after an admin approves it. See README, "Blogs". -->
-    <section class="block about" id="write" data-blog-form data-submit-api="" aria-labelledby="write-title">
-      <div class="wrap bform-wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Stra के लिए लिखें</span>
-          <h2 id="write-title">जो सीखा है, <em>वह सबके साथ बाँटिए।</em></h2>
-          <p>किसी ग्रंथ, भगवान, त्योहार या अपने रोज़ के अभ्यास पर ब्लॉग लिखिए। Stra की टीम हर ब्लॉग पहले पढ़ती है। मंज़ूरी मिलते ही यह यहाँ और होम पेज पर दिखता है।</p>
-        </div>
-        <form class="bform" novalidate>
-          <div class="bform-row">
-            <div class="bform-field">
-              <label for="bf-name">आपका नाम <span class="bform-req" aria-hidden="true">*</span></label>
-              <input id="bf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="bf-name-err">
-              <p class="bform-err" id="bf-name-err" hidden></p>
-            </div>
-            <div class="bform-field">
-              <label for="bf-email">ईमेल <span class="bform-req" aria-hidden="true">*</span></label>
-              <input id="bf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="bf-email-hint bf-email-err">
-              <p class="bform-hint" id="bf-email-hint">सिर्फ़ आपके ब्लॉग के बारे में बताने के लिए। यह साइट पर कभी नहीं दिखता।</p>
-              <p class="bform-err" id="bf-email-err" hidden></p>
-            </div>
-          </div>
-          <div class="bform-row">
-            <div class="bform-field">
-              <label for="bf-topic">विषय <span class="bform-req" aria-hidden="true">*</span></label>
-              <select id="bf-topic" name="category" required aria-describedby="bf-topic-err">
-                <option value="">विषय चुनें</option>
-                <option value="Scripture">शास्त्र</option>
-                <option value="Deity">भगवान</option>
-                <option value="Festival">त्योहार</option>
-                <option value="Tradition">परंपरा</option>
-                <option value="Daily practice">रोज़ की आदत</option>
-                <option value="Other">अन्य</option>
-              </select>
-              <p class="bform-err" id="bf-topic-err" hidden></p>
-            </div>
-            <div class="bform-field">
-              <label for="bf-lang">आपके ब्लॉग की भाषा</label>
-              <select id="bf-lang" name="language">
-                <option value="en">इंग्लिश</option>
-                <option value="hi">हिंदी</option>
-              </select>
-            </div>
-          </div>
-          <div class="bform-field">
-            <label for="bf-title">ब्लॉग का टाइटल <span class="bform-req" aria-hidden="true">*</span></label>
-            <input id="bf-title" name="title" type="text" minlength="10" maxlength="120" required aria-describedby="bf-title-err">
-            <p class="bform-err" id="bf-title-err" hidden></p>
-          </div>
-          <div class="bform-field">
-            <label for="bf-summary">छोटा सार</label>
-            <input id="bf-summary" name="excerpt" type="text" maxlength="200" aria-describedby="bf-summary-hint">
-            <p class="bform-hint" id="bf-summary-hint">एक-दो लाइनें, जो ब्लॉग के कार्ड पर दिखेंगी। ज़रूरी नहीं।</p>
-          </div>
-          <div class="bform-field">
-            <label for="bf-content">आपका ब्लॉग <span class="bform-req" aria-hidden="true">*</span></label>
-            <textarea id="bf-content" name="content" rows="12" minlength="300" maxlength="20000" required aria-describedby="bf-content-hint bf-content-count bf-content-err"></textarea>
-            <p class="bform-hint" id="bf-content-hint">कम से कम 300 अक्षर। नए पैराग्राफ़ के लिए एक लाइन खाली छोड़ें। हेडिंग के लिए लाइन ## से, और लिस्ट के लिए - से शुरू करें।</p>
-            <p class="bform-count" id="bf-content-count" aria-live="polite">0 / 20,000</p>
-            <p class="bform-err" id="bf-content-err" hidden></p>
-          </div>
-          <div class="bform-field bform-check">
-            <input id="bf-agree" name="agree" type="checkbox" required aria-describedby="bf-agree-err">
-            <label for="bf-agree">यह ब्लॉग मैंने ख़ुद लिखा है। मैं सहमत हूँ कि Stra इसे रिव्यू करे, इसमें छोटे बदलाव करे और इसे मेरे नाम के साथ पब्लिश करे।</label>
-            <p class="bform-err" id="bf-agree-err" hidden></p>
-          </div>
-          <div class="bform-trap" aria-hidden="true">
-            <label for="bf-website">इसे ख़ाली छोड़ें</label>
-            <input id="bf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="bform-foot">
-            <button class="btn btn-primary" type="submit">भेजें</button>
-            <p class="bform-note">भेजने तक आपका ड्राफ़्ट इसी डिवाइस पर सेव रहता है।</p>
-          </div>
-          <p class="bform-status" role="status" aria-live="polite" hidden></p>
-        </form>
-        <noscript><p class="course-note">ब्लॉग भेजने के लिए ब्राउज़र में जावास्क्रिप्ट चालू करें।</p></noscript>
       </div>
     </section>
 
@@ -279,7 +195,8 @@
     </div>
   </footer>
 
-  <script src="/js/blogs.js?v=efb78a5d" defer></script>
+  <script src="/js/api.js?v=5f8f82ba" defer></script>
+  <script src="/js/blogs.js?v=c8e2a08a" defer></script>
   <script src="/js/main.js?v=65078f4b" defer></script>
   <script type="module" src="/js/stage3d.js?v=5cc5aafe"></script>
 </body>

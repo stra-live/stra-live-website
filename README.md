@@ -28,8 +28,10 @@ delete-account/       How to delete an account (needed for Google Play)
 css/style.css         All styles; light and dark colour tokens match the Stra apps
 js/main.js            Theme toggle, menu, tabs, 3D tilt, reveal, topics wheel, counters
 js/stage3d.js         WebGL lotus scene in the page heroes (Three.js from a CDN, optional)
-js/courses.js         Featured courses on the home page (sample data, or the backend API)
+js/api.js             The Stra API address used by courses.js and blogs.js
+js/courses.js         Courses: top courses on the home page, every course on /learn/
 js/blogs.js           Blogs: home section, /blogs/ and one blog at /blogs/post/?p=<slug>
+netlify/              Netlify edge function that adds share previews to blog pages
 assets/icons.svg      Line icon sprite, used as <svg><use href="/assets/icons.svg#i-name"/></svg>
 assets/img/           Logo, favicon, hero images (WebP + JPG), social share image
 robots.txt        Crawling rules + sitemap link
@@ -57,122 +59,90 @@ have an older copy cached get the new file straight away.
 Each new page also needs its pair of `hreflang` links, an entry in `PAGES` in
 `tools/i18n.py`, and both URLs in `sitemap.xml`.
 
-## Featured courses
+## The Stra API (courses and blogs)
 
-The home page has a "Featured courses" section (`#courses`). Its cards are built by
-`js/courses.js`.
+Courses and blogs come from the consumer API (the same one the learner app uses), under
+`/public/v1`. These calls need no login, token or key. The address is in one place:
+`API` in `js/api.js`. To move to another server (for example from dev to live), change it
+there and in `netlify/edge-functions/blog-meta.js`, then run `python -X utf8 tools/i18n.py build`.
 
-**Until the API is ready** it shows six sample courses (in `SAMPLE` in `js/courses.js`),
-with a "Sample courses" note under them. Keep sample prices fair for the course length
-(about ₹100 an hour).
+The server must allow the site's address in CORS (stralive.com, www.stralive.com and
+stra-live.netlify.app). Tell the backend team before adding another domain or a staging site.
+The API caches lists for 5 minutes, so a newly approved blog can take up to 5 minutes to appear.
 
-**To connect the backend:**
+**Local testing.** Browsers block the API from localhost (CORS), so on localhost the site
+calls `/public/v1` on its own address instead. Serve the site with a small local server that
+passes `/public/v1/...` on to the API (server to server, where CORS does not apply).
 
-1. In `index.html`, put the API URL in the section's `data-api` attribute:
-   `<section ... id="courses" data-courses data-api="https://api.example.com/courses/featured" data-limit="6">`
-2. Run `python tools/i18n.py build` so `/hi/` gets the same URL.
+## Courses
 
-That is all. The page then calls the URL with a GET request, shows the first
-`data-limit` courses in the order the API sends them (so the API decides what is
-"featured" or "top rated"), and hides the sample note. If the call fails or takes
-more than 10 seconds, a short message with a link to the app is shown instead.
-The sample data is never shown once `data-api` is set.
-
-The API must allow the site in CORS (`Access-Control-Allow-Origin: https://stralive.com`).
-
-**The response** can be a list, or an object with the list in `data`, `courses`,
-`items` or `results`. For each course these fields are read (the first name found is used):
-
-| Shown on the card | Field names accepted |
-|---|---|
-| Title | `title`, `name` (on Hindi pages `title_hi` first, if sent) |
-| Cover (16:9) | `thumbnail`, `thumbnailUrl`, `cover`, `image` (https or site path) |
-| Video or audiobook | `type`, `courseType`, `contentType` (anything with "audio" = audiobook) |
-| Category | `category`, `category.name`, `categoryName`, `categories[0].name` |
-| Acharya | `acharya`, `acharya.name`, `mentor.name`, `trainer.name`, `creator.name`, `instructor.name` |
-| Rating, count | `rating`, `avgRating` · `ratingCount`, `reviewsCount` |
-| Learners | `learners`, `enrolledCount`, `studentsCount` |
-| Length | `durationMinutes`, or seconds in `durationSeconds`, `totalDuration`, `duration` |
-| Lessons | `lessons`, `lessonsCount`, `totalLessons` |
-| Free previews | `freePreviews`, `freePreviewCount`, `previewCount` |
-| Price | `offerPrice` / `discountPrice` / `salePrice`, else `price` (0 = free) |
-| Struck price | `mrp`, `originalPrice`, `listPrice`, or `price` when an offer price is sent |
-| Free course | `isFree: true`, or a price of 0 |
-| Card link | `url`, `webUrl`, `shareUrl`, `deepLink` (otherwise the download section) |
-
-snake_case versions (`offer_price`, `avg_rating`, ...) work too. If the backend uses
-other names, add them in `toCourse()` in `js/courses.js`. Text from the API is always
-shown as plain text, never as HTML.
-
-## Blogs
-
-Three places show blogs, all from `js/blogs.js`:
+`js/courses.js` builds the course cards in two places:
 
 | Where | Element | Shows |
 |---|---|---|
-| Home page | `<section data-blogs data-limit="4">` | the newest 4 blogs |
+| Home page | `<section data-courses="featured" data-limit="6" data-min="20">` | the top courses |
+| `/learn/` | `<section data-courses="all" data-size="12">` | every course, with filters and "Load more" |
+
+**Top courses on the home page.** Every course with ratings is ranked by a weighted rating
+(`GET /courses?sort=rating`):
+
+    score = (ratings x its average + data-min x average of all courses) / (ratings + data-min)
+
+A course with only a few ratings is pulled towards the average of all courses, so 2 ratings of
+5 stars do not beat 400 ratings of 4.8. Once a course has many more than `data-min` (20) ratings,
+its score is close to its own average. Ties go to the course with more learners. The first
+`data-limit` (6) are shown. If fewer courses have ratings, the rest comes from Stra's own featured
+list (`GET /courses/featured`). "See all courses" under them opens `/learn/#courses`.
+
+**All courses on /learn/.** The four filters (sort, type, price, language) sit at the top of a
+window that scrolls on its own (`.course-scroll`). `GET /courses` loads `data-size` courses at a
+time; the next ones load as the window nears its end, while the API says `hasNext` (a "Load more"
+button is there too, for keyboards). A visit to `/learn/#courses` lands on this window once the
+page has loaded.
+
+**On each card:** cover (16:9), video or audiobook, free lessons, category, title, Acharya,
+"★ 4.6 (128)" (or "New" when there are no ratings), learners, length, lessons, languages and the
+price ("Free", or the price with the MRP struck through). Courses are bought and watched in the app,
+so a card opens the page's download section. Text from the API is always shown as plain text.
+
+If the API cannot be reached, a short message with a link to the app is shown instead.
+
+## Blogs
+
+Blogs are written and approved in the Stra admin portal; the website only shows them. The API sends
+approved blogs only, newest first. `js/blogs.js` shows them in three places:
+
+| Where | Element | Shows |
+|---|---|---|
+| Home page | `<section data-blogs data-limit="4">` | the newest 4 blogs ("No blogs yet" while there are none) |
 | `/blogs/` | `<section data-blog-list>` | every blog, newest first, with topic filters |
 | `/blogs/post/?p=<slug>` | `<article data-blog-post>` | one blog, plus 3 more to read |
 
-**Until the API is ready** they show five sample blogs (`SAMPLE` in `js/blogs.js`, in English
-and Hindi), with a "sample" note.
+Keep the `/blogs/post/?p=<slug>` path: the admin portal builds its "View on website" links in this form.
 
-**To connect the backend**, set `data-api` to the URL that returns the approved blogs, on all
-three elements (in `index.html`, `blogs/index.html` and `blogs/post/index.html`), then run
-`python -X utf8 tools/i18n.py build` so the Hindi pages get it too. On the post page you can
-also set `data-api-post` to the URL of one blog, with `{slug}` where the slug goes
-(for example `https://api.example.com/blogs/{slug}`). Without it, the list is fetched and the
-blog is found in it. If a call fails or takes more than 10 seconds, a short message is shown,
-never the sample blogs.
+**Topics.** The API sends one of `Scripture`, `Deity`, `Festival`, `Tradition`, `Daily practice`,
+`Other`. The Hindi pages show them in Hindi (`TOPIC_HI` in `js/blogs.js`).
 
-**Approval.** A blog someone writes goes to the admin first, and only approved blogs may appear on
-the site. The public API should send approved blogs only. As a second check, `isApproved()` hides
-any blog that has a `status` (or `state`, `approvalStatus`) other than `approved`, `published`,
-`live`, `active` or `public`, or an `approved` / `isApproved` / `isPublished` flag that is not true.
+**Language.** Each blog is written in one language (`language`: `en` or `hi`). The lists follow the
+page: English pages ask the API for English blogs only, Hindi pages for Hindi blogs only
+(`GET /blogs?language=en|hi`). A blog opened by its link (`?p=<slug>`) shows on either page, and its
+title and text get the blog's own `lang`.
 
-Field names it understands (add more in `toBlog()`):
+**Content.** The API sends the body as ready-made HTML with only `p`, `br`, `h2`, `h3`, `ul`, `li`,
+`figure`, `img` and `figcaption`. It is still cleaned in the browser: anything else is dropped.
 
-| Field | Names accepted |
-|---|---|
-| slug | `slug`, `id`, `_id`, `uuid` |
-| title | `title`, `heading`, `name` |
-| short text | `excerpt`, `summary`, `shortDescription`, `subtitle`, `metaDescription` |
-| content | `content`, `body`, `blocks`, `contentHtml`, `html`, `text` |
-| topic | `category`, `category.name`, `tags.0.name`, `categories.0.name` |
-| author | `author`, `author.name`, `authorName`, `createdBy.name`, `user.name` |
-| author role / photo | `authorRole`, `author.role`; `authorPhoto`, `author.avatar` |
-| date | `publishedAt`, `approvedAt`, `createdAt`, `date` |
-| cover | `cover`, `coverImage`, `image`, `thumbnail`, `banner` |
-| read time | `readMinutes`, `readTime` (otherwise worked out from the words) |
+**Previews.** Admins can share `/blogs/post/?preview=<token>` to check an unpublished blog. The page
+then calls `GET /blogs/preview/<token>` (never cached), shows a yellow "Preview" bar with the blog's
+state, and is marked `noindex, nofollow` with no canonical link. An expired link (they last 7 days)
+says so.
 
-Content can be HTML, plain text (blank line = new paragraph, `## ` = heading, `- ` = list item)
-or a list of blocks. HTML is cleaned first: only simple tags (paragraphs, headings, lists, bold,
-italic, quotes, links, images) are kept, and scripts, styles and all other attributes are removed.
-
-**Writing a blog.** The `/blogs/` page has a form (`<section id="write" data-blog-form
-data-submit-api="">`). Set `data-submit-api` to the backend URL that saves a new blog, then run the
-Hindi build. The form sends one `POST` with this JSON:
-
-```json
-{ "name": "...", "email": "...", "category": "Scripture", "language": "en",
-  "title": "...", "excerpt": "...", "content": "...", "status": "pending", "source": "website" }
-```
-
-`content` is plain text (blank line = new paragraph, `## ` = heading, `- ` = list item). The backend
-should always save the blog as pending, whatever the request says, and send it to the admin. Only
-after the admin approves it should it appear in the list API above. Any `2xx` answer counts as sent;
-anything else, or no answer within 15 seconds, shows "could not be sent" and keeps the draft.
-
-The form checks every field in the browser (name, a valid email, a topic, a title of 10+ characters,
-a blog of 300+ characters, and the consent box). The backend must check them again, limit how
-often one person can send, and clean the text, because anyone can call the API directly. A hidden
-`website` field catches simple bots: if it is filled, nothing is sent. Until `data-submit-api` is
-set, the form checks the blog and keeps the draft on the device, but says sending opens soon.
-
-**SEO.** Each blog page sets its own title, description, canonical URL, `og:` tags and
-`BlogPosting` structured data. When real blogs arrive, add their URLs
-(`https://stralive.com/blogs/post/?p=<slug>`) to `sitemap.xml`, or have the backend serve a
-sitemap of blogs.
+**SEO and share previews.** In the browser, each blog page sets its title, description, canonical
+URL, `og:` tags, `article:published_time` and `BlogPosting` data. WhatsApp, Facebook and many bots do
+not run JavaScript, so on Netlify the edge function `netlify/edge-functions/blog-meta.js` writes the
+same title, description, image and link into the page before it is sent. The function must be
+deployed with the site (`netlify deploy` run from this folder picks it up). On another host
+(for example Hostinger) the same needs a server-side step, or share previews show the general
+Stra title and image.
 
 ## SEO checklist for every new page
 

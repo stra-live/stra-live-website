@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=61db13ca">
+  <link rel="stylesheet" href="/css/style.css?v=4655ef19">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.search+location.hash)}}})(document.documentElement);</script>
 
   <script type="application/ld+json">
@@ -230,6 +230,63 @@
       </div>
     </section>
 
+    <!-- ===== All courses =====
+         Every live course from the Stra API, loaded by js/courses.js, in a window that scrolls on its own.
+         More courses load as the window is scrolled. data-size: how many load at a time. See README, "Courses". -->
+    <section class="block" id="courses" data-courses="all" data-size="12" aria-labelledby="courses-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">सारे कोर्स</span>
+          <h2 id="courses-title">हर कोर्स, <em>एक ही जगह पर।</em></h2>
+          <p>Stra पर मौजूद वीडियो कोर्स और ऑडियोबुक देखिए। मुफ़्त पाठ देखने और सीखना शुरू करने के लिए कोई भी कोर्स ऐप में खोलिए।</p>
+        </div>
+        <div class="course-panel">
+        <form class="course-tools" aria-label="कोर्स फ़िल्टर करें">
+          <label class="course-tool"><span class="sr-only">क्रम</span>
+            <select name="sort">
+              <option value="popular">सबसे लोकप्रिय</option>
+              <option value="rating">सबसे अच्छी रेटिंग</option>
+              <option value="newest">सबसे नए</option>
+              <option value="price_low">सबसे सस्ते</option>
+              <option value="price_high">सबसे महंगे</option>
+            </select>
+          </label>
+          <label class="course-tool"><span class="sr-only">प्रकार</span>
+            <select name="type">
+              <option value="">सभी तरह के</option>
+              <option value="video">वीडियो कोर्स</option>
+              <option value="audiobook">ऑडियोबुक</option>
+            </select>
+          </label>
+          <label class="course-tool"><span class="sr-only">कीमत</span>
+            <select name="price">
+              <option value="">मुफ़्त और पेड</option>
+              <option value="free">मुफ़्त</option>
+              <option value="paid">पेड</option>
+            </select>
+          </label>
+          <label class="course-tool"><span class="sr-only">भाषा</span>
+            <select name="language">
+              <option value="">सभी भाषाएँ</option>
+              <option value="hi">हिंदी</option>
+              <option value="en">इंग्लिश</option>
+            </select>
+          </label>
+          <p class="course-count" aria-live="polite" hidden></p>
+        </form>
+        <div class="course-scroll" tabindex="0" role="region" aria-label="सारे कोर्स">
+          <ul class="course-grid course-grid-all" aria-busy="true" aria-label="सारे कोर्स">
+            <li class="course-skel" aria-hidden="true"></li>
+            <li class="course-skel" aria-hidden="true"></li>
+            <li class="course-skel" aria-hidden="true"></li>
+          </ul>
+          <p class="course-more" hidden><button type="button" class="btn btn-ghost">और कोर्स देखें</button></p>
+        </div>
+        </div>
+        <noscript><p class="course-note">सारे कोर्स देखने के लिए Stra ऐप खोलें।</p></noscript>
+      </div>
+    </section>
+
     <!-- Step-by-step guide -->
     <section class="block about" id="start" aria-labelledby="start-title">
       <div class="wrap">
@@ -321,7 +378,7 @@
                 <div class="cp-learn"><h5>आप क्या सीखेंगे</h5><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>कर्तव्य, कर्म और भक्ति पर गीता क्या कहती है</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>कृष्ण की सीख को रोज़ की ज़िंदगी में कैसे अपनाएँ</li></ul></div>
               </div>
             </div>
-            <div class="cp-bar"><div class="cp-price"><b>&#8377;299</b><span><s>&#8377;599</s> <i>50% छूट</i></span></div><span class="cp-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7.5H6.2"/></svg></span><span class="cp-enrol">अभी ख़रीदें</span></div>
+            <div class="cp-bar"><div class="cp-price"><b>&#8377;299</b><span><s>&#8377;599</s> <i>50% छूट</i></span></div><span class="cp-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7.5H6.2"/></svg></span><span class="cp-enroll">अभी ख़रीदें</span></div>
           </div>
         </div>
         </div>
@@ -414,6 +471,8 @@
     </div>
   </footer>
 
+  <script src="/js/api.js?v=5f8f82ba" defer></script>
+  <script src="/js/courses.js?v=b0bd7ee7" defer></script>
   <script src="/js/main.js?v=65078f4b" defer></script>
   <script type="module" src="/js/stage3d.js?v=5cc5aafe"></script>
 </body>

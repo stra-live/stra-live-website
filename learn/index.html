@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=61db13ca">
+  <link rel="stylesheet" href="/css/style.css?v=4655ef19">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.search+location.hash)}}})(document.documentElement);</script>
 
   <script type="application/ld+json">
@@ -62,7 +62,7 @@
           { "@type": "Question", "name": "Can I listen to lessons with my screen off?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Audiobooks keep playing in the background, with speed control and a sleep timer." } },
           { "@type": "Question", "name": "What if I do not understand something in a lesson?", "acceptedAnswer": { "@type": "Answer", "text": "Ask a doubt on the course. The Acharya and other learners can answer, and you get a notification when they do." } },
           { "@type": "Question", "name": "Will I lose my place if I stop in the middle?", "acceptedAnswer": { "@type": "Answer", "text": "No. Stra remembers where you stopped, so you can resume from the same point, and shows your progress for every course." } },
-          { "@type": "Question", "name": "Can I use Stra without an account?", "acceptedAnswer": { "@type": "Answer", "text": "You can browse courses as a guest. To enrol, track progress and ask doubts, sign in with your mobile number and an OTP." } }
+          { "@type": "Question", "name": "Can I use Stra without an account?", "acceptedAnswer": { "@type": "Answer", "text": "You can browse courses as a guest. To enroll, track progress and ask doubts, sign in with your mobile number and an OTP." } }
         ]
       }
     ]
@@ -189,6 +189,63 @@
       </div>
     </section>
 
+    <!-- ===== All courses =====
+         Every live course from the Stra API, loaded by js/courses.js, in a window that scrolls on its own.
+         More courses load as the window is scrolled. data-size: how many load at a time. See README, "Courses". -->
+    <section class="block" id="courses" data-courses="all" data-size="12" aria-labelledby="courses-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">All courses</span>
+          <h2 id="courses-title">Every course, <em>in one place.</em></h2>
+          <p>Browse the video courses and audiobooks on Stra. Open any course in the app to watch the free lessons and start learning.</p>
+        </div>
+        <div class="course-panel">
+        <form class="course-tools" aria-label="Filter courses">
+          <label class="course-tool"><span class="sr-only">Sort by</span>
+            <select name="sort">
+              <option value="popular">Most popular</option>
+              <option value="rating">Top rated</option>
+              <option value="newest">Newest</option>
+              <option value="price_low">Lowest price</option>
+              <option value="price_high">Highest price</option>
+            </select>
+          </label>
+          <label class="course-tool"><span class="sr-only">Type</span>
+            <select name="type">
+              <option value="">All types</option>
+              <option value="video">Video courses</option>
+              <option value="audiobook">Audiobooks</option>
+            </select>
+          </label>
+          <label class="course-tool"><span class="sr-only">Price</span>
+            <select name="price">
+              <option value="">Free and paid</option>
+              <option value="free">Free</option>
+              <option value="paid">Paid</option>
+            </select>
+          </label>
+          <label class="course-tool"><span class="sr-only">Language</span>
+            <select name="language">
+              <option value="">All languages</option>
+              <option value="hi">Hindi</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <p class="course-count" aria-live="polite" hidden></p>
+        </form>
+        <div class="course-scroll" tabindex="0" role="region" aria-label="All courses">
+          <ul class="course-grid course-grid-all" aria-busy="true" aria-label="All courses">
+            <li class="course-skel" aria-hidden="true"></li>
+            <li class="course-skel" aria-hidden="true"></li>
+            <li class="course-skel" aria-hidden="true"></li>
+          </ul>
+          <p class="course-more" hidden><button type="button" class="btn btn-ghost">Load more courses</button></p>
+        </div>
+        </div>
+        <noscript><p class="course-note">Open the Stra app to see every course.</p></noscript>
+      </div>
+    </section>
+
     <!-- Step-by-step guide -->
     <section class="block about" id="start" aria-labelledby="start-title">
       <div class="wrap">
@@ -248,7 +305,7 @@
       <div class="wrap split">
         <div>
           <div class="section-head reveal" style="margin-bottom:24px">
-            <span class="eyebrow">Enrol with confidence</span>
+            <span class="eyebrow">Enroll with confidence</span>
             <h2 id="buy-title">Know what you get <em>before you pay.</em></h2>
           </div>
           <ul class="list-points">
@@ -280,7 +337,7 @@
                 <div class="cp-learn"><h5>What you'll learn</h5><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>What the Gita says about duty, action and devotion</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>How to bring Krishna's advice into daily life</li></ul></div>
               </div>
             </div>
-            <div class="cp-bar"><div class="cp-price"><b>&#8377;299</b><span><s>&#8377;599</s> <i>50% off</i></span></div><span class="cp-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7.5H6.2"/></svg></span><span class="cp-enrol">Buy now</span></div>
+            <div class="cp-bar"><div class="cp-price"><b>&#8377;299</b><span><s>&#8377;599</s> <i>50% off</i></span></div><span class="cp-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7.5H6.2"/></svg></span><span class="cp-enroll">Buy now</span></div>
           </div>
         </div>
         </div>
@@ -300,7 +357,7 @@
           <details><summary>Can I listen to lessons with my screen off?</summary><p>Yes. Audiobooks keep playing in the background, with speed control and a sleep timer.</p></details>
           <details><summary>What if I do not understand something in a lesson?</summary><p>Ask a doubt on the course. The Acharya and other learners can answer, and you get a notification when they do.</p></details>
           <details><summary>Will I lose my place if I stop in the middle?</summary><p>No. Stra remembers where you stopped, so you can resume from the same point, and shows your progress for every course.</p></details>
-          <details><summary>Can I use Stra without an account?</summary><p>You can browse courses as a guest. To enrol, track progress and ask doubts, sign in with your mobile number and an OTP.</p></details>
+          <details><summary>Can I use Stra without an account?</summary><p>You can browse courses as a guest. To enroll, track progress and ask doubts, sign in with your mobile number and an OTP.</p></details>
         </div>
         <p class="center note" style="text-align:center;margin-top:28px"><a class="text-link" href="/#faq">More questions <svg><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a></p>
       </div>
@@ -373,6 +430,8 @@
     </div>
   </footer>
 
+  <script src="/js/api.js?v=5f8f82ba" defer></script>
+  <script src="/js/courses.js?v=b0bd7ee7" defer></script>
   <script src="/js/main.js?v=65078f4b" defer></script>
   <script type="module" src="/js/stage3d.js?v=5cc5aafe"></script>
 </body>

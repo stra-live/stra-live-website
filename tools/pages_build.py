@@ -18,7 +18,7 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = {'.git', '.github', 'tools', 'README.md', '.htaccess'}
+SKIP = {'.git', '.github', 'tools', 'netlify', 'README.md', '.htaccess'}
 
 # the language redirect in each page's head strips the domain from the
 # hreflang link; on the preview it must keep the sub-path

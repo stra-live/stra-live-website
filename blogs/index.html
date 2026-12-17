@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=61db13ca">
+  <link rel="stylesheet" href="/css/style.css?v=4655ef19">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.search+location.hash)}}})(document.documentElement);</script>
 
   <script type="application/ld+json">
@@ -100,13 +100,12 @@
       <div class="wrap">
         <ol class="crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li aria-current="page">Blogs</li></ol>
         <h1 id="page-title">The Stra blog</h1>
-        <p class="lead">Stories, meanings and simple guides on Sanatan Dharma, from Stra's Acharyas and learners. Every blog is checked by the Stra team before it goes live.</p>
-        <p class="blog-hero-cta"><a class="btn btn-primary" href="#write">Write a blog</a></p>
+        <p class="lead">Stories, meanings and simple guides on Sanatan Dharma, from Stra's Acharyas.</p>
       </div>
     </section>
 
-    <!-- data-api: the backend URL that returns approved blogs (GET, JSON). Leave it empty for the sample blogs. See README, "Blogs". -->
-    <section class="block blog-list" style="padding-top:8px" data-blog-list data-api="" aria-label="All blogs">
+    <!-- Every blog from the Stra API, newest first, loaded by js/blogs.js. See README, "Blogs". -->
+    <section class="block blog-list" style="padding-top:8px" data-blog-list aria-label="All blogs">
       <div class="wrap">
         <div class="course-filters blog-filters" role="group" aria-label="Show blogs by topic" hidden></div>
         <ul class="blog-grid" aria-busy="true" aria-label="All blogs">
@@ -115,89 +114,6 @@
           <li class="course-skel" aria-hidden="true"></li>
         </ul>
         <noscript><p class="course-note">Please turn on JavaScript to read the blogs.</p></noscript>
-        <p class="course-note blog-sample">Sample blogs. Names and dates are examples until real blogs are published.</p>
-      </div>
-    </section>
-
-    <!-- ===== Write a blog =====
-         data-submit-api: the backend URL that receives a new blog (POST, JSON). The blog is saved as
-         "pending" and is shown on the site only after an admin approves it. See README, "Blogs". -->
-    <section class="block about" id="write" data-blog-form data-submit-api="" aria-labelledby="write-title">
-      <div class="wrap bform-wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Write for Stra</span>
-          <h2 id="write-title">Share what <em>you have learned.</em></h2>
-          <p>Write a blog on a scripture, a deity, a festival or your daily practice. The Stra team reads every blog first. Once it is approved, it appears here and on the home page.</p>
-        </div>
-        <form class="bform" novalidate>
-          <div class="bform-row">
-            <div class="bform-field">
-              <label for="bf-name">Your name <span class="bform-req" aria-hidden="true">*</span></label>
-              <input id="bf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="bf-name-err">
-              <p class="bform-err" id="bf-name-err" hidden></p>
-            </div>
-            <div class="bform-field">
-              <label for="bf-email">Email <span class="bform-req" aria-hidden="true">*</span></label>
-              <input id="bf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="bf-email-hint bf-email-err">
-              <p class="bform-hint" id="bf-email-hint">Only to tell you about your blog. It is never shown on the site.</p>
-              <p class="bform-err" id="bf-email-err" hidden></p>
-            </div>
-          </div>
-          <div class="bform-row">
-            <div class="bform-field">
-              <label for="bf-topic">Topic <span class="bform-req" aria-hidden="true">*</span></label>
-              <select id="bf-topic" name="category" required aria-describedby="bf-topic-err">
-                <option value="">Choose a topic</option>
-                <option value="Scripture">Scripture</option>
-                <option value="Deity">Deity</option>
-                <option value="Festival">Festival</option>
-                <option value="Tradition">Tradition</option>
-                <option value="Daily practice">Daily practice</option>
-                <option value="Other">Other</option>
-              </select>
-              <p class="bform-err" id="bf-topic-err" hidden></p>
-            </div>
-            <div class="bform-field">
-              <label for="bf-lang">Language of your blog</label>
-              <select id="bf-lang" name="language">
-                <option value="en">English</option>
-                <option value="hi">Hindi</option>
-              </select>
-            </div>
-          </div>
-          <div class="bform-field">
-            <label for="bf-title">Blog title <span class="bform-req" aria-hidden="true">*</span></label>
-            <input id="bf-title" name="title" type="text" minlength="10" maxlength="120" required aria-describedby="bf-title-err">
-            <p class="bform-err" id="bf-title-err" hidden></p>
-          </div>
-          <div class="bform-field">
-            <label for="bf-summary">Short summary</label>
-            <input id="bf-summary" name="excerpt" type="text" maxlength="200" aria-describedby="bf-summary-hint">
-            <p class="bform-hint" id="bf-summary-hint">One or two lines that show on the blog card. Optional.</p>
-          </div>
-          <div class="bform-field">
-            <label for="bf-content">Your blog <span class="bform-req" aria-hidden="true">*</span></label>
-            <textarea id="bf-content" name="content" rows="12" minlength="300" maxlength="20000" required aria-describedby="bf-content-hint bf-content-count bf-content-err"></textarea>
-            <p class="bform-hint" id="bf-content-hint">At least 300 characters. Leave a blank line for a new paragraph. Start a line with ## for a heading, or with - for a list.</p>
-            <p class="bform-count" id="bf-content-count" aria-live="polite">0 / 20,000</p>
-            <p class="bform-err" id="bf-content-err" hidden></p>
-          </div>
-          <div class="bform-field bform-check">
-            <input id="bf-agree" name="agree" type="checkbox" required aria-describedby="bf-agree-err">
-            <label for="bf-agree">I wrote this blog myself. I agree that Stra may review it, make small edits and publish it with my name.</label>
-            <p class="bform-err" id="bf-agree-err" hidden></p>
-          </div>
-          <div class="bform-trap" aria-hidden="true">
-            <label for="bf-website">Leave this empty</label>
-            <input id="bf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="bform-foot">
-            <button class="btn btn-primary" type="submit">Send</button>
-            <p class="bform-note">Your draft is saved on this device until you send it.</p>
-          </div>
-          <p class="bform-status" role="status" aria-live="polite" hidden></p>
-        </form>
-        <noscript><p class="course-note">Please turn on JavaScript to send a blog.</p></noscript>
       </div>
     </section>
 
@@ -268,7 +184,8 @@
     </div>
   </footer>
 
-  <script src="/js/blogs.js?v=efb78a5d" defer></script>
+  <script src="/js/api.js?v=5f8f82ba" defer></script>
+  <script src="/js/blogs.js?v=c8e2a08a" defer></script>
   <script src="/js/main.js?v=65078f4b" defer></script>
   <script type="module" src="/js/stage3d.js?v=5cc5aafe"></script>
 </body>

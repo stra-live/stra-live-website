@@ -42,5 +42,5 @@ ErrorDocument 404 /404.html
 Options -Indexes
 
 # Keep the build tools and repo files off the public site
-RedirectMatch 404 ^/(tools|\.git)(/|$)
+RedirectMatch 404 ^/(tools|netlify|\.git)(/|$)
 RedirectMatch 404 ^/README\.md$

@@ -226,7 +226,7 @@ def json_texts(obj):
             yield from json_texts(v)
 
 
-ASSETS = ("/css/style.css", "/js/main.js", "/js/courses.js", "/js/blogs.js", "/js/stage3d.js", "/assets/icons.svg")
+ASSETS = ("/css/style.css", "/js/main.js", "/js/api.js", "/js/courses.js", "/js/blogs.js", "/js/stage3d.js", "/assets/icons.svg")
 
 
 def stamp_assets():
