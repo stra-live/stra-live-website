@@ -262,6 +262,8 @@ built again so that new courses and blogs get their finished page. (A new one op
    `Stra website` lines is ours.
 4. `check.py` opens every page of the live site.
 
+Hostinger's firewall blocks some of GitHub's machines, so the upload tries up to five different ones.
+
 **Set up** in GitHub, Settings > Secrets and variables > Actions:
 
 | Kind | Name | Value |

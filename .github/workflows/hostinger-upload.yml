@@ -1,0 +1,62 @@
+# One try at sending the site to Hostinger; used by hostinger.yml.
+# Hostinger's firewall blocks some of GitHub's machines. Then "reached" is "no",
+# and hostinger.yml tries again on another machine.
+name: Hostinger upload
+
+on:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
+    outputs:
+      reached:
+        value: ${{ jobs.upload.outputs.reached }}
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      reached: ${{ steps.reach.outputs.reached }}
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+    steps:
+      - id: reach
+        name: Can this machine reach the server?
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import os, socket
+          answer = 'no'
+          for _ in range(2):
+              try:
+                  socket.create_connection((os.environ['FTP_HOST'], 21), 10).close()
+                  answer = 'yes'
+                  break
+              except OSError:
+                  pass
+          print('reached=' + answer)
+          PY
+      - uses: actions/checkout@v4
+        if: steps.reach.outputs.reached == 'yes'
+      - uses: actions/download-artifact@v4
+        if: steps.reach.outputs.reached == 'yes'
+        with:
+          name: site
+          path: site
+      - name: Send the new and changed files
+        if: steps.reach.outputs.reached == 'yes'
+        run: python3 tools/hostinger/deploy.py site $MODE
+        env:
+          MODE: ${{ inputs.mode == 'check' && '--check' || '' }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+          FTP_ANY_CERT: ${{ vars.FTP_ANY_CERT }}
+          SITE_URL: https://stralive.com/
+      - name: Check the live site
+        if: steps.reach.outputs.reached == 'yes' && inputs.mode == 'deploy'
+        run: python3 tools/hostinger/check.py https://stralive.com

@@ -24,6 +24,11 @@ on:
 permissions:
   contents: read
 
+# one run at a time on main, so two uploads never meet; a running one is never cut off
+concurrency:
+  group: hostinger-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   test:
     if: github.event_name != 'schedule' || vars.HOSTINGER_LIVE == 'true'
@@ -66,36 +71,49 @@ jobs:
           include-hidden-files: true
           retention-days: 3
 
-  deploy:
+  # Up to five machines: Hostinger's firewall blocks some of GitHub's (see hostinger-upload.yml)
+  upload1:
     needs: test
     if: >-
       github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
       (vars.HOSTINGER_LIVE == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'check'))
+    uses: ./.github/workflows/hostinger-upload.yml
+    secrets: inherit
+    with:
+      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'deploy' }}
+  upload2:
+    needs: upload1
+    if: needs.upload1.outputs.reached == 'no'
+    uses: ./.github/workflows/hostinger-upload.yml
+    secrets: inherit
+    with:
+      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'deploy' }}
+  upload3:
+    needs: upload2
+    if: needs.upload2.outputs.reached == 'no'
+    uses: ./.github/workflows/hostinger-upload.yml
+    secrets: inherit
+    with:
+      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'deploy' }}
+  upload4:
+    needs: upload3
+    if: needs.upload3.outputs.reached == 'no'
+    uses: ./.github/workflows/hostinger-upload.yml
+    secrets: inherit
+    with:
+      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'deploy' }}
+  upload5:
+    needs: upload4
+    if: needs.upload4.outputs.reached == 'no'
+    uses: ./.github/workflows/hostinger-upload.yml
+    secrets: inherit
+    with:
+      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'deploy' }}
+  blocked:
+    needs: upload5
+    if: needs.upload5.outputs.reached == 'no'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    # one upload at a time; a running one is never cut off
-    concurrency:
-      group: hostinger
-      cancel-in-progress: false
-    environment:
-      name: production
-      url: https://stralive.com
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: site
-      - name: Send the new and changed files
-        run: python3 tools/hostinger/deploy.py site $MODE
-        env:
-          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'check' && '--check' || '' }}
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_DIR: ${{ vars.FTP_DIR }}
-          FTP_ANY_CERT: ${{ vars.FTP_ANY_CERT }}
-          SITE_URL: https://stralive.com/
-      - name: Check the live site
-        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'deploy'
-        run: python3 tools/hostinger/check.py https://stralive.com
+      - run: |
+          echo "::error::None of five machines could reach the FTP server. Nothing was sent. Run this workflow again."
+          exit 1
