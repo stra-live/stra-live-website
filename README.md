@@ -266,7 +266,7 @@ built again so that new courses and blogs get their finished page. (A new one op
 
 | Kind | Name | Value |
 | --- | --- | --- |
-| Secret | `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD` | From hPanel > Files > FTP Accounts. Never put these in a file or a chat |
+| Secret | `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD` | From hPanel > Files > FTP Accounts. Never put these in a file or a chat. The host is the server's IP address: `stralive.com` leads to the CDN, which has no FTP |
 | Variable | `FTP_DIR` | The site's folder as this login sees it, for example `domains/stralive.com/public_html`. Leave out if the login starts there |
 | Variable | `FTP_ANY_CERT` | `1` only if the deploy says that the certificate has another name |
 | Variable | `STRA_API_SERVER` | The live API server, for example `https://api.example.com` (nothing after it) |

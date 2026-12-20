@@ -79,6 +79,11 @@ class Server:
                        'or set the variable FTP_ANY_CERT to 1.' % e.verify_message)
         except ftplib.error_perm as e:
             raise Stop('Login was refused: ' + str(e)[:3] + '. Check the FTP user name and password.')
+        except OSError as e:
+            if self.ftp:
+                raise      # it worked before: again() tries once more
+            raise Stop('No FTP server answers at FTP_HOST (%s). The domain name leads to the CDN, which has no FTP: use the '
+                       'server\'s IP address from hPanel > Files > FTP Accounts.' % type(e).__name__)
         ftp.prot_p()
         if env.get('FTP_DIR', '').strip():
             try:
