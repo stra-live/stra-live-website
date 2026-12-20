@@ -1,0 +1,101 @@
+# Tests every change, and sends the site to Hostinger (stralive.com) when it reaches main.
+# It also runs every 30 minutes, so new courses and blogs get their finished page.
+#
+# It goes live only when the repository variable HOSTINGER_LIVE is "true".
+# Set up: see README, "Hostinger". The upload never deletes anything on the server.
+name: Hostinger
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+  schedule:
+    - cron: '11,41 * * * *'
+  repository_dispatch:
+    types: [content]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check: only show what would be sent. deploy: send it.'
+        type: choice
+        options: [check, deploy]
+        default: check
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name != 'schedule' || vars.HOSTINGER_LIVE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Hindi pages are up to date
+        run: |
+          python3 -X utf8 tools/i18n.py build
+          python3 -X utf8 tools/i18n.py check
+          git diff --exit-code --stat
+      - name: Build the site
+        run: node tools/hostinger/build.mjs "$RUNNER_TEMP/site"
+        env:
+          STRA_API_SERVER: ${{ vars.STRA_API_SERVER }}
+      - name: Test the upload on a practice server
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" -q install pyftpdlib==2.* pyopenssl
+          mkdir "$RUNNER_TEMP/server"
+          "$RUNNER_TEMP/venv/bin/python" tools/hostinger/test_deploy.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/server" 2> ftp.log || { tail -30 ftp.log; exit 1; }
+      - name: Test the pages and the server rules in Apache
+        run: |
+          which apache2 > /dev/null || { sudo apt-get -qq update && sudo apt-get -qq install -y apache2 > /dev/null; }
+          sudo a2enmod -q rewrite expires headers deflate
+          printf 'Listen 8099\nServerName localhost\n<VirtualHost *:8099>\nDocumentRoot "%s/server"\n<Directory "%s/server">\nAllowOverride All\nRequire all granted\n</Directory>\n</VirtualHost>\n' "$RUNNER_TEMP" "$RUNNER_TEMP" | sudo tee /etc/apache2/conf-enabled/stra.conf > /dev/null
+          sudo chmod -R o+rX "$RUNNER_TEMP/server"
+          d="$RUNNER_TEMP"; while [ "$d" != / ]; do sudo chmod o+x "$d"; d=$(dirname "$d"); done
+          sudo systemctl restart apache2
+          python3 tools/hostinger/check.py http://localhost:8099 --test-server || { sudo tail -20 /var/log/apache2/error.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+          retention-days: 3
+
+  deploy:
+    needs: test
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      (vars.HOSTINGER_LIVE == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'check'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # one upload at a time; a running one is never cut off
+    concurrency:
+      group: hostinger
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://stralive.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Send the new and changed files
+        run: python3 tools/hostinger/deploy.py site $MODE
+        env:
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'check' && '--check' || '' }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+          FTP_ANY_CERT: ${{ vars.FTP_ANY_CERT }}
+          SITE_URL: https://stralive.com/
+      - name: Check the live site
+        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'deploy'
+        run: python3 tools/hostinger/check.py https://stralive.com

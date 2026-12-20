@@ -44,7 +44,8 @@ assets/img/           Logo, favicon, hero images (WebP + JPG), social share imag
 robots.txt        Crawling rules + sitemap link
 sitemap.xml       Pages for search engines (add every new page here; courses and blogs are added by an edge function)
 site.webmanifest  App name and icon for browsers
-.htaccess         HTTPS + non-www redirect, caching, 404 (Hostinger)
+.htaccess         Clean course and blog addresses, non-www redirect, 404 (Hostinger)
+tools/hostinger/  Build, upload and checks for Hostinger
 ```
 
 ## Hindi version
@@ -112,6 +113,7 @@ Courses and blogs come from the consumer API (the same one the learner app uses)
 `/public/v1`, and the contact form is sent to it. These calls need no login, token or key. The address is in one place:
 `API` in `js/api.js`. To move to another server (for example from dev to live), change it
 there and in `netlify/edge-functions/lib/render.js`, then run `python -X utf8 tools/i18n.py build`.
+For Hostinger only, the repository variable `STRA_API_SERVER` does the same without a code change.
 
 The server must allow the site's address in CORS (stralive.com, www.stralive.com and
 stra-live.netlify.app). Tell the backend team before adding another domain or a staging site.
@@ -224,10 +226,8 @@ says so.
 **SEO and share previews.** In the browser, each blog page sets its title, description, canonical
 URL, `og:` tags, `article:published_time` and `BlogPosting` data. WhatsApp, Facebook and many bots do
 not run JavaScript, so on Netlify the edge function `netlify/edge-functions/blog-meta.js` writes the
-same data and the whole blog into the page before it is sent. The function must be
-deployed with the site (`netlify deploy` run from this folder picks it up). On another host
-(for example Hostinger) the same needs a server-side step, or share previews show the general
-Stra title and image.
+same data and the whole blog into the page before it is sent. On Hostinger the build writes the
+same finished pages with the same code (see "Hostinger").
 
 ## SEO checklist for every new page
 
@@ -247,6 +247,38 @@ and is skipped if WebGL is not available, so the content never depends on it.
 ## Workflow
 
 Work on a branch, open a pull request into `main`, and merge after review.
+
+## Hostinger (stralive.com)
+
+`.github/workflows/hostinger.yml` tests every push. A push to `main` also goes live, and every 30 minutes the site is
+built again so that new courses and blogs get their finished page. (A new one opens at once: until then the browser fills it in.)
+
+1. `tools/hostinger/build.mjs` copies the site and writes a finished page for every course and blog. If the API is down it
+   stops, and the live site stays as it is.
+2. `test_deploy.py` and `check.py` try the upload on a practice server and open every page in Apache.
+3. `deploy.py` sends only new and changed files over FTP with TLS. **It never deletes anything.** The older site
+   (`index.php`, `/admin`, its pictures) is not touched. If one of our files has the same name as an older file, a copy of the
+   older one is kept in `.stra-backup/` on the server. In the server's `.htaccess` only the part between the
+   `Stra website` lines is ours.
+4. `check.py` opens every page of the live site.
+
+**Set up** in GitHub, Settings > Secrets and variables > Actions:
+
+| Kind | Name | Value |
+| --- | --- | --- |
+| Secret | `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD` | From hPanel > Files > FTP Accounts. Never put these in a file or a chat |
+| Variable | `FTP_DIR` | The site's folder as this login sees it, for example `domains/stralive.com/public_html`. Leave out if the login starts there |
+| Variable | `FTP_ANY_CERT` | `1` only if the deploy says that the certificate has another name |
+| Variable | `STRA_API_SERVER` | The live API server, for example `https://api.example.com` (nothing after it) |
+| Variable | `HOSTINGER_LIVE` | `true` starts the automatic deploys. Without it nothing is sent |
+
+Before the first deploy, run the workflow by hand (Actions > Hostinger > Run workflow) with mode `check`: it shows what would
+be sent and changes nothing.
+
+**Go back to the older site:** set `HOSTINGER_LIVE` to `false`, then remove the part between the `Stra website` lines from
+`.htaccess` and rename our `index.html`.
+
+GitHub stops timed runs after 60 days without a commit; the Actions page then shows a button to start them again.
 
 ## Preview on GitHub Pages
 

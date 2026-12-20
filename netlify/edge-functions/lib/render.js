@@ -12,8 +12,8 @@
    Not an edge function itself: Netlify only runs files at the top of
    netlify/edge-functions.
    ========================================================= */
-// the same server as in js/api.js
-const SERVER = 'https://consumer-api-596826133600.asia-south1.run.app';
+// the same server as in js/api.js; the Hostinger build can set another one (STRA_API_SERVER)
+const SERVER = globalThis.process?.env?.STRA_API_SERVER || 'https://consumer-api-596826133600.asia-south1.run.app';
 export const API = SERVER + '/public/v1';
 export const APP_API = SERVER + '/consumer/v1';
 export const SITE = 'https://stralive.com';

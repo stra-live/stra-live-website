@@ -1,46 +1,62 @@
-# Stra website – Hostinger (LiteSpeed / Apache)
-
-# Force HTTPS and drop "www" so Google sees one URL
+# BEGIN Stra website
+# Written by tools/hostinger/deploy.py. Rules outside these two marker lines are left as they are.
+<IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^ https://stralive.com%{REQUEST_URI} [L,R=301]
 
-# Correct file types
+# The deploy's own files are private
+RewriteRule ^\.stra - [F,L]
+
+# One address for Google: without "www" and without "index.php" (/admin is left alone)
+RewriteCond %{HTTP_HOST} ^www\.stralive\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/admin(/|$)
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^ https://stralive.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{THE_REQUEST} ^(GET|HEAD)\ /index\.php[?\ ]
+RewriteRule ^index\.php$ / [R=301,L,QSD]
+
+# The home page
+RewriteRule ^$ /index.html [L]
+
+# Old blog links: /blogs/post/<slug> and /blogs/post/?p=<slug> move to /blogs/<slug>
+RewriteCond %{QUERY_STRING} !(^|&)preview=
+RewriteCond %{QUERY_STRING} (?:^|&)p=([^&]+)
+RewriteRule ^(hi/)?blogs/post/?$ /$1blogs/%1 [R=301,L,NE,QSD]
+RewriteCond $2 !=index.html
+RewriteRule ^(hi/)?blogs/post/([^/]+)/?$ /$1blogs/$2 [R=301,L]
+
+# One blog: the finished page, or (a new blog, or a preview) the page that the browser fills in
+RewriteCond %{QUERY_STRING} !(^|&)preview=
+RewriteCond %{DOCUMENT_ROOT}/$1blogs/_page/$2.html -f
+RewriteRule ^(hi/)?blogs/([^/]+?)/?$ /$1blogs/_page/$2.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(hi/)?blogs/([^/]+?)/?$ /$1blogs/post/index.html [L]
+
+# One course: /courses/<title>-<id>, found by its id
+RewriteCond %{DOCUMENT_ROOT}/$1courses/_page/$2.html -f
+RewriteRule ^(hi/)?courses/[^/]*?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/?$ /$1courses/_page/$2.html [L]
+RewriteRule ^(hi/)?courses/[^/]*?[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/?$ /$1courses/course/index.html [L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+Options -Indexes
+
 AddType application/manifest+json .webmanifest
 AddType image/webp .webp
 
-# Friendly 404 page
-ErrorDocument 404 /404.html
-
-# Compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json application/manifest+json application/xml text/plain
 </IfModule>
 
-# Browser caching (HTML stays fresh, assets cached)
+# Pages stay fresh; css, js and pictures are cached by the .htaccess in their own folders
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 30 days"
-  ExpiresByType application/javascript "access plus 30 days"
-  ExpiresByType text/javascript "access plus 30 days"
-  ExpiresByType application/manifest+json "access plus 7 days"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
 </IfModule>
 
-# Basic security headers
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
 </IfModule>
-
-Options -Indexes
-
-# Keep the build tools and repo files off the public site
-RedirectMatch 404 ^/(tools|netlify|\.git)(/|$)
-RedirectMatch 404 ^/README\.md$
+# END Stra website
