@@ -44,6 +44,7 @@ assets/img/           Logo, favicon, hero images (WebP + JPG), social share imag
 robots.txt        Crawling rules + sitemap link
 sitemap.xml       Pages for search engines (add every new page here; courses and blogs are added by an edge function)
 site.webmanifest  App name and icon for browsers
+google….html      Proves to Google Search Console that the site is ours; do not remove or change
 .htaccess         Clean course and blog addresses, non-www redirect, 404 (Hostinger)
 tools/hostinger/  Build, upload and checks for Hostinger
 ```

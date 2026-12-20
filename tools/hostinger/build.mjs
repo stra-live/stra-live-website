@@ -25,7 +25,7 @@ if (server && !/^https:\/\/[a-z0-9.-]+$/i.test(server)) throw new Error('STRA_AP
 if (server) process.env.STRA_API_SERVER = server; else delete process.env.STRA_API_SERVER;
 
 // only what visitors need; a new top-level file or folder has to be added here
-const SITE_FILES = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'dbdf91e28d9bd74f4ca39d38f376c9ac.txt', '.htaccess', 'assets', 'css', 'js', 'hi',
+const SITE_FILES = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'google5c637905370de35b.html', 'dbdf91e28d9bd74f4ca39d38f376c9ac.txt', '.htaccess', 'assets', 'css', 'js', 'hi',
   'about', 'accessibility', 'acharya', 'blogs', 'contact', 'courses', 'credits', 'delete-account', 'faq', 'how-it-works', 'learn',
   'privacy', 'refund-policy', 'team', 'terms'];
 const NOT_SITE = ['README.md', '_redirects', 'netlify', 'tools'];
