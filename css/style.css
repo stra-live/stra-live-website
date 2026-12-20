@@ -1541,12 +1541,11 @@ html.has-preview-bar .site-header { top: 56px; }
 .course-all { margin-top: 28px; text-align: center; }
 /* the full list: filters on top, then the courses, which scroll with the page */
 .course-panel { position: relative; }
-/* the four filters, as pills like the other filters on the site */
-.course-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; }
-.course-tools .course-count { margin: 0 0 0 auto; }
+/* the four filters, as pills like the other filters on the site: equal widths, together as wide as the cards below */
+.course-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 10px 14px; margin-bottom: 20px; }
 .course-tool { position: relative; min-width: 0; }
 .course-tool select {
-  min-height: 44px; padding: 0 42px 0 18px; border-radius: var(--radius-pill); border: 1px solid var(--line);
+  width: 100%; min-height: 44px; padding: 0 42px 0 18px; border-radius: var(--radius-pill); border: 1px solid var(--line);
   background-color: var(--pill-bg); color: var(--text); font: 600 .92rem/1 var(--font); cursor: pointer;
   appearance: none; -webkit-appearance: none; transition: border-color .2s, box-shadow .2s, color .2s;
   background-image: linear-gradient(45deg, transparent 50%, var(--brand-2) 50%), linear-gradient(135deg, var(--brand-2) 50%, transparent 50%);
@@ -1558,7 +1557,7 @@ html.has-preview-bar .site-header { top: 56px; }
 /* the styled drop-down (js/courses.js swaps it in for each select) */
 .cselect-native { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .cselect-btn {
-  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill);
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill);
   border: 1px solid var(--line); background: var(--pill-bg); color: var(--text); font: 600 .92rem/1 var(--font); cursor: pointer;
   transition: border-color .2s, box-shadow .2s, background .2s; white-space: nowrap;
 }
@@ -1588,7 +1587,6 @@ html.has-preview-bar .site-header { top: 56px; }
 @keyframes cselect-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cselect-list { animation: none; } }
 .reduce-motion .cselect-list { animation: none; }
-.course-count { margin-bottom: 12px; color: var(--muted); font-size: .92rem; }
 .course-more { margin-top: 20px; text-align: center; }
 .course-link.is-static { cursor: default; }
 .course-link.is-static:hover { border-color: var(--line-soft); transform: none; box-shadow: var(--card-shadow); }
@@ -1601,15 +1599,15 @@ html.has-preview-bar .site-header { top: 56px; }
 .course-more .btn[disabled] { opacity: .65; cursor: progress; transform: none; }
 .no-js .course-tools, .no-js .course-all, .no-js .course-more { display: none; }
 
+/* phones and small tablets: two filters per row */
+@media (max-width: 760px) { .course-tools { grid-template-columns: 1fr 1fr; gap: 10px; } }
 /* very narrow phones: one filter per row, so no choice gets cut off */
 @media (max-width: 359px) { .course-tools { grid-template-columns: 1fr !important; } }
 @media (max-width: 640px) {
   /* the full list stacks on phones, so "Load more" stays at the end of it */
   .course-grid.course-grid-all { grid-auto-flow: row; grid-template-columns: 1fr; grid-auto-columns: auto; overflow: visible; margin-inline: 0; padding-inline: 0; scroll-snap-type: none; }
-  .course-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .course-tool select { width: 100%; padding: 0 30px 0 14px; font-size: .88rem; background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%; }
-  .cselect-btn { width: 100%; justify-content: space-between; padding: 0 16px; font-size: .88rem; }
-  .course-tools .course-count { grid-column: 1 / -1; margin: 2px 0 0; }
+  .course-tool select { padding: 0 30px 0 14px; font-size: .88rem; background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%; }
+  .cselect-btn { padding: 0 16px; font-size: .88rem; }
 }
 
 /* ---------- How it works, About and Team pages ---------- */
