@@ -31,6 +31,7 @@
 
   <!-- Icons -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
@@ -39,55 +40,153 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&text=ABDHIKMNPRSTUVY&display=swap">
 
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/app/learner-home-300.webp 300w, /assets/img/app/learner-home-600.webp 600w" imagesizes="(max-width: 360px) 220px, (max-width: 900px) 270px, 300px" fetchpriority="high">
-  <link rel="stylesheet" href="/css/style.css?v=4655ef19">
+  <link rel="stylesheet" href="/css/style.css?v=8faaddb9">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.search+location.hash)}}})(document.documentElement);</script>
 
   <!-- Structured data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://stralive.com/#org",
-        "name": "Stra",
-        "url": "https://stralive.com/",
-        "logo": "https://stralive.com/assets/img/logo-512.png",
-        "description": "A learning platform for Sanatan Dharma where verified Acharyas teach video courses and audiobooks."
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://stralive.com/#org",
+      "name": "Stra",
+      "url": "https://stralive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://stralive.com/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://stralive.com/#website",
-        "url": "https://stralive.com/",
-        "name": "Stra",
-        "inLanguage": "en-IN",
-        "publisher": { "@id": "https://stralive.com/#org" }
+      "description": "A learning platform for Sanatan Dharma where verified Acharyas teach video courses and audiobooks.",
+      "image": "https://stralive.com/assets/img/og-stra.jpg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://stralive.com/#website",
+      "url": "https://stralive.com/",
+      "name": "Stra",
+      "inLanguage": [
+        "en-IN",
+        "hi-IN"
+      ],
+      "publisher": {
+        "@id": "https://stralive.com/#org"
       },
-      {
-        "@type": "MobileApplication",
-        "name": "Stra",
-        "operatingSystem": "Android, iOS",
-        "applicationCategory": "EducationalApplication",
-        "inLanguage": ["en", "hi"],
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-        "publisher": { "@id": "https://stralive.com/#org" }
+      "alternateName": [
+        "Stra Live",
+        "stralive.com"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://stralive.com/#webpage",
+      "url": "https://stralive.com/",
+      "name": "Stra – Learn Sanatan Dharma from real Acharyas",
+      "description": "Learn Sanatan Dharma on Stra: video courses and audiobooks on the Ramayana, Mahabharata, Gita and Puranas by verified Acharyas, in Hindi and English.",
+      "isPartOf": {
+        "@id": "https://stralive.com/#website"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "What is Stra?", "acceptedAnswer": { "@type": "Answer", "text": "Stra is an app to learn Sanatan Dharma. Verified Acharyas teach video courses and audiobooks on the epics, Puranas, deities, festivals and traditions, and you learn at your own pace on your phone." } },
-          { "@type": "Question", "name": "Can I try a course before I pay?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Most courses have free preview lessons you can watch before buying, and some courses and audiobooks are free." } },
-          { "@type": "Question", "name": "Which languages does Stra support?", "acceptedAnswer": { "@type": "Answer", "text": "The app works in Hindi and English. Each course is taught in the language its Acharya chooses, shown on the course page." } },
-          { "@type": "Question", "name": "Do I need any prior knowledge?", "acceptedAnswer": { "@type": "Answer", "text": "No. Many courses are made for beginners and explain the stories and ideas in simple words. Every course page lists what you will learn and any requirements." } },
-          { "@type": "Question", "name": "How do I pay for a course?", "acceptedAnswer": { "@type": "Answer", "text": "You can pay inside the app with UPI or a card through a secure checkout." } },
-          { "@type": "Question", "name": "How do I become an Acharya on Stra?", "acceptedAnswer": { "@type": "Answer", "text": "Download the Stra Acharya app, sign up with your mobile number and send your profile. Once Stra approves you and your bank KYC and short video KYC are done, you can build your first course, set a price and send it for review." } },
-          { "@type": "Question", "name": "How do Acharyas get paid?", "acceptedAnswer": { "@type": "Answer", "text": "Every sale shows up in your earnings dashboard. After KYC you can request a payout to your bank account for any amount from ₹500." } }
-        ]
-      }
-    ]
-  }
+      "about": {
+        "@id": "https://stralive.com/#org"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://stralive.com/assets/img/og-stra.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://stralive.com/#app",
+      "name": "Stra",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "EducationalApplication",
+      "inLanguage": [
+        "en",
+        "hi"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@id": "https://stralive.com/#org"
+      },
+      "url": "https://stralive.com/",
+      "image": "https://stralive.com/assets/img/logo-512.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://stralive.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Stra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stra is an app to learn Sanatan Dharma. Verified Acharyas teach video courses and audiobooks on the epics, Puranas, deities, festivals and traditions, and you learn at your own pace on your phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try a course before I pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Most courses have free preview lessons you can watch before buying, and some courses and audiobooks are free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages does Stra support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The app works in Hindi and English. Each course is taught in the language its Acharya chooses, shown on the course page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need any prior knowledge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Many courses are made for beginners and explain the stories and ideas in simple words. Every course page lists what you will learn and any requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I pay for a course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can pay inside the app with UPI or a card through a secure checkout."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I become an Acharya on Stra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download the Stra Acharya app, sign up with your mobile number and send your profile. Once Stra approves you and your bank KYC and short video KYC are done, you can build your first course, set a price and send it for review."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Acharyas get paid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every sale shows up in your earnings dashboard. After KYC you can request a payout to your bank account for any amount from ₹500."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -104,19 +203,20 @@
         <div class="nav-links" id="nav-links">
           <a href="/learn/">For learners</a>
           <a href="/acharya/">For Acharyas</a>
-          <a href="#courses">Courses</a>
-          <a href="#how">How it works</a>
-          <a href="#about">About</a>
-          <a href="#team">Team</a>
+          <a href="/courses/">Courses</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/about/">About</a>
+          <a href="/team/">Team</a>
           <a href="/blogs/">Blogs</a>
-          <a href="#faq">FAQ</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/contact/">Contact</a>
           <a class="btn btn-primary nav-cta mobile" href="#download">Download Stra</a>
         </div>
         <div class="nav-actions">
           <div class="a11y">
-            <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options" title="Accessibility options"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-a11y"/></svg></button>
+            <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options" title="Accessibility options"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-a11y"/></svg></button>
             <div class="a11y-panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-title" hidden>
-              <div class="a11y-head"><p class="a11y-title" id="a11y-title">Accessibility</p><button class="a11y-close" type="button" aria-label="Close accessibility options"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-close"/></svg></button></div>
+              <div class="a11y-head"><p class="a11y-title" id="a11y-title">Accessibility</p><button class="a11y-close" type="button" aria-label="Close accessibility options"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-close"/></svg></button></div>
               <p class="a11y-label" id="a11y-size-label">Text size</p>
               <div class="a11y-size" role="group" aria-labelledby="a11y-size-label">
                 <button type="button" data-size="-1" aria-label="Smaller text">A−</button>
@@ -124,21 +224,21 @@
                 <button type="button" data-size="1" aria-label="Larger text">A+</button>
               </div>
               <div class="a11y-opts">
-                <button type="button" class="a11y-opt" data-opt="contrast" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-contrast"/></svg><span>High contrast</span></button>
-                <button type="button" class="a11y-opt" data-opt="links" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-link"/></svg><span>Underline links</span></button>
-                <button type="button" class="a11y-opt" data-opt="readable" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-text"/></svg><span>Readable text</span></button>
-                <button type="button" class="a11y-opt" data-opt="guide" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-guide"/></svg><span>Reading guide</span></button>
-                <button type="button" class="a11y-opt" data-opt="simple" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-simple"/></svg><span>Simple layout</span></button>
-                <button type="button" class="a11y-opt" data-opt="still" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-pause"/></svg><span>Stop animations</span></button>
+                <button type="button" class="a11y-opt" data-opt="contrast" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-contrast"/></svg><span>High contrast</span></button>
+                <button type="button" class="a11y-opt" data-opt="links" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-link"/></svg><span>Underline links</span></button>
+                <button type="button" class="a11y-opt" data-opt="readable" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-text"/></svg><span>Readable text</span></button>
+                <button type="button" class="a11y-opt" data-opt="guide" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-guide"/></svg><span>Reading guide</span></button>
+                <button type="button" class="a11y-opt" data-opt="simple" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-simple"/></svg><span>Simple layout</span></button>
+                <button type="button" class="a11y-opt" data-opt="still" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-pause"/></svg><span>Stop animations</span></button>
               </div>
-              <div class="a11y-foot"><button type="button" class="a11y-reset"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-reset"/></svg><span>Reset all</span></button><a class="a11y-more" href="/accessibility/">Accessibility statement</a></div>
+              <div class="a11y-foot"><button type="button" class="a11y-reset"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-reset"/></svg><span>Reset all</span></button><a class="a11y-more" href="/accessibility/">Accessibility statement</a></div>
             </div>
           </div>
           <a class="lang-btn" href="/hi/" hreflang="hi" lang="hi" aria-label="हिन्दी में पढ़ें" title="हिन्दी में पढ़ें"><span class="lang-label">हिं</span></a>
-          <button class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ic-sun"><use href="/assets/icons.svg?v=9a7e2517#i-sun"/></svg><svg class="ic-moon"><use href="/assets/icons.svg?v=9a7e2517#i-moon"/></svg></button>
+          <button class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ic-sun"><use href="/assets/icons.svg?v=3ba27c0b#i-sun"/></svg><svg class="ic-moon"><use href="/assets/icons.svg?v=3ba27c0b#i-moon"/></svg></button>
           <a class="btn btn-primary nav-cta desktop" href="#download">Download Stra</a>
           <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
-            <svg><use href="/assets/icons.svg?v=9a7e2517#i-menu"/></svg>
+            <svg><use href="/assets/icons.svg?v=3ba27c0b#i-menu"/></svg>
           </button>
         </div>
       </nav>
@@ -159,13 +259,13 @@
           </p>
           <p class="lead">Video courses and audiobooks on the Ramayana, Mahabharata, Bhagavad Gita, Puranas and more. Learn at your own pace, ask your Acharya when you are stuck, and build a little practice every day.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#download">Download Stra <svg><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="#download">Download Stra <svg><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a>
             <a class="btn btn-ghost" href="/acharya/">Become an Acharya</a>
           </div>
           <ul class="hero-facts">
-            <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-play"/></svg>Video &amp; audiobooks</li>
-            <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-lang"/></svg>Hindi &amp; English</li>
-            <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-eye"/></svg>Free previews</li>
+            <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-play"/></svg>Video &amp; audiobooks</li>
+            <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-lang"/></svg>Hindi &amp; English</li>
+            <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-eye"/></svg>Free previews</li>
           </ul>
         </div>
         <div class="hero-art">
@@ -184,15 +284,15 @@
               </div>
             </div>
             <div class="float-card fc-1" aria-hidden="true">
-              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg></span>
+              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg></span>
               <span><strong>12-day streak</strong><small>Keep it going</small></span>
             </div>
             <div class="float-card fc-2" aria-hidden="true">
-              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-chat"/></svg></span>
+              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-chat"/></svg></span>
               <span><strong>Doubt answered</strong><small>by your Acharya</small></span>
             </div>
             <div class="float-card fc-3" aria-hidden="true">
-              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-headphones"/></svg></span>
+              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-headphones"/></svg></span>
               <span><strong>Audiobook</strong><small>Ramayana · Hindi</small></span>
             </div>
           </div>
@@ -249,7 +349,7 @@
           <li class="course-skel" aria-hidden="true"></li>
         </ul>
         <noscript><p class="course-note">Open the Stra app to see the featured courses.</p></noscript>
-        <p class="course-all reveal"><a class="btn btn-ghost" href="/learn/#courses">See all courses <svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a></p>
+        <p class="course-all reveal"><a class="btn btn-primary" href="/courses/">See all courses <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a></p>
       </div>
     </section>
 
@@ -300,8 +400,8 @@
           </li>
         </ul>
         <div class="shots-nav">
-          <button class="shots-btn prev" type="button" data-dir="-1" aria-label="Previous screens"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></button>
-          <button class="shots-btn" type="button" data-dir="1" aria-label="Next screens"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></button>
+          <button class="shots-btn prev" type="button" data-dir="-1" aria-label="Previous screens"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></button>
+          <button class="shots-btn" type="button" data-dir="1" aria-label="Next screens"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></button>
         </div>
         <p class="shots-note">Screens from the Stra app. Course names, prices and numbers are sample data.</p>
       </div>
@@ -317,32 +417,32 @@
         </div>
         <div class="feature-grid">
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-shield"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-shield"/></svg></span>
             <h3>Taught by verified Acharyas</h3>
             <p>Every Acharya is approved by Stra, and every course is reviewed before it goes live.</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-play"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-play"/></svg></span>
             <h3>Video courses in a clear order</h3>
             <p>Lessons arranged in chapters, with PDF notes where the Acharya adds them. Pick up exactly where you stopped.</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-headphones"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-headphones"/></svg></span>
             <h3>Audiobooks for the road</h3>
             <p>Listen with the screen off, change the speed, and set a sleep timer for bedtime stories.</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-eye"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-eye"/></svg></span>
             <h3>Try before you buy</h3>
             <p>Watch free preview lessons first. Some courses and audiobooks are completely free.</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-chat"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-chat"/></svg></span>
             <h3>Ask your Acharya</h3>
             <p>Stuck on a story or a meaning? Ask a doubt on the course. The Acharya and other learners answer, and you get notified.</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-lang"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-lang"/></svg></span>
             <h3>Hindi &amp; English</h3>
             <p>Use the app in the language you are comfortable with, in light or dark mode.</p>
           </article>
@@ -363,10 +463,10 @@
             <h3>Find the right course for where you are.</h3>
             <p>Browse by deity, scripture, festival or tradition, and learn from Acharyas you can trust.</p>
             <ul class="checks">
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>Browse by category, search courses and Acharyas</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>Watch free previews, then enroll in one tap</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>Track progress and keep your daily streak</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>Follow the Acharyas you like and rate their courses</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>Browse by category, search courses and Acharyas</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>Watch free previews, then enroll in one tap</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>Track progress and keep your daily streak</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>Follow the Acharyas you like and rate their courses</li>
             </ul>
             <a class="btn btn-primary" href="/learn/">Explore learning on Stra</a>
           </article>
@@ -375,10 +475,10 @@
             <h3>Share your knowledge. Earn from it.</h3>
             <p>Build a course from your phone or computer. Stra takes care of hosting, payments and learner access.</p>
             <ul class="checks">
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>Create video courses or audiobooks, with AI help for titles and covers</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>Upload many lessons at once, add PDF notes and free previews</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>Set your own price and see what you earn per sale</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>Answer doubts, see your students and withdraw earnings to your bank</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>Create video courses or audiobooks, with AI help for titles and covers</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>Upload many lessons at once, add PDF notes and free previews</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>Set your own price and see what you earn per sale</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>Answer doubts, see your students and withdraw earnings to your bank</li>
             </ul>
             <a class="btn btn-primary" href="/acharya/">Become an Acharya</a>
           </article>
@@ -400,28 +500,29 @@
         </div>
         <div class="steps-panel" id="steps-learner" role="tabpanel" aria-labelledby="tab-learner">
           <ol class="steps">
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-phone"/></svg><b>1</b></span><div><h3>Download Stra</h3><p>Sign in with your mobile number and an OTP. Pick Hindi or English.</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-eye"/></svg><b>2</b></span><div><h3>Pick a course</h3><p>Explore by topic, read what you will learn and watch a free preview.</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-shield"/></svg><b>3</b></span><div><h3>Enroll</h3><p>Start free courses at once, or pay securely with UPI or card.</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg><b>4</b></span><div><h3>Learn every day</h3><p>Watch or listen at your pace, ask doubts and keep your streak going.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-phone"/></svg><b>1</b></span><div><h3>Download Stra</h3><p>Sign in with your mobile number and an OTP. Pick Hindi or English.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-eye"/></svg><b>2</b></span><div><h3>Pick a course</h3><p>Explore by topic, read what you will learn and watch a free preview.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-shield"/></svg><b>3</b></span><div><h3>Enroll</h3><p>Start free courses at once, or pay securely with UPI or card.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg><b>4</b></span><div><h3>Learn every day</h3><p>Watch or listen at your pace, ask doubts and keep your streak going.</p></div></li>
           </ol>
           <div class="steps-foot">
             <p>Browse as a guest first. Sign in only when you enroll.</p>
-            <a class="btn btn-primary" href="#download">Download Stra <svg><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="#download">Download Stra <svg><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a>
           </div>
         </div>
         <div class="steps-panel" id="steps-acharya" role="tabpanel" aria-labelledby="tab-acharya" hidden>
           <ol class="steps">
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-users"/></svg><b>1</b></span><div><h3>Join as an Acharya</h3><p>Download Stra Acharya, sign up with your mobile number and share your profile for approval.</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-shield"/></svg><b>2</b></span><div><h3>Verify once</h3><p>Add your bank details for KYC and record a short video KYC, in the app or browser.</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-upload"/></svg><b>3</b></span><div><h3>Build your course</h3><p>Choose a video course or audiobook, then add lessons, a cover and your price.</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-wallet"/></svg><b>4</b></span><div><h3>Go live and earn</h3><p>Send it for review. Once approved, learners can enroll and your earnings add up.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-users"/></svg><b>1</b></span><div><h3>Join as an Acharya</h3><p>Download Stra Acharya, sign up with your mobile number and share your profile for approval.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-shield"/></svg><b>2</b></span><div><h3>Verify once</h3><p>Add your bank details for KYC and record a short video KYC, in the app or browser.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-upload"/></svg><b>3</b></span><div><h3>Build your course</h3><p>Choose a video course or audiobook, then add lessons, a cover and your price.</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-wallet"/></svg><b>4</b></span><div><h3>Go live and earn</h3><p>Send it for review. Once approved, learners can enroll and your earnings add up.</p></div></li>
           </ol>
           <div class="steps-foot">
             <p>Want the full walkthrough, with file sizes and tips?</p>
-            <a class="btn btn-primary" href="/acharya/#tour">See the Acharya guide <svg><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="/acharya/#tour">See the Acharya guide <svg><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a>
           </div>
         </div>
+        <p class="faq-more reveal"><a class="btn btn-ghost" href="/how-it-works/">How Stra works, in full <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a></p>
       </div>
     </section>
 
@@ -434,7 +535,7 @@
             <div class="st-head"><h4>Your streak</h4><svg class="st-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01" stroke-linecap="round"/></svg></div>
             <div class="app-card st-card">
               <div class="st-top">
-                <div class="streak-num"><svg><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg><div><b>12</b><p>day streak</p></div></div>
+                <div class="streak-num"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg><div><b>12</b><p>day streak</p></div></div>
                 <span class="st-pill">Done today</span>
               </div>
               <p class="st-lead">Keep it going!</p>
@@ -453,7 +554,7 @@
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="10" width="4.5" height="10" rx="1"/><rect x="9.75" y="6" width="4.5" height="14" rx="1"/><rect x="16.5" y="4" width="4.5" height="16" rx="1"/></svg>Progress</span>
-              <span class="on"><i><svg><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg></i>Streak</span>
+              <span class="on"><i><svg><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg></i>Streak</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</span>
             </nav>
           </div>
@@ -466,9 +567,9 @@
             <p>Sadhana is about steady practice. Stra helps you show up daily, not just once in a while.</p>
           </div>
           <ul class="list-points">
-            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg></span><div><h3>Streaks &amp; milestones</h3><p>Every day you learn counts. Reach milestones and see your longest streak.</p></div></li>
-            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-sparkle"/></svg></span><div><h3>Missed a day? Repair it</h3><p>Life happens. Repair a broken streak and keep your progress going.</p></div></li>
-            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-play"/></svg></span><div><h3>Continue where you left off</h3><p>Your progress, watch history and next lesson are always one tap away.</p></div></li>
+            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg></span><div><h3>Streaks &amp; milestones</h3><p>Every day you learn counts. Reach milestones and see your longest streak.</p></div></li>
+            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-sparkle"/></svg></span><div><h3>Missed a day? Repair it</h3><p>Life happens. Repair a broken streak and keep your progress going.</p></div></li>
+            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-play"/></svg></span><div><h3>Continue where you left off</h3><p>Your progress, watch history and next lesson are always one tap away.</p></div></li>
           </ul>
         </div>
       </div>
@@ -484,6 +585,7 @@
           </div>
           <p>Sincere learners often cannot find good teachers, and good teachers often cannot reach the people who want to learn. Stra brings them together in one place.</p>
           <p>Acharyas, scholars and storytellers publish structured courses and audiobooks. Every teacher is approved and every course is reviewed before it goes live, so learners always know what they will learn and in what order.</p>
+          <p class="about-more"><a class="btn btn-ghost" href="/about/">More about Stra <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a></p>
         </div>
         <div class="vm">
           <div class="vm-card reveal"><h3>Our vision</h3><p>Make the wisdom of Sanatan Dharma easy for every seeker to learn, in their own language.</p></div>
@@ -514,7 +616,7 @@
             </li>
             <li class="pcard pcard--photo reveal">
               <span class="pcard-bgname" aria-hidden="true">Shubham</span>
-              <div class="pcard-photo"><img src="/assets/img/team/shubham-840.webp" srcset="/assets/img/team/shubham-420.webp 420w, /assets/img/team/shubham-840.webp 840w" sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 270px" width="840" height="988" loading="lazy" decoding="async" alt=""></div>
+              <div class="pcard-photo"><img class="pcard-up" src="/assets/img/team/shubham-840.webp" srcset="/assets/img/team/shubham-420.webp 420w, /assets/img/team/shubham-840.webp 840w" sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 270px" width="840" height="988" loading="lazy" decoding="async" alt=""></div>
               <div class="pcard-info">
                 <span class="pcard-no">02</span>
                 <h3>Shubham Mukherjee</h3>
@@ -541,7 +643,7 @@
             </li>
             <li class="pcard pcard--photo reveal">
               <span class="pcard-bgname" aria-hidden="true">Akhand</span>
-              <div class="pcard-photo"><img src="/assets/img/team/akhand-840.webp" srcset="/assets/img/team/akhand-420.webp 420w, /assets/img/team/akhand-840.webp 840w" sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 270px" width="840" height="1094" loading="lazy" decoding="async" alt=""></div>
+              <div class="pcard-photo"><img src="/assets/img/team/akhand-840.webp?v=b097a20e" srcset="/assets/img/team/akhand-420.webp?v=b097a20e 420w, /assets/img/team/akhand-840.webp?v=b097a20e 840w" sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 270px" width="840" height="1050" loading="lazy" decoding="async" alt=""></div>
               <div class="pcard-info">
                 <span class="pcard-no">05</span>
                 <h3>Akhand Pratap Singh</h3>
@@ -572,7 +674,7 @@
             <h2 id="blogs-title">Stories, meanings <em>and simple guides.</em></h2>
             <p>Short reads from Stra's Acharyas on the scriptures, festivals and daily practice.</p>
           </div>
-          <a class="btn btn-ghost blog-all reveal" href="/blogs/">See all blogs <svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a>
+          <a class="btn btn-ghost blog-all reveal" href="/blogs/">See all blogs <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a>
         </div>
         <ul class="blog-grid" aria-busy="true" aria-label="Latest blogs">
           <li class="course-skel" aria-hidden="true"></li>
@@ -600,6 +702,7 @@
           <details><summary>How do I become an Acharya on Stra?</summary><p>Download the Stra Acharya app, sign up with your mobile number and send your profile. Once Stra approves you and your bank KYC and short video KYC are done, you can build your first course, set a price and send it for review.</p></details>
           <details><summary>How do Acharyas get paid?</summary><p>Every sale shows up in your earnings dashboard. After KYC you can request a payout to your bank account for any amount from ₹500.</p></details>
         </div>
+        <p class="faq-more reveal"><a class="btn btn-ghost" href="/faq/">See all questions <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a></p>
       </div>
     </section>
 
@@ -615,10 +718,10 @@
           <div class="store-btns">
             <!-- TODO: replace # with the real Play Store / App Store links once the apps are published -->
             <a class="store" href="#download" aria-label="Get Stra on Google Play (link coming soon)">
-              <svg><use href="/assets/icons.svg?v=9a7e2517#i-play-store"/></svg><span><small>GET IT ON</small><b>Google Play</b></span>
+              <svg><use href="/assets/icons.svg?v=3ba27c0b#i-play-store"/></svg><span><small>GET IT ON</small><b>Google Play</b></span>
             </a>
             <a class="store" href="#download" aria-label="Download Stra on the App Store (link coming soon)">
-              <svg><use href="/assets/icons.svg?v=9a7e2517#i-apple"/></svg><span><small>Download on the</small><b>App Store</b></span>
+              <svg><use href="/assets/icons.svg?v=3ba27c0b#i-apple"/></svg><span><small>Download on the</small><b>App Store</b></span>
             </a>
           </div>
         </div>
@@ -636,13 +739,14 @@
         <div>
           <h3>Explore</h3>
           <ul>
-            <li><a href="#courses">Courses</a></li>
+            <li><a href="/courses/">Courses</a></li>
             <li><a href="#features">Features</a></li>
-            <li><a href="#how">How it works</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#team">Team</a></li>
+            <li><a href="/how-it-works/">How it works</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/team/">Team</a></li>
             <li><a href="/blogs/">Blogs</a></li>
-            <li><a href="#faq">FAQ</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
           </ul>
         </div>
         <div>
@@ -672,10 +776,10 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=65078f4b" defer></script>
-  <script src="/js/api.js?v=5f8f82ba" defer></script>
-  <script src="/js/courses.js?v=b0bd7ee7" defer></script>
-  <script src="/js/blogs.js?v=c8e2a08a" defer></script>
-  <script type="module" src="/js/stage3d.js?v=5cc5aafe"></script>
+  <script src="/js/main.js?v=df78a97e" defer onerror="document.documentElement.classList.add('no-js')"></script>
+  <script src="/js/api.js?v=f732c013" defer></script>
+  <script src="/js/courses.js?v=6c653ba3" defer></script>
+  <script src="/js/blogs.js?v=dc295b4f" defer></script>
+  <script type="module" src="/js/stage3d.js?v=73f8671d"></script>
 </body>
 </html>

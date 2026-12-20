@@ -2,19 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://stralive.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://stralive.com/learn/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/courses/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/faq/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/contact/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://stralive.com/acharya/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://stralive.com/blogs/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://stralive.com/privacy/</loc>
@@ -34,19 +46,31 @@
   </url>
   <url>
     <loc>https://stralive.com/hi/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://stralive.com/hi/learn/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/hi/courses/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/hi/faq/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/hi/contact/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://stralive.com/hi/acharya/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://stralive.com/hi/blogs/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://stralive.com/hi/privacy/</loc>
@@ -71,5 +95,29 @@
   <url>
     <loc>https://stralive.com/hi/accessibility/</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/how-it-works/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/hi/how-it-works/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/about/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/hi/about/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/team/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://stralive.com/hi/team/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>

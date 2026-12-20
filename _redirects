@@ -1,0 +1,11 @@
+# One blog: /blogs/<slug> shows the blog page, which reads the slug from the address.
+# A file that exists (like /blogs/index.html or /blogs/post/index.html) is served as it is.
+# Old links, /blogs/post/<slug>, move to the clean one.
+/blogs/post/:slug      /blogs/:slug                301
+/hi/blogs/post/:slug   /hi/blogs/:slug             301
+/blogs/:slug           /blogs/post/index.html      200
+/hi/blogs/:slug        /hi/blogs/post/index.html   200
+
+# One course: /courses/<title>-<id> shows the course page, which reads the id from the address.
+/courses/:slug         /courses/course/index.html      200
+/hi/courses/:slug      /hi/courses/course/index.html   200

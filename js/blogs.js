@@ -9,12 +9,13 @@
    - <section data-blogs data-limit="4">  home page: the newest blogs
    - <section data-blog-list>             /blogs/: every blog, newest first,
                                           with topic filters
-   - <article data-blog-post>             /blogs/post/?p=<slug>: one blog
+   - <article data-blog-post>             /blogs/<slug>: one blog
                                           /blogs/post/?preview=<token>: an
                                           unpublished blog, for admins to check
 
-   Keep the /blogs/post/?p=<slug> path: the admin portal builds its
-   "View on website" links in this form.
+   /blogs/<slug> is served by /blogs/post/index.html (a rewrite in _redirects).
+   Old links, /blogs/post/<slug> and /blogs/post/?p=<slug> (the admin portal
+   builds these for "View on website"), still work: they move to the clean link.
    ========================================================= */
 (function () {
   'use strict';
@@ -104,12 +105,20 @@
     var f = long ? dateFmtLong : dateFmt;
     return f ? f.format(new Date(t)) : String(d).slice(0, 10);
   }
+  function fmtTime(d) {
+    var t = Date.parse(d);
+    if (!t || !window.Intl) return '';
+    return new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date(t)).toUpperCase() + ' IST';
+  }
   function textOf(html) { return String(html || '').replace(/<[^>]*>/g, ' '); }
   function readTime(b) {
     var m = b.readMinutes || Math.max(1, Math.round(textOf(b.content).split(/\s+/).filter(Boolean).length / 200));
     return m + L(' min read', ' मिनट में पढ़ें');
   }
-  function postUrl(b) { return BASE + LANG + '/blogs/post/?p=' + encodeURIComponent(b.slug); }
+  function postPath(slug) { return LANG + '/blogs/' + encodeURIComponent(slug); }
+  // the one public address of a blog: in the blog's own language, whichever page shows it
+  function canonicalUrl(b) { return SITE + (b.language === 'hi' ? '/hi' : '') + '/blogs/' + encodeURIComponent(b.slug); }
+  function postUrl(b) { return BASE + postPath(b.slug); }
 
   /* ---------- Small DOM helpers ---------- */
   function el(tag, cls, text) {
@@ -118,7 +127,9 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  var ICON = BASE + '/assets/icons.svg#i-';
+  // the same versioned file the page uses, so a new icon is never missing from an old cache
+  var anyIcon = document.querySelector('use[href*="/assets/icons.svg"]');
+  var ICON = (anyIcon ? anyIcon.getAttribute('href').split('#')[0] : BASE + '/assets/icons.svg') + '#i-';
   function icon(name) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('aria-hidden', 'true');
@@ -143,7 +154,7 @@
     var p = el('p', 'blog-meta');
     if (b.author) p.appendChild(el('span', 'blog-author', b.author));
     var d = fmtDate(b.date, long);
-    if (d) { var t = el('time', null, d); t.dateTime = b.date; p.appendChild(t); }
+    if (d) { var t = el('time', null, long && fmtTime(b.date) ? d + ', ' + fmtTime(b.date) : d); t.dateTime = b.date; p.appendChild(t); }
     p.appendChild(el('span', null, readTime(b)));
     return p;
   }
@@ -168,6 +179,8 @@
     return li;
   }
   function msgBox(grid, msg) {
+    // the server has already written the blogs into the page: keep them when loading fails
+    if (msg === LOAD_FAIL && grid.hasAttribute('data-ssr')) return;
     grid.textContent = '';
     grid.classList.add('is-empty');
     grid.removeAttribute('aria-busy');
@@ -203,6 +216,7 @@
         return;
       }
       all.forEach(function (b, i) { lGrid.appendChild(card(b, i === 0)); });
+      writeLd(function (graph) { graph[0].blogPost = all.map(function (b) { return postLd(b, false); }); });
       // topic filters, only when there is more than one topic
       var cats = [];
       all.forEach(function (b) { if (b.category && cats.indexOf(b.category) < 0) cats.push(b.category); });
@@ -226,12 +240,24 @@
     }).catch(function () { msgBox(lGrid, LOAD_FAIL); });
   }
 
-  /* ---------- /blogs/post/: one blog, or the preview of an unpublished one ---------- */
+  /* ---------- /blogs/<slug>: one blog, or the preview of an unpublished one ---------- */
   if (post) {
     var params;
     try { params = new URLSearchParams(location.search); } catch (e) { params = { get: function () { return ''; } }; }
-    var slug = (params.get('p') || '').trim();
     var token = (params.get('preview') || '').trim();
+    // the slug is in the path (/blogs/<slug>); old links are /blogs/post/<slug> or ?p=<slug>
+    var pathSlug = location.pathname.match(/\/blogs\/(?:post\/)?([^/]+)\/?$/);
+    var slug = '';
+    if (pathSlug && pathSlug[1] !== 'index.html' && pathSlug[1] !== 'post') {
+      try { slug = decodeURIComponent(pathSlug[1]).trim(); } catch (e) { slug = pathSlug[1]; }
+    }
+    if (!token) {
+      if (!slug) slug = (params.get('p') || '').trim();
+      // an old link: show the clean one in the address bar
+      if (slug && /\/blogs\/post(\/|$)/.test(location.pathname) && history.replaceState) {
+        try { history.replaceState(null, '', BASE + postPath(slug) + location.hash); } catch (e) {}
+      }
+    }
     var titleEl = document.getElementById('page-title');
     var crumb = document.querySelector('[data-blog-crumb]');
     var leadEl = document.querySelector('.blog-post-lead');
@@ -253,8 +279,21 @@
         showPost(b, true);
       }).catch(function (e) {
         notFound(e && e.status === 404
-          ? L('This preview link has expired. Ask the admin team for a new one.', 'इस प्रीव्यू लिंक की समय-सीमा ख़त्म हो गई है। एडमिन टीम से नया लिंक माँगें।')
+          ? L('This preview link has expired. Ask the admin team for a new one.', 'इस प्रीव्यू लिंक का समय खत्म हो गया है। एडमिन टीम से नया लिंक माँगें।')
           : LOAD_FAIL, true);
+      });
+    } else if (slug && post.hasAttribute('data-ssr')) {
+      // the server has already written this blog into the page (netlify/edge-functions/blog-meta.js):
+      // only the parts that need JavaScript are added here
+      var served = { slug: slug, title: titleEl.textContent, language: post.lang || root.lang };
+      [].forEach.call(document.querySelectorAll('.blog-share'), function (old) {
+        var bar = shareBar(served);
+        if (old.classList.contains('is-end')) bar.classList.add('is-end');
+        old.replaceWith(bar);
+      });
+      [].forEach.call(document.querySelectorAll('.blog-media img'), function (img) {
+        function gone() { img.parentNode.classList.add('no-img'); img.remove(); }
+        if (img.complete && !img.naturalWidth && img.loading !== 'lazy') gone(); else img.onerror = gone;
       });
     } else if (!slug || !API) {
       notFound(slug ? LOAD_FAIL : null);
@@ -280,27 +319,153 @@
     m.setAttribute('content', val);
   }
   function abs(u) { return /^https?:/.test(u) ? u : SITE + u.replace(BASE, ''); }
+
+  /* ---------- Structured data (schema.org) ----------
+     Written into the page's own block, <script id="ld-page">. On Netlify the edge
+     function writes the same data before the page is sent (postLd() in
+     netlify/edge-functions/lib/render.js): change both together. */
+  var ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Stra', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo-512.png', width: 512, height: 512 } };
+  function postLd(b, full) {
+    var url = canonicalUrl(b);
+    var image = b.cover || b.seoImage;
+    var ld = { '@type': 'BlogPosting', '@id': url + '#post', url: url, headline: b.title, inLanguage: b.language };
+    var desc = b.excerpt || b.seoDesc;
+    if (desc) ld.description = desc;
+    if (image) ld.image = [abs(image)];
+    if (b.date) ld.datePublished = b.date;
+    // never earlier than the publish date
+    if (b.updated || b.date) ld.dateModified = Date.parse(b.updated) > Date.parse(b.date) ? b.updated : (b.date || b.updated);
+    if (b.author) {
+      ld.author = { '@type': 'Person', name: b.author };
+      if (b.authorRole) ld.author.jobTitle = b.authorRole;
+    }
+    ld.publisher = full ? ORG : { '@id': SITE + '/#org' };
+    if (b.category) ld.articleSection = b.category;
+    if (b.readMinutes) ld.timeRequired = 'PT' + b.readMinutes + 'M';
+    if (full) {
+      ld.mainEntityOfPage = { '@type': 'WebPage', '@id': url };
+      ld.isPartOf = { '@id': SITE + (b.language === 'hi' ? '/hi' : '') + '/blogs/#blog' };
+      var words = textOf(b.content).split(/\s+/).filter(Boolean).length;
+      if (words) ld.wordCount = words;
+    }
+    return ld;
+  }
+  function writeLd(change) {
+    var tag = document.getElementById('ld-page');
+    if (!tag) return;
+    try {
+      var ld = JSON.parse(tag.textContent);
+      change(ld['@graph'], ld);
+      tag.textContent = JSON.stringify(ld);
+    } catch (e) {}
+  }
+
+  /* ---------- Share buttons and the list of topics in one blog ---------- */
+  function shareBar(b) {
+    // this site's own address, so links also work on a test copy of the site
+    var link = location.origin + BASE + (b.language === 'hi' ? '/hi' : '') + '/blogs/' + encodeURIComponent(b.slug);
+    var u = encodeURIComponent(link), t = encodeURIComponent(b.title);
+    var bar = el('div', 'blog-share');
+    bar.lang = root.lang;
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', L('Share this blog', 'यह ब्लॉग शेयर करें'));
+    bar.appendChild(el('span', 'blog-share-label', L('Share', 'शेयर करें')));
+    [['whatsapp', 'WhatsApp', 'https://wa.me/?text=' + t + '%20' + u],
+      ['facebook', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+      ['x', 'X', 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u],
+      ['linkedin', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u]
+    ].forEach(function (s) {
+      var a = el('a', 'blog-share-btn');
+      a.href = s[2]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.title = s[1];
+      a.setAttribute('aria-label', L('Share on ' + s[1] + ' (opens in a new tab)', s[1] + ' पर शेयर करें (नए टैब में खुलेगा)'));
+      a.appendChild(icon(s[0]));
+      bar.appendChild(a);
+    });
+    var copy = el('button', 'blog-share-btn');
+    copy.type = 'button';
+    copy.title = L('Copy link', 'लिंक कॉपी करें');
+    copy.setAttribute('aria-label', copy.title);
+    copy.appendChild(icon('link'));
+    var note = el('span', 'blog-share-note');
+    note.setAttribute('role', 'status');
+    copy.addEventListener('click', function () {
+      function say(ok) {
+        note.textContent = ok ? L('Link copied', 'लिंक कॉपी हो गया') : L('Could not copy', 'कॉपी नहीं हुआ');
+        copy.replaceChildren(icon(ok ? 'check' : 'link'));
+        clearTimeout(copy.timer);
+        copy.timer = setTimeout(function () { note.textContent = ''; copy.replaceChildren(icon('link')); }, 2500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { say(true); }, function () { say(false); });
+      else say(false);
+    });
+    bar.appendChild(copy);
+    // phones: the phone's own share sheet, with every app on it
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      var more = el('button', 'blog-share-btn');
+      more.type = 'button';
+      more.title = L('More ways to share', 'शेयर करने के और तरीके');
+      more.setAttribute('aria-label', more.title);
+      more.appendChild(icon('upload'));
+      more.addEventListener('click', function () { navigator.share({ title: b.title, url: link }).catch(function () {}); });
+      bar.appendChild(more);
+    }
+    bar.appendChild(note);
+    return bar;
+  }
+  // "In this blog": links to the headings, when the blog has three or more
+  function topicsList(body) {
+    var heads = [].slice.call(body.querySelectorAll('h2')).filter(function (h) { return h.textContent.trim(); });
+    if (heads.length < 3) return null;
+    var box = el('details', 'blog-toc');
+    box.open = true;
+    box.lang = root.lang;
+    box.appendChild(el('summary', null, L('In this blog', 'इस ब्लॉग में')));
+    var ol = el('ol');
+    heads.forEach(function (h, i) {
+      h.id = 'part-' + (i + 1);
+      var li = el('li'), a = el('a', null, h.textContent.trim());
+      a.href = '#' + h.id;
+      if (post.lang) a.lang = post.lang;
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    return box;
+  }
+
   function showPost(b, preview) {
-    var url = SITE + LANG + '/blogs/post/?p=' + encodeURIComponent(b.slug);
+    var url = canonicalUrl(b);
     var title = b.seoTitle || b.title;
-    var desc = b.seoDesc || b.excerpt || textOf(b.content).replace(/\s+/g, ' ').trim().slice(0, 155);
+    var desc = window.STRA_HEAD.desc(b.seoDesc || b.excerpt || textOf(b.content));
     var image = b.seoImage || b.cover;
-    document.title = title + ' | Stra';
+    document.title = window.STRA_HEAD.title(title);
     setMeta('meta[name="description"]', 'content', desc);
     setMeta('meta[property="og:type"]', 'content', 'article');
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', desc);
     setMeta('meta[property="og:url"]', 'content', url);
-    if (image) setMeta('meta[property="og:image"]', 'content', abs(image));
+    setMeta('meta[name="twitter:title"]', 'content', title);
+    setMeta('meta[name="twitter:description"]', 'content', desc);
+    if (image) {
+      setMeta('meta[name="twitter:image"]', 'content', abs(image));
+      setMeta('meta[property="og:image"]', 'content', abs(image));
+      setMeta('meta[property="og:image:alt"]', 'content', b.title);
+    }
+    setMeta('meta[property="og:locale"]', 'content', b.language === 'hi' ? 'hi_IN' : 'en_IN');
     if (b.date) addMeta('article:published_time', b.date);
     if (!preview) {
       setMeta('link[rel="canonical"]', 'href', url);
+      // a blog is written in one language, so its only address is the one in that language
       [].forEach.call(document.querySelectorAll('link[rel="alternate"][hreflang]'), function (l) {
-        l.setAttribute('href', l.getAttribute('href').split('?')[0] + '?p=' + encodeURIComponent(b.slug));
+        if (l.hreflang === b.language || l.hreflang === 'x-default') l.setAttribute('href', url); else l.remove();
       });
     }
     var langBtn = document.querySelector('.lang-btn');
-    if (langBtn) langBtn.setAttribute('href', langBtn.getAttribute('href').split('?')[0] + location.search);
+    if (langBtn) {
+      var lh = langBtn.getAttribute('href').split('?')[0];
+      langBtn.setAttribute('href', preview ? lh + location.search : lh.replace(/\/blogs\/post\/.*$/, '/blogs/' + encodeURIComponent(b.slug)));
+    }
 
     if (preview) {
       var st = b.previewState;
@@ -331,6 +496,23 @@
     if (b.cover) coverEl.appendChild(cover(b, 'blog-media', true)); else coverEl.hidden = true;
     inLang(post, b);
     renderContent(b.content, bodyEl);
+    // a "# Title" typed as the first line comes through as plain text: drop it when it
+    // repeats the title above, otherwise show it as a heading
+    var first = bodyEl.firstElementChild;
+    var typed = first && first.tagName === 'P' && !first.children.length && first.textContent.trim().match(/^#{1,3}\s+(.+)$/);
+    if (typed) {
+      if (b.title.toLowerCase().indexOf(typed[1].trim().toLowerCase()) === 0) first.remove();
+      else first.replaceWith(el('h2', null, typed[1].trim()));
+    }
+    var toc = topicsList(bodyEl);
+    if (toc) bodyEl.parentNode.insertBefore(toc, bodyEl);
+    // share buttons under the title and again at the end; a preview is not for sharing
+    if (!preview) {
+      metaEl.parentNode.insertBefore(shareBar(b), metaEl.nextSibling);
+      var end = shareBar(b);
+      end.classList.add('is-end');
+      bodyEl.parentNode.insertBefore(end, bodyEl.nextSibling);
+    }
     if (b.author && authorEl) {
       authorEl.textContent = '';
       if (b.authorPhoto) {
@@ -349,23 +531,19 @@
     post.removeAttribute('aria-busy');
     if (preview) return;
 
-    var ld = {
-      '@context': 'https://schema.org', '@type': 'BlogPosting',
-      headline: b.title, description: desc, inLanguage: b.language,
-      mainEntityOfPage: url, url: url,
-      publisher: { '@type': 'Organization', name: 'Stra', logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo-512.png' } }
-    };
-    if (b.date) ld.datePublished = b.date;
-    if (b.updated) ld.dateModified = b.updated;
-    if (b.author) ld.author = { '@type': 'Person', name: b.author };
-    if (image) ld.image = abs(image);
-    var s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.textContent = JSON.stringify(ld);
-    document.head.appendChild(s);
+    writeLd(function (graph, ld) {
+      var home = SITE + (b.language === 'hi' ? '/hi' : '');
+      ld['@graph'] = [postLd(b, true), {
+        '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: b.language === 'hi' ? 'होम' : 'Home', item: home + '/' },
+          { '@type': 'ListItem', position: 2, name: b.language === 'hi' ? 'ब्लॉग' : 'Blogs', item: home + '/blogs/' },
+          { '@type': 'ListItem', position: 3, name: b.title, item: url }
+        ]
+      }];
+    });
   }
   function notFound(msg, preview) {
-    var head = preview ? L('Preview not available', 'प्रीव्यू उपलब्ध नहीं है') : L('Post not found', 'ब्लॉग नहीं मिला');
+    var head = preview ? L('Preview not available', 'प्रीव्यू उपलब्ध नहीं है') : L('Blog not found', 'ब्लॉग नहीं मिला');
     titleEl.textContent = head;
     if (crumb) crumb.textContent = head;
     document.title = head + ' | Stra';
@@ -391,10 +569,13 @@
   }
 
   /* ---------- Blog content ----------
-     The API sends the body as ready-made HTML with only p, br, h2, h3, ul,
-     li, figure, img and figcaption. It is still cleaned here, so nothing
-     else can ever reach the page. */
-  var ALLOWED = { P: 1, BR: 1, H2: 1, H3: 1, UL: 1, OL: 1, LI: 1, FIGURE: 1, IMG: 1, FIGCAPTION: 1, STRONG: 1, B: 1, EM: 1, I: 1, BLOCKQUOTE: 1, A: 1 };
+     The API sends the body as ready-made HTML. Only the tags below, and the
+     editor's rt- classes (RT_CLASS), are kept, so nothing else can ever reach
+     the page. cleanContent() in netlify/edge-functions/lib/render.js follows the
+     same rules: change both together. */
+  var ALLOWED = { P: 1, BR: 1, H2: 1, H3: 1, H4: 1, UL: 1, OL: 1, LI: 1, FIGURE: 1, IMG: 1, FIGCAPTION: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, S: 1, HR: 1, SPAN: 1, MARK: 1, DIV: 1, BLOCKQUOTE: 1, A: 1, TABLE: 1, TBODY: 1, TR: 1, TH: 1, TD: 1 };
+  // the only class names that get through: colours, highlights, sizes, alignment, the table's scroll box
+  var RT_CLASS = /^rt-(c|hl|size)-[a-z]+$|^rt-(center|right|table)$/;
   function renderContent(html, into) {
     into.textContent = '';
     var doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
@@ -406,6 +587,12 @@
         if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|FORM|INPUT|BUTTON|TEMPLATE|SVG|MATH|NOSCRIPT)$/.test(tag)) return;
         if (!ALLOWED[tag]) { walk(n, out); return; }
         var e = document.createElement(tag);
+        if (RT_CLASS.test(n.className)) e.className = n.className;
+        if (tag === 'OL' && n.start > 1) e.start = n.start;
+        if (tag === 'TH' || tag === 'TD') {
+          if (n.colSpan > 1) e.colSpan = n.colSpan;
+          if (n.rowSpan > 1) e.rowSpan = n.rowSpan;
+        }
         if (tag === 'A') {
           var href = safeUrl(n.getAttribute('href') || '');
           if (!href) { walk(n, out); return; }

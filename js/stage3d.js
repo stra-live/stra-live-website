@@ -1,12 +1,18 @@
-/* Stra – 3D hero stage: a golden lotus, orbiting mandala rings and rising diya sparks.
+/* Stra – 3D hero stage: orbiting mandala rings and rising diya sparks (the golden lotus is hidden with data-stage-nolotus).
    Three.js loads from a CDN after the page. If it cannot load, or WebGL is off, the page looks the same without it. */
 const canvas = document.querySelector('.stage3d');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still');
 
-if (canvas && !reduced) {
+// Three.js is fetched only after the page has fully loaded and the browser is idle, so it never slows the page down.
+function boot() {
   import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')
     .then((THREE) => { try { init(THREE); } catch (e) { canvas.remove(); } })
     .catch(() => canvas.remove());
+}
+function whenIdle() { (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(boot, { timeout: 2000 }); }
+if (canvas && !reduced) {
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle, { once: true });
 }
 
 function init(THREE) {
@@ -203,8 +209,13 @@ function init(THREE) {
   const calm = !!(anchor && anchor.hasAttribute('data-stage-calm'));
   const k = calm ? 0.3 : 1;
   const noLotus = !!(anchor && anchor.hasAttribute('data-stage-nolotus'));
-  // data-stage-nolotus: the rings, dotted circle and sparks stay, the lotus flower goes (the home hero)
-  if (noLotus) { petals.forEach((m) => { m.visible = false; }); bindu.visible = false; halo.visible = false; core.visible = false; }
+  // data-stage-nolotus: only the rings, dotted circle and sparks stay, as a soft background.
+  // Behind a phone the phone fills the middle; on the other pages the rings are large and faint behind the title.
+  const behindPhone = !!(anchor && anchor.dataset.stageAnchor === 'bottom');
+  if (noLotus) {
+    petals.forEach((m) => { m.visible = false; });
+    bindu.visible = false; halo.visible = false; core.visible = false;
+  }
   let worldW = 1, worldH = 1, baseScale = 1;
   function layout() {
     const r = host.getBoundingClientRect();
@@ -221,7 +232,7 @@ function init(THREE) {
       cx = a.left + a.width / 2;
       cy = anchor.dataset.stageAnchor === 'bottom' ? a.bottom + a.height * 0.02 : a.top + a.height / 2;
       // with no lotus under the phone, the rings sit higher, behind its lower half
-      if (noLotus) cy = a.top + a.height * 0.62;
+      if (noLotus && behindPhone) cy = a.top + a.height * 0.62;
       aw = a.width;
       // the hero lotus keeps a large size even when the banner is small
       if (anchor.dataset.stageAnchor === 'bottom') aw = Math.max(aw, Math.min(calm ? 240 : 460, w * 0.9));
@@ -248,12 +259,15 @@ function init(THREE) {
 
   let visible = true, last = performance.now(), t = 0, scrollSpin = 0, lastScroll = window.scrollY, bloom = 0;
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) { last = performance.now(); requestAnimationFrame(frame); } }).observe(host);
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting; start(); }).observe(host);
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) { last = performance.now(); requestAnimationFrame(frame); } });
+  document.addEventListener('visibilitychange', start);
+  // one drawing loop at a time: it stops off screen or in a hidden tab and starts again when needed
+  let running = false;
+  function start() { if (!running && visible && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
 
   function frame(now) {
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden) { running = false; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
 
     // scroll gives the lotus a spin and opens it a little
@@ -300,5 +314,5 @@ function init(THREE) {
     canvas.classList.add('is-on');
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  start();
 }

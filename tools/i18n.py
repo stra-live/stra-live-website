@@ -33,6 +33,8 @@ SITE = "https://stralive.com"
 PAGES = {
     "index.html": "hi/index.html",
     "learn/index.html": "hi/learn/index.html",
+    "courses/index.html": "hi/courses/index.html",
+    "courses/course/index.html": "hi/courses/course/index.html",
     "acharya/index.html": "hi/acharya/index.html",
     "privacy/index.html": "hi/privacy/index.html",
     "terms/index.html": "hi/terms/index.html",
@@ -42,13 +44,18 @@ PAGES = {
     "accessibility/index.html": "hi/accessibility/index.html",
     "blogs/index.html": "hi/blogs/index.html",
     "blogs/post/index.html": "hi/blogs/post/index.html",
+    "faq/index.html": "hi/faq/index.html",
+    "contact/index.html": "hi/contact/index.html",
+    "how-it-works/index.html": "hi/how-it-works/index.html",
+    "about/index.html": "hi/about/index.html",
+    "team/index.html": "hi/team/index.html",
 }
 URLS = {"/" + k.replace("index.html", ""): "/" + v.replace("index.html", "") for k, v in PAGES.items()}
 
 TOKEN = re.compile(r"(<!--.*?-->|<script\b[^>]*>.*?</script>|<style\b.*?</style>|<[^>]+>)", re.S | re.I)
 ATTR = re.compile(r'(\s(?:alt|aria-label|title|placeholder)=")([^"]*)(")')
 META_CONTENT = re.compile(r'(<meta\s+(?:name|property)="(?:description|og:title|og:description|og:image:alt|twitter:title|twitter:description)"\s+content=")([^"]*)(")')
-JSONLD_KEYS = {"name", "description", "text", "headline", "alternateName"}
+JSONLD_KEYS = {"name", "description", "text", "headline", "alternateName", "jobTitle"}
 SAME = re.compile(r"^[\s\d.,:;!?()\-–—/·|•©@#%&+*×'\"“”‘’…₹]*$|^Stra\.?$|^Stra Acharya$")
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 # words that may stay in Latin script on a Hindi page
@@ -102,12 +109,14 @@ def map_url(u):
 def tr_json(obj, missing):
     if isinstance(obj, dict):
         out = {}
+        # the organisation, website and app are the same thing on both languages: same @id and url
+        shared = obj.get("@type") in ("Organization", "WebSite", "MobileApplication")
         for k, v in obj.items():
             if k in JSONLD_KEYS and isinstance(v, str):
                 out[k] = tr(v, missing)
             elif k in ("url", "item", "@id") and isinstance(v, str):
-                out[k] = map_url(v)
-            elif k == "inLanguage":
+                out[k] = v if shared or v.endswith(("/#org", "/#website", "/#app")) else map_url(v)
+            elif k == "inLanguage" and isinstance(v, str):
                 out[k] = "hi"
             else:
                 out[k] = tr_json(v, missing)
@@ -226,7 +235,7 @@ def json_texts(obj):
             yield from json_texts(v)
 
 
-ASSETS = ("/css/style.css", "/js/main.js", "/js/api.js", "/js/courses.js", "/js/blogs.js", "/js/stage3d.js", "/assets/icons.svg")
+ASSETS = ("/css/style.css", "/js/main.js", "/js/api.js", "/js/courses.js", "/js/course.js", "/js/blogs.js", "/js/stage3d.js", "/js/contact.js", "/assets/icons.svg")
 
 
 def stamp_assets():

@@ -14,14 +14,17 @@
      If fewer than data-limit courses have ratings, the rest is filled
      from Stra's own featured list (GET /courses/featured).
 
-   - Learn page, <section data-courses="all" data-size="12">
-     Every live course, with sort / type / price / language filters, in a
-     window that scrolls on its own (.course-scroll). The next courses load
-     as the window nears its end; a "Load more" button is there too, for
-     keyboards and as a fallback (GET /courses).
+   - Courses page (/courses/), <section data-courses="all" data-size="12" data-max="30">
+     Live courses, with sort / type / price / language filters. The
+     list scrolls with the page. The next courses load as its end comes
+     near; a "Load more" button is there too, for keyboards and as a
+     fallback (GET /courses). At most data-max courses
+     are shown; after that a note at the end points to the app, which has
+     every course.
 
-   Courses are bought and watched in the app, so a card opens the
-   download section (#download) of the page.
+   Cards on both pages look the same: no rating, learners or "View course"
+   button. The whole card is a link to the course's own page,
+   /courses/<title>-<id> (js/course.js).
 
    Fields come from the API as documented by the backend team: a field
    with no value is left out, so every field is optional here.
@@ -87,12 +90,10 @@
   /* ---------- Formatting ---------- */
   var inr = window.Intl ? new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }) : { format: String };
   var count = window.Intl ? new Intl.NumberFormat('en-IN') : { format: String };
+  // category names in Hindi on Hindi pages; a name that is not here shows as it is (same list in netlify/edge-functions/lib/render.js)
+  var CAT_HI = { 'deity': 'भगवान', 'scripture & literature': 'ग्रंथ और साहित्य', 'scripture': 'ग्रंथ', 'literature': 'साहित्य', 'festival & observance': 'त्योहार और व्रत', 'festival': 'त्योहार', 'tradition / sampradaya': 'परंपरा / संप्रदाय', 'tradition': 'परंपरा' };
+  function catName(t) { var k = t.trim().toLowerCase(); return hi && CAT_HI.hasOwnProperty(k) ? CAT_HI[k] : t; }
   function rupees(n) { return '₹' + inr.format(n); }
-  function compact(n) {
-    if (n >= 100000) return (Math.round(n / 10000) / 10) + (hi ? ' लाख' : 'L');
-    if (n >= 10000) return (Math.round(n / 100) / 10) + 'k';
-    return count.format(n);
-  }
   function duration(m) {
     m = Math.round(m); var h = Math.floor(m / 60), r = m % 60;
     if (!h) return r + L(' min', ' मिनट');
@@ -108,7 +109,9 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  var ICON = BASE + '/assets/icons.svg#i-';
+  // the same address, with its version, as the icons already in the page: the file is loaded once
+  var anyIcon = document.querySelector('use[href*="/assets/icons.svg"]');
+  var ICON = (anyIcon ? anyIcon.getAttribute('href').split('#')[0] : BASE + '/assets/icons.svg') + '#i-';
   function icon(name) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('aria-hidden', 'true');
@@ -117,11 +120,15 @@
     s.appendChild(u);
     return s;
   }
+  // the course's own page; same rule as slugify() in js/course.js and netlify/edge-functions/lib/render.js
+  function slugify(t) { return t.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/, ''); }
+  function coursePath(c) { var s = slugify(c.title); return '/courses/' + (s ? s + '-' : '') + c.id; }
   function card(c) {
     var li = el('li', 'course');
     li.setAttribute('data-kind', c.free ? 'free' : 'paid');
-    var a = el('a', 'course-link');
-    a.href = '#download';
+    if (c.id) li.id = 'course-' + c.id;
+    var a = c.id ? el('a', 'course-link') : el('div', 'course-link is-static');
+    if (c.id) { a.href = BASE + (hi ? '/hi' : '') + coursePath(c); a.setAttribute('aria-label', c.title); }
 
     var media = el('div', 'course-media');
     if (c.thumbnail) {
@@ -140,20 +147,12 @@
     a.appendChild(media);
 
     var body = el('div', 'course-body');
-    if (c.category) body.appendChild(el('span', 'course-cat', c.category));
+    if (c.category) body.appendChild(el('span', 'course-cat', catName(c.category)));
     body.appendChild(el('h3', 'course-title', c.title));
-    if (c.acharya) body.appendChild(el('p', 'course-by', L('By ', 'द्वारा ') + c.acharya));
+    if (c.acharya) body.appendChild(el('p', 'course-by', L('By ', 'आचार्य: ') + c.acharya));
 
     var meta = el('p', 'course-meta');
-    if (c.rating && c.ratingCount) {
-      var r = el('span', 'course-rating');
-      r.appendChild(el('i', 'course-star', '★'));
-      r.appendChild(el('b', null, c.rating.toFixed(1)));
-      r.appendChild(document.createTextNode(' (' + compact(c.ratingCount) + ')'));
-      r.setAttribute('aria-label', L('Rated ' + c.rating.toFixed(1) + ' out of 5 by ' + c.ratingCount + ' learners', c.ratingCount + ' लोगों ने ' + c.rating.toFixed(1) + ' / 5 रेटिंग दी'));
-      meta.appendChild(r);
-    } else meta.appendChild(el('span', 'course-new', L('New', 'नया')));
-    if (c.learners) meta.appendChild(el('span', null, compact(c.learners) + L(c.learners === 1 ? ' learner' : ' learners', ' शिक्षार्थी')));
+    // no rating or learners on the cards: length, lessons and languages only
     // length, lessons and languages share the rating line, so the card stays short
     if (c.minutes) meta.appendChild(el('span', 'course-fact', duration(c.minutes)));
     if (c.lessons) meta.appendChild(el('span', 'course-fact', plural(c.lessons, 'lesson', 'lessons', 'पाठ')));
@@ -174,12 +173,8 @@
       }
     }
     foot.appendChild(price);
-    var go = el('span', 'course-go', c.free ? L('Start free', 'मुफ़्त शुरू करें') : L('View course', 'कोर्स देखें'));
-    go.appendChild(icon('arrow'));
-    foot.appendChild(go);
-    body.appendChild(foot);
+    if (price.childNodes.length) body.appendChild(foot);
     a.appendChild(body);
-    a.setAttribute('aria-label', c.title + ' – ' + L('get it in the Stra app', 'Stra ऐप में देखें'));
     li.appendChild(a);
     return li;
   }
@@ -194,7 +189,11 @@
     }
     return li;
   }
+  // the server has already written the courses into the page (netlify/edge-functions): keep them
+  // until the fresh list is here, and also when that list does not come
+  function served() { return grid.hasAttribute('data-ssr'); }
   function fail() {
+    if (served()) return;
     grid.textContent = '';
     grid.classList.add('is-empty');
     grid.removeAttribute('aria-busy');
@@ -245,6 +244,7 @@
         if (list.length < LIMIT && !seen[key]) { seen[key] = 1; list.push(c); }
       });
       if (!list.length) return fail();
+      grid.removeAttribute('data-ssr');
       grid.textContent = '';
       grid.removeAttribute('aria-busy');
       list.forEach(function (c) { grid.appendChild(card(c)); });
@@ -259,16 +259,84 @@
   }
 
   /* =========================================================
-     Learn page: every course, with filters and "Load more"
+     Courses page: every course, with filters and "Load more"
      ========================================================= */
+
+  /* ---------- structured data (schema.org) ----------
+     The page's own block (id="ld-page") gets a list of the courses shown, so
+     search engines can read name, teacher, length and price. Ratings are left
+     out on purpose: they are not shown on the cards, and search engines only
+     allow ratings that visitors can see. Filtered lists are not added. */
+  var ldCourses = [];
+  function describe(c) {
+    var kind = c.type === 'audiobook' ? L('Audiobook', 'ऑडियोबुक') : L('Video course', 'वीडियो कोर्स');
+    var facts = [];
+    if (c.lessons) facts.push(plural(c.lessons, 'lesson', 'lessons', 'पाठ'));
+    if (c.minutes) facts.push(duration(c.minutes));
+    if (c.freePreviews > 0 && !c.free) facts.push(plural(c.freePreviews, 'free lesson', 'free lessons', 'मुफ़्त पाठ'));
+    return c.title + '. ' + kind + (c.acharya ? L(' by ', ', आचार्य ') + c.acharya : '') + L(' on Stra', ', Stra पर') + (facts.length ? ': ' + facts.join(', ') : '') + L('.', '।');
+  }
+  function courseLd(c, i) {
+    var url = 'https://stralive.com' + (hi ? '/hi' : '') + coursePath(c);
+    var run = { '@type': 'CourseInstance', courseMode: 'Online' };
+    if (c.minutes) run.courseWorkload = 'PT' + (c.minutes >= 60 ? Math.floor(c.minutes / 60) + 'H' : '') + (Math.round(c.minutes % 60) ? Math.round(c.minutes % 60) + 'M' : '');
+    if (c.acharya) run.instructor = { '@type': 'Person', name: c.acharya };
+    var item = {
+      '@type': 'Course', '@id': url + '#course', url: url, name: c.title, description: describe(c),
+      provider: { '@type': 'Organization', '@id': 'https://stralive.com/#org', name: 'Stra', url: 'https://stralive.com/' },
+      hasCourseInstance: run
+    };
+    if (c.thumbnail) item.image = c.thumbnail.charAt(0) === '/' ? 'https://stralive.com' + c.thumbnail : c.thumbnail;
+    if (c.category) item.about = c.category;
+    if (c.languages.length) item.inLanguage = c.languages;
+    if (c.free || c.price != null) {
+      item.isAccessibleForFree = c.free;
+      item.offers = { '@type': 'Offer', category: c.free ? 'Free' : 'Paid', price: c.price, priceCurrency: 'INR', url: url };
+    }
+    return { '@type': 'ListItem', position: i + 1, item: item };
+  }
+  function addCourseData(list, reset) {
+    var tag = document.getElementById('ld-page');
+    if (!tag || /(^|&)(type|price|language)=/.test(query)) return;
+    if (reset) ldCourses = [];
+    ldCourses = ldCourses.concat(list.filter(function (c) { return c.id; }));
+    try {
+      var ld = JSON.parse(tag.textContent);
+      var id = 'https://stralive.com' + (hi ? '/hi' : '') + '/courses/#list';
+      ld['@graph'] = ld['@graph'].filter(function (n) { return n['@id'] !== id; });
+      if (ldCourses.length) {
+        ld['@graph'][0].mainEntity = { '@id': id };
+        ld['@graph'].push({ '@type': 'ItemList', '@id': id, numberOfItems: ldCourses.length, itemListElement: ldCourses.map(courseLd) });
+      }
+      tag.textContent = JSON.stringify(ld);
+    } catch (e) {}
+  }
+
   var SIZE = Math.min(100, parseInt(section.getAttribute('data-size'), 10) || 12);
+  // the most courses shown here; the rest are in the app (0 = no limit)
+  var MAX = parseInt(section.getAttribute('data-max'), 10) || 0;
   var form = section.querySelector('.course-tools');
   var more = section.querySelector('.course-more');
   var moreBtn = more && more.querySelector('button');
   var countEl = section.querySelector('.course-count');
-  var scroller = section.querySelector('.course-scroll');
-  var page = 0, busy = false, query = '', reqId = 0, loadedOnce = false;
+  var listBox = section.querySelector('.course-list');
+  var page = 0, busy = false, query = '', reqId = 0, loadedOnce = false, shown = 0;
+  // after MAX courses: a note at the end of the list that points to the app
+  var endNote = null;
+  if (MAX && listBox) {
+    endNote = el('div', 'course-end');
+    endNote.hidden = true;
+    endNote.appendChild(el('p', 'course-end-title'));
+    endNote.appendChild(el('p', 'course-end-text', L('Download the Stra app to see every course, watch the free lessons and start learning.', 'सारे कोर्स देखने, मुफ़्त पाठ देखने और सीखना शुरू करने के लिए Stra ऐप डाउनलोड करें।')));
+    var endBtn = el('a', 'btn btn-primary', L('View more in the app', 'ऐप में और कोर्स देखें'));
+    endBtn.href = '#download';
+    endBtn.appendChild(icon('arrow'));
+    endNote.appendChild(endBtn);
+    listBox.appendChild(endNote);
+  }
 
+  // what the filters say when nothing is chosen: the list the server has written into the page
+  var FIRST = 'sort=popular';
   function readQuery() {
     var q = [];
     if (form) ['sort', 'type', 'price', 'language'].forEach(function (n) {
@@ -286,36 +354,49 @@
     if (busy && !reset) return;
     var id = ++reqId;
     busy = true;
-    if (reset) { page = 0; query = readQuery(); skeletons(); if (more) more.hidden = true; if (scroller) scroller.scrollTop = 0; }
+    if (reset) { page = 0; shown = 0; query = readQuery(); if (query !== FIRST) grid.removeAttribute('data-ssr'); if (!served()) skeletons(); if (more) more.hidden = true; if (endNote) endNote.hidden = true; }
     if (moreBtn) { moreBtn.disabled = true; moreBtn.textContent = L('Loading…', 'लोड हो रहा है…'); }
     getJSON(API + '/courses?' + (query ? query + '&' : '') + 'page=' + page + '&size=' + SIZE).then(function (j) {
       if (id !== reqId) return;
       busy = false;
       var list = coursesOf(j);
-      if (reset) { grid.textContent = ''; grid.removeAttribute('aria-busy'); grid.classList.toggle('is-empty', !list.length); }
+      if (reset) { grid.removeAttribute('data-ssr'); grid.textContent = ''; grid.removeAttribute('aria-busy'); grid.classList.toggle('is-empty', !list.length); }
       if (reset && !list.length) {
         grid.appendChild(message(query ? L('No courses match these filters. Try another choice.', 'इन फ़िल्टर से कोई कोर्स नहीं मिला। कुछ और चुनकर देखें।') : L('New courses are on their way. Check back soon.', 'नए कोर्स जल्द आ रहे हैं। थोड़े दिन बाद फिर देखें।')));
       }
+      var p = j && j.page || {};
+      // keep to MAX courses; if some were left out, there are more in the app
+      var cut = MAX && shown + list.length > MAX;
+      if (MAX) list = list.slice(0, Math.max(0, MAX - shown));
+      shown += list.length;
+      var capped = !!MAX && shown >= MAX && (cut || !!p.hasNext);
       var firstNew = null;
       list.forEach(function (c) { var li = card(c); if (!firstNew) firstNew = li; grid.appendChild(li); });
-      var p = j && j.page || {};
+      addCourseData(list, reset);
       if (countEl) {
         var total = num(p.total);
         countEl.textContent = total != null ? (hi ? count.format(total) + ' कोर्स' : count.format(total) + (total === 1 ? ' course' : ' courses')) : '';
         countEl.hidden = total == null;
       }
-      if (more) more.hidden = !p.hasNext;
+      if (more) more.hidden = !p.hasNext || capped;
+      if (endNote) {
+        endNote.hidden = !capped;
+        var all = num(p.total);
+        endNote.firstChild.textContent = all != null && all > shown
+          ? L('You have seen ' + shown + ' of ' + count.format(all) + ' courses', count.format(all) + ' में से ' + shown + ' कोर्स आपने देख लिए')
+          : L('There are more courses in the app', 'ऐप में और भी कोर्स हैं');
+      }
       if (moreBtn) { moreBtn.disabled = false; moreBtn.textContent = L('Load more courses', 'और कोर्स देखें'); }
       // after "Load more", move focus to the first new course for keyboard users
-      if (!reset && firstNew && fromButton) { var link = firstNew.querySelector('a'); if (link) link.focus({ preventScroll: true }); }
+      if (!reset && firstNew && fromButton) { firstNew.tabIndex = -1; firstNew.focus({ preventScroll: true }); }
       fromButton = false;
       page++;
       if (!loadedOnce) { loadedOnce = true; landOnSection(); }
-      markEnd();
+      watchEnd();
     }).catch(function () {
       if (id !== reqId) return;
       busy = false;
-      if (reset) { fail(); return markEnd(); }
+      if (reset) return fail();
       if (moreBtn) { moreBtn.disabled = false; moreBtn.textContent = L('Could not load. Try again', 'लोड नहीं हुआ। फिर से कोशिश करें'); }
     });
   }
@@ -449,23 +530,16 @@
     form.addEventListener('change', function () { load(true); });
     form.addEventListener('submit', function (e) { e.preventDefault(); load(true); });
   }
-  // the fade at the bottom of the window goes once there is nothing more below
-  function markEnd() {
-    if (!scroller) return;
-    var end = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4;
-    scroller.classList.toggle('is-end', end && (!more || more.hidden));
-  }
-  if (scroller) scroller.addEventListener('scroll', markEnd, { passive: true });
   var fromButton = false;
   if (moreBtn) moreBtn.addEventListener('click', function () { fromButton = true; load(false); });
-  // load the next courses when the end of the window comes near
-  if (scroller && more && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting && !more.hidden && !busy) load(false);
-    }, { root: scroller, rootMargin: '0px 0px 320px 0px' }).observe(more);
-  }
+  // load the next courses when the end of the list comes near the bottom of the screen
+  var endWatch = more && 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    if (entries[entries.length - 1].isIntersecting && !more.hidden && !busy) load(false);
+  }, { rootMargin: '0px 0px 500px 0px' }) : null;
+  // watching again after each load also covers a screen so tall that the end is still in view
+  function watchEnd() { if (endWatch) { endWatch.unobserve(more); endWatch.observe(more); } }
 
-  // Coming from "See all courses" (/learn/#courses): the browser jumps to the section
+  // A link to /courses/#courses: the browser jumps to the section
   // before the images above it have their final size, so it can stop short.
   // Land on the section again once it has loaded, unless the visitor has scrolled.
   var moved = false;

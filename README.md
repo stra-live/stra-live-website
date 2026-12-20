@@ -19,7 +19,13 @@ Then open http://localhost:5500
 
 ```
 index.html            Home page
-learn/                For learners
+learn/                For learners (links to /courses/)
+courses/              Every course, with filters (its own page, so search engines list it)
+faq/                  Every FAQ, by topic; the short FAQs on Home, Learn and Acharya link here
+how-it-works/         How it works: steps for learners and Acharyas, and how courses are reviewed
+about/                About Stra: why, vision and mission, what to expect
+team/                 The founding team (keep the cards the same as on the home page)
+contact/              Contact page: help options and a contact form (js/contact.js)
 acharya/              Become an Acharya
 privacy/ terms/       Privacy Policy, Terms of Use
 refund-policy/        Refund & Cancellation Policy
@@ -27,15 +33,16 @@ delete-account/       How to delete an account (needed for Google Play)
 404.html              Not-found page
 css/style.css         All styles; light and dark colour tokens match the Stra apps
 js/main.js            Theme toggle, menu, tabs, 3D tilt, reveal, topics wheel, counters
-js/stage3d.js         WebGL lotus scene in the page heroes (Three.js from a CDN, optional)
+js/stage3d.js         WebGL rings and sparks in the page heroes (Three.js from a CDN, optional; no lotus)
 js/api.js             The Stra API address used by courses.js and blogs.js
-js/courses.js         Courses: top courses on the home page, every course on /learn/
-js/blogs.js           Blogs: home section, /blogs/ and one blog at /blogs/post/?p=<slug>
-netlify/              Netlify edge function that adds share previews to blog pages
+js/courses.js         Courses: top courses on the home page, every course on /courses/
+js/course.js          One course at /courses/<title>-<id>
+js/blogs.js           Blogs: home section, /blogs/ and one blog at /blogs/<slug>
+netlify/              Netlify edge functions that write courses and blogs into the pages (server-side rendering)
 assets/icons.svg      Line icon sprite, used as <svg><use href="/assets/icons.svg#i-name"/></svg>
 assets/img/           Logo, favicon, hero images (WebP + JPG), social share image
 robots.txt        Crawling rules + sitemap link
-sitemap.xml       Pages for search engines (add every new page here)
+sitemap.xml       Pages for search engines (add every new page here; courses and blogs are added by an edge function)
 site.webmanifest  App name and icon for browsers
 .htaccess         HTTPS + non-www redirect, caching, 404 (Hostinger)
 ```
@@ -59,12 +66,52 @@ have an older copy cached get the new file straight away.
 Each new page also needs its pair of `hreflang` links, an entry in `PAGES` in
 `tools/i18n.py`, and both URLs in `sitemap.xml`.
 
-## The Stra API (courses and blogs)
+## Structured data (schema.org)
+
+Every page has one JSON-LD block in its `<head>`. The Hindi version is made by `tools/i18n.py`.
+
+- About, Contact, Team, How it works, FAQ and the legal pages: AboutPage, ContactPage, FAQPage or WebPage, with a
+  breadcrumb. Names and job titles on Team, and the questions on FAQ, must match the page.
+- Home: Organization, WebSite, WebPage, MobileApplication, FAQPage. The FAQ text must match the page.
+- Courses: CollectionPage, breadcrumb and the list of live courses (Course).
+- One course: Course and breadcrumb.
+- Blogs: Blog, breadcrumb and the live blogs (BlogPosting).
+- One blog: BlogPosting and breadcrumb.
+
+The last four are written by `netlify/edge-functions/lib/render.js` on Netlify and by `js/courses.js`, `js/course.js`
+and `js/blogs.js` in the browser. Change both together.
+
+Course ratings are left out because the cards do not show them: search engines only allow ratings a visitor can see.
+A blog's canonical link is always in the blog's own language. After a deploy, test pages at
+https://search.google.com/test/rich-results.
+
+## Server-side rendering
+
+Fixed pages are complete HTML files. Courses and blogs come from the API, so on Netlify the edge functions write them
+into the page before it is sent, with the right title, description, canonical link, share tags and structured data:
+
+| File in `netlify/edge-functions/` | Pages |
+| --- | --- |
+| `home.js` | `/`: top courses and newest blogs |
+| `course-meta.js` | `/courses/` and each course |
+| `blog-meta.js` | `/blogs/` and each blog, and the 301 from old blog links |
+| `sitemap.js` | adds every course and blog to `/sitemap.xml` |
+| `lib/render.js` | the shared code: the markup, the blog text cleaner, the structured data |
+
+- The markup in `lib/render.js` is the same as in `js/courses.js`, `js/course.js` and `js/blogs.js`. Change both together.
+- A page with server content has `data-ssr` on its list or article, so the browser scripts do not build it again.
+- Finished pages are kept on Netlify's servers for 5 minutes (the sitemap for an hour), so a new course or blog can take
+  that long to show. A deploy empties this store.
+- A course or blog that does not exist gets a 404 and `noindex`. If the API is down or slow, the page is sent as it is in
+  this folder and the browser loads the content.
+- A plain local server does not run these functions; the site still works there, through the browser scripts.
+
+## The Stra API (courses, blogs and the contact form)
 
 Courses and blogs come from the consumer API (the same one the learner app uses), under
-`/public/v1`. These calls need no login, token or key. The address is in one place:
+`/public/v1`, and the contact form is sent to it. These calls need no login, token or key. The address is in one place:
 `API` in `js/api.js`. To move to another server (for example from dev to live), change it
-there and in `netlify/edge-functions/blog-meta.js`, then run `python -X utf8 tools/i18n.py build`.
+there and in `netlify/edge-functions/lib/render.js`, then run `python -X utf8 tools/i18n.py build`.
 
 The server must allow the site's address in CORS (stralive.com, www.stralive.com and
 stra-live.netlify.app). Tell the backend team before adding another domain or a staging site.
@@ -72,7 +119,7 @@ The API caches lists for 5 minutes, so a newly approved blog can take up to 5 mi
 
 **Local testing.** Browsers block the API from localhost (CORS), so on localhost the site
 calls `/public/v1` on its own address instead. Serve the site with a small local server that
-passes `/public/v1/...` on to the API (server to server, where CORS does not apply).
+passes `/public/v1/...` and `/consumer/v1/...` on to the API (server to server, where CORS does not apply).
 
 ## Courses
 
@@ -81,7 +128,7 @@ passes `/public/v1/...` on to the API (server to server, where CORS does not app
 | Where | Element | Shows |
 |---|---|---|
 | Home page | `<section data-courses="featured" data-limit="6" data-min="20">` | the top courses |
-| `/learn/` | `<section data-courses="all" data-size="12">` | every course, with filters and "Load more" |
+| `/courses/` | `<section data-courses="all" data-size="12" data-max="30">` | up to 30 courses, with filters and "Load more" |
 
 **Top courses on the home page.** Every course with ratings is ranked by a weighted rating
 (`GET /courses?sort=rating`):
@@ -92,20 +139,51 @@ A course with only a few ratings is pulled towards the average of all courses, s
 5 stars do not beat 400 ratings of 4.8. Once a course has many more than `data-min` (20) ratings,
 its score is close to its own average. Ties go to the course with more learners. The first
 `data-limit` (6) are shown. If fewer courses have ratings, the rest comes from Stra's own featured
-list (`GET /courses/featured`). "See all courses" under them opens `/learn/#courses`.
+list (`GET /courses/featured`). "See all courses" under them opens `/courses/`.
 
-**All courses on /learn/.** The four filters (sort, type, price, language) sit at the top of a
-window that scrolls on its own (`.course-scroll`). `GET /courses` loads `data-size` courses at a
-time; the next ones load as the window nears its end, while the API says `hasNext` (a "Load more"
-button is there too, for keyboards). A visit to `/learn/#courses` lands on this window once the
-page has loaded.
+**All courses on /courses/.** The four filters (sort, type, price, language) sit at the
+top, and the list scrolls with the page. `GET /courses` loads `data-size` courses at a time; the next
+ones load as the end of the list comes near, while the API says `hasNext` (a "Load more" button is
+there too, for keyboards). At most `data-max` (30) courses are shown; when the API has more, a note
+at the end says how many there are, and its "View more in the app" button goes to the download
+section, since the app has every course. A link to `/courses/#courses` lands on this list once the
+page has loaded. The page is in the header, the footer and `sitemap.xml` of every page, so
+search engines can show it as its own link under the site.
 
 **On each card:** cover (16:9), video or audiobook, free lessons, category, title, Acharya,
-"★ 4.6 (128)" (or "New" when there are no ratings), learners, length, lessons, languages and the
-price ("Free", or the price with the MRP struck through). Courses are bought and watched in the app,
-so a card opens the page's download section. Text from the API is always shown as plain text.
+length, lessons, languages and the price ("Free", or the price with the MRP struck through). No
+rating, learners or "View course" button. A click on a card, on either page, opens the course's own
+page. Text from the API is always shown as plain text.
+
+**One course, `/courses/<title>-<id>`.** `_redirects` serves `/courses/course/index.html` for it, and
+`js/course.js` loads the course by the id at the end (`GET /consumer/v1/courses/<id>`, the call the
+learner app makes). It shows what you will learn, the chapters and lessons, what is needed, the
+Acharya, and a card with the price and the page's one action, "Download the app", which goes to the
+download section. The title part of the address follows the course's title; an old title still works.
 
 If the API cannot be reached, a short message with a link to the app is shown instead.
+
+## FAQ
+
+`/faq/` has every question, grouped by topic (About Stra, Getting started, Learning, Payments and
+refunds, Your account and privacy, For Acharyas, This website), with links to each topic at the top
+and FAQPage data for search engines. Home, Learn and Acharya keep a short FAQ about their own topic,
+with a "See all questions" button to `/faq/`. The menu and footer link to `/faq/` on every page.
+Every answer must match how the apps work today, as written on the other pages of the site.
+
+## Contact form
+
+`/contact/` has the help options (app Help section, FAQ, refunds, delete account) and a form:
+name, email, mobile number (optional), topic, message and a consent box. `js/contact.js` checks
+the fields, sends the form without leaving the page and shows the result under it.
+
+The form is sent to `POST /public/v1/contact` on the Stra API (address in `js/api.js`) as JSON:
+`{ name, email, phone, topic, message, consent, language, page }`. The API answers `201` when the
+message is saved, `400` with the wrong fields, and `429` when someone sends too many. The team reads
+the messages in the admin web app. A hidden `bot-field` stops simple spam bots.
+
+The support email, phone, address and social links are not on the page yet (see the TODO in
+`contact/index.html`); add them once the team confirms them.
 
 ## Blogs
 
@@ -116,20 +194,27 @@ approved blogs only, newest first. `js/blogs.js` shows them in three places:
 |---|---|---|
 | Home page | `<section data-blogs data-limit="4">` | the newest 4 blogs ("No blogs yet" while there are none) |
 | `/blogs/` | `<section data-blog-list>` | every blog, newest first, with topic filters |
-| `/blogs/post/?p=<slug>` | `<article data-blog-post>` | one blog, plus 3 more to read |
+| `/blogs/<slug>` | `<article data-blog-post>` | one blog, plus 3 more to read |
 
-Keep the `/blogs/post/?p=<slug>` path: the admin portal builds its "View on website" links in this form.
+A blog's link is `/blogs/<slug>`: `_redirects` serves `/blogs/post/index.html` for it (and the Hindi page), and the page reads the slug from the address. The admin portal's "View on website" links use the old form `/blogs/post/?p=<slug>`, and links shared earlier are `/blogs/post/` plus the slug; both still work: the edge function sends them on to the clean link with a 301, and the page itself does the same if the edge function is not running.
 
 **Topics.** The API sends one of `Scripture`, `Deity`, `Festival`, `Tradition`, `Daily practice`,
 `Other`. The Hindi pages show them in Hindi (`TOPIC_HI` in `js/blogs.js`).
 
 **Language.** Each blog is written in one language (`language`: `en` or `hi`). The lists follow the
 page: English pages ask the API for English blogs only, Hindi pages for Hindi blogs only
-(`GET /blogs?language=en|hi`). A blog opened by its link (`?p=<slug>`) shows on either page, and its
+(`GET /blogs?language=en|hi`). A blog opened by its link (`/blogs/<slug>`) shows on either page, and its
 title and text get the blog's own `lang`.
 
-**Content.** The API sends the body as ready-made HTML with only `p`, `br`, `h2`, `h3`, `ul`, `li`,
-`figure`, `img` and `figcaption`. It is still cleaned in the browser: anything else is dropped.
+**Content.** The API sends the body as ready-made HTML with `p`, `br`, `h2` to `h4`, `ul`, `ol`, `li`, `blockquote`, `hr`, tables, `a`, `span`, `mark`, `div`,
+bold, italic, underline and strike, `figure`, `img` and `figcaption`, plus the editor's `rt-` classes (colour, highlight,
+size, alignment).
+It is still cleaned, in the browser and on the server: anything else is dropped.
+
+**On a blog's page.** Breadcrumb, title, summary, topic, author, publish date and time (IST), read time,
+share buttons (WhatsApp, Facebook, X, LinkedIn, copy link; the phone's own share sheet on phones), cover,
+"In this blog" (links to the headings, when there are three or more), the text, share buttons again,
+the author and more blogs. Share buttons are plain links: no tracking scripts.
 
 **Previews.** Admins can share `/blogs/post/?preview=<token>` to check an unpublished blog. The page
 then calls `GET /blogs/preview/<token>` (never cached), shows a yellow "Preview" bar with the blog's
@@ -139,7 +224,7 @@ says so.
 **SEO and share previews.** In the browser, each blog page sets its title, description, canonical
 URL, `og:` tags, `article:published_time` and `BlogPosting` data. WhatsApp, Facebook and many bots do
 not run JavaScript, so on Netlify the edge function `netlify/edge-functions/blog-meta.js` writes the
-same title, description, image and link into the page before it is sent. The function must be
+same data and the whole blog into the page before it is sent. The function must be
 deployed with the site (`netlify deploy` run from this folder picks it up). On another host
 (for example Hostinger) the same needs a server-side step, or share previews show the general
 Stra title and image.

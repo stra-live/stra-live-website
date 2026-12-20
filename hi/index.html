@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Stra – सच्चे आचार्यों से सनातन धर्म सीखिए</title>
-  <meta name="description" content="Stra पर सनातन धर्म सीखिए: रामायण, महाभारत, गीता और पुराणों पर वेरिफ़ाइड आचार्यों के वीडियो कोर्स और ऑडियोबुक, हिंदी और इंग्लिश में।">
+  <title>Stra – सच्चे आचार्यों से सनातन धर्म सीखें</title>
+  <meta name="description" content="Stra पर सनातन धर्म सीखें: रामायण, महाभारत, गीता और पुराणों पर वेरिफ़ाइड आचार्यों के वीडियो कोर्स और ऑडियोबुक, हिंदी और इंग्लिश में।">
   <link rel="canonical" href="https://stralive.com/hi/">
   <link rel="alternate" hreflang="en" href="https://stralive.com/">
   <link rel="alternate" hreflang="hi" href="https://stralive.com/hi/">
@@ -17,7 +17,7 @@
   <!-- Open Graph / social cards -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Stra">
-  <meta property="og:title" content="Stra – सच्चे आचार्यों से सनातन धर्म सीखिए">
+  <meta property="og:title" content="Stra – सच्चे आचार्यों से सनातन धर्म सीखें">
   <meta property="og:description" content="रामायण, महाभारत, गीता और पुराणों पर वीडियो कोर्स और ऑडियोबुक, वेरिफ़ाइड आचार्यों से। Android और iOS पर मुफ़्त में शुरू करें।">
   <meta property="og:url" content="https://stralive.com/hi/">
   <meta property="og:image" content="https://stralive.com/assets/img/og-stra.jpg">
@@ -26,12 +26,13 @@
   <meta property="og:image:alt" content="रथ पर अर्जुन को रास्ता दिखाते श्रीकृष्ण, केसरिया पर सफ़ेद लाइन आर्ट">
   <meta property="og:locale" content="hi_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stra – सच्चे आचार्यों से सनातन धर्म सीखिए">
+  <meta name="twitter:title" content="Stra – सच्चे आचार्यों से सनातन धर्म सीखें">
   <meta name="twitter:description" content="वेरिफ़ाइड आचार्यों के वीडियो कोर्स और ऑडियोबुक, हिंदी और इंग्लिश में।">
   <meta name="twitter:image" content="https://stralive.com/assets/img/og-stra.jpg">
 
   <!-- Icons -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
@@ -40,9 +41,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&text=ABDHIKMNPRSTUVY&display=swap">
 
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/app/hi/learner-home-300.webp 300w, /assets/img/app/hi/learner-home-600.webp 600w" imagesizes="(max-width: 360px) 220px, (max-width: 900px) 270px, 300px" fetchpriority="high">
-  <link rel="stylesheet" href="/css/style.css?v=4655ef19">
+  <link rel="stylesheet" href="/css/style.css?v=8faaddb9">
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.search+location.hash)}}})(document.documentElement);</script>
 
   <!-- Structured data -->
@@ -52,39 +54,79 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://stralive.com/hi/#org",
+      "@id": "https://stralive.com/#org",
       "name": "Stra",
-      "url": "https://stralive.com/hi/",
-      "logo": "https://stralive.com/assets/img/logo-512.png",
-      "description": "सनातन धर्म सीखने का प्लेटफ़ॉर्म, जहाँ वेरिफ़ाइड आचार्य वीडियो कोर्स और ऑडियोबुक से सिखाते हैं।"
+      "url": "https://stralive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://stralive.com/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "सनातन धर्म सीखने का प्लेटफ़ॉर्म, जहाँ वेरिफ़ाइड आचार्य वीडियो कोर्स और ऑडियोबुक से सिखाते हैं।",
+      "image": "https://stralive.com/assets/img/og-stra.jpg"
     },
     {
       "@type": "WebSite",
-      "@id": "https://stralive.com/hi/#website",
-      "url": "https://stralive.com/hi/",
+      "@id": "https://stralive.com/#website",
+      "url": "https://stralive.com/",
       "name": "Stra",
-      "inLanguage": "hi",
+      "inLanguage": [
+        "en-IN",
+        "hi-IN"
+      ],
       "publisher": {
-        "@id": "https://stralive.com/hi/#org"
-      }
+        "@id": "https://stralive.com/#org"
+      },
+      "alternateName": [
+        "Stra Live",
+        "stralive.com"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://stralive.com/hi/#webpage",
+      "url": "https://stralive.com/hi/",
+      "name": "Stra – सच्चे आचार्यों से सनातन धर्म सीखें",
+      "description": "Stra पर सनातन धर्म सीखें: रामायण, महाभारत, गीता और पुराणों पर वेरिफ़ाइड आचार्यों के वीडियो कोर्स और ऑडियोबुक, हिंदी और इंग्लिश में।",
+      "isPartOf": {
+        "@id": "https://stralive.com/#website"
+      },
+      "about": {
+        "@id": "https://stralive.com/#org"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://stralive.com/assets/img/og-stra.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "hi"
     },
     {
       "@type": "MobileApplication",
+      "@id": "https://stralive.com/#app",
       "name": "Stra",
       "operatingSystem": "Android, iOS",
       "applicationCategory": "EducationalApplication",
-      "inLanguage": "hi",
+      "inLanguage": [
+        "en",
+        "hi"
+      ],
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "INR"
       },
       "publisher": {
-        "@id": "https://stralive.com/hi/#org"
-      }
+        "@id": "https://stralive.com/#org"
+      },
+      "url": "https://stralive.com/",
+      "image": "https://stralive.com/assets/img/logo-512.png"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://stralive.com/hi/#faq",
       "mainEntity": [
         {
           "@type": "Question",
@@ -99,7 +141,7 @@
           "name": "क्या पैसे देने से पहले कोर्स देख सकते हैं?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "हाँ। ज़्यादातर कोर्स में कुछ पाठ मुफ़्त प्रीव्यू होते हैं, जिन्हें आप ख़रीदने से पहले देख सकते हैं। कुछ कोर्स और ऑडियोबुक तो पूरे मुफ़्त हैं।"
+            "text": "हाँ। ज़्यादातर कोर्स में कुछ पाठ मुफ़्त प्रीव्यू होते हैं, जिन्हें आप खरीदने से पहले देख सकते हैं। कुछ कोर्स और ऑडियोबुक तो पूरे मुफ़्त हैं।"
           }
         },
         {
@@ -139,7 +181,7 @@
           "name": "आचार्यों को पैसे कैसे मिलते हैं?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "हर बिक्री आपके कमाई वाले डैशबोर्ड में दिखती है। KYC के बाद आप ₹500 या उससे ज़्यादा कितने भी पैसे अपने बैंक खाते में मँगवा सकते हैं।"
+            "text": "हर बिक्री आपके कमाई वाले डैशबोर्ड में दिखती है। KYC के बाद आप ₹500 या उससे ज़्यादा कितने भी पैसे अपने बैंक खाते में निकाल सकते हैं।"
           }
         }
       ]
@@ -160,21 +202,22 @@
           <span>Stra<b>.</b></span>
         </a>
         <div class="nav-links" id="nav-links">
-          <a href="/hi/learn/">शिक्षार्थियों के लिए</a>
+          <a href="/hi/learn/">सीखने वालों के लिए</a>
           <a href="/hi/acharya/">आचार्यों के लिए</a>
-          <a href="#courses">कोर्स</a>
-          <a href="#how">कैसे काम करता है</a>
-          <a href="#about">हमारे बारे में</a>
-          <a href="#team">टीम</a>
+          <a href="/hi/courses/">कोर्स</a>
+          <a href="/hi/how-it-works/">कैसे काम करता है</a>
+          <a href="/hi/about/">हमारे बारे में</a>
+          <a href="/hi/team/">टीम</a>
           <a href="/hi/blogs/">ब्लॉग</a>
-          <a href="#faq">आम सवाल</a>
+          <a href="/hi/faq/">आम सवाल</a>
+          <a href="/hi/contact/">संपर्क</a>
           <a class="btn btn-primary nav-cta mobile" href="#download">Stra डाउनलोड करें</a>
         </div>
         <div class="nav-actions">
           <div class="a11y">
-            <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="आसानी से पढ़ने के ऑप्शन" title="आसानी से पढ़ने के ऑप्शन"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-a11y"/></svg></button>
+            <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="आसानी से पढ़ने के ऑप्शन" title="आसानी से पढ़ने के ऑप्शन"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-a11y"/></svg></button>
             <div class="a11y-panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-title" hidden>
-              <div class="a11y-head"><p class="a11y-title" id="a11y-title">एक्सेसिबिलिटी</p><button class="a11y-close" type="button" aria-label="ऑप्शन बंद करें"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-close"/></svg></button></div>
+              <div class="a11y-head"><p class="a11y-title" id="a11y-title">एक्सेसिबिलिटी</p><button class="a11y-close" type="button" aria-label="ऑप्शन बंद करें"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-close"/></svg></button></div>
               <p class="a11y-label" id="a11y-size-label">टेक्स्ट का साइज़</p>
               <div class="a11y-size" role="group" aria-labelledby="a11y-size-label">
                 <button type="button" data-size="-1" aria-label="टेक्स्ट छोटा करें">A−</button>
@@ -182,21 +225,21 @@
                 <button type="button" data-size="1" aria-label="टेक्स्ट बड़ा करें">A+</button>
               </div>
               <div class="a11y-opts">
-                <button type="button" class="a11y-opt" data-opt="contrast" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-contrast"/></svg><span>हाई कंट्रास्ट</span></button>
-                <button type="button" class="a11y-opt" data-opt="links" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-link"/></svg><span>लिंक पर अंडरलाइन</span></button>
-                <button type="button" class="a11y-opt" data-opt="readable" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-text"/></svg><span>आसानी से पढ़ें</span></button>
-                <button type="button" class="a11y-opt" data-opt="guide" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-guide"/></svg><span>लाइन हाइलाइट</span></button>
-                <button type="button" class="a11y-opt" data-opt="simple" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-simple"/></svg><span>सादा लेआउट</span></button>
-                <button type="button" class="a11y-opt" data-opt="still" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-pause"/></svg><span>एनिमेशन बंद करें</span></button>
+                <button type="button" class="a11y-opt" data-opt="contrast" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-contrast"/></svg><span>हाई कंट्रास्ट</span></button>
+                <button type="button" class="a11y-opt" data-opt="links" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-link"/></svg><span>लिंक पर अंडरलाइन</span></button>
+                <button type="button" class="a11y-opt" data-opt="readable" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-text"/></svg><span>आसानी से पढ़ें</span></button>
+                <button type="button" class="a11y-opt" data-opt="guide" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-guide"/></svg><span>लाइन हाइलाइट</span></button>
+                <button type="button" class="a11y-opt" data-opt="simple" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-simple"/></svg><span>सादा लेआउट</span></button>
+                <button type="button" class="a11y-opt" data-opt="still" aria-pressed="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-pause"/></svg><span>एनिमेशन बंद करें</span></button>
               </div>
-              <div class="a11y-foot"><button type="button" class="a11y-reset"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-reset"/></svg><span>सब पहले जैसा करें</span></button><a class="a11y-more" href="/hi/accessibility/">एक्सेसिबिलिटी के बारे में</a></div>
+              <div class="a11y-foot"><button type="button" class="a11y-reset"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-reset"/></svg><span>सब पहले जैसा करें</span></button><a class="a11y-more" href="/hi/accessibility/">एक्सेसिबिलिटी के बारे में</a></div>
             </div>
           </div>
           <a class="lang-btn" href="/" hreflang="en" lang="en" aria-label="Read in English" title="Read in English" data-lang="en"><span class="lang-label">EN</span></a>
-          <button class="theme-btn" type="button" aria-label="थीम बदलें" title="थीम बदलें"><svg class="ic-sun"><use href="/assets/icons.svg?v=9a7e2517#i-sun"/></svg><svg class="ic-moon"><use href="/assets/icons.svg?v=9a7e2517#i-moon"/></svg></button>
+          <button class="theme-btn" type="button" aria-label="थीम बदलें" title="थीम बदलें"><svg class="ic-sun"><use href="/assets/icons.svg?v=3ba27c0b#i-sun"/></svg><svg class="ic-moon"><use href="/assets/icons.svg?v=3ba27c0b#i-moon"/></svg></button>
           <a class="btn btn-primary nav-cta desktop" href="#download">Stra डाउनलोड करें</a>
           <button class="menu-btn" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="मेन्यू खोलें">
-            <svg><use href="/assets/icons.svg?v=9a7e2517#i-menu"/></svg>
+            <svg><use href="/assets/icons.svg?v=3ba27c0b#i-menu"/></svg>
           </button>
         </div>
       </nav>
@@ -210,20 +253,20 @@
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">कोर्स · ऑडियोबुक · आचार्य</span>
-          <h1 id="hero-title">सनातन धर्म सीखिए, <em>सच्चे आचार्यों से।</em></h1>
-          <p class="hero-rotator"><span>सीखिए</span>
-            <span class="rotator" aria-hidden="true"><span class="rot-cube"><span class="rot-face">भगवद् गीता</span><span class="rot-face">रामायण</span><span class="rot-face">महाभारत</span><span class="rot-face">शिव पुराण</span></span></span>
-            <span class="sr-only">भगवद् गीता, रामायण, महाभारत और शिव पुराण</span>
+          <h1 id="hero-title">सनातन धर्म सीखें, <em>सच्चे आचार्यों से।</em></h1>
+          <p class="hero-rotator"><span>सीखें</span>
+            <span class="rotator" aria-hidden="true"><span class="rot-cube"><span class="rot-face">भगवद गीता</span><span class="rot-face">रामायण</span><span class="rot-face">महाभारत</span><span class="rot-face">शिव पुराण</span></span></span>
+            <span class="sr-only">भगवद गीता, रामायण, महाभारत और शिव पुराण</span>
           </p>
-          <p class="lead">रामायण, महाभारत, भगवद् गीता, पुराण और बहुत कुछ, वीडियो कोर्स और ऑडियोबुक में। अपने हिसाब से सीखिए, कहीं अटकें तो अपने आचार्य से पूछिए, और रोज़ थोड़ा-थोड़ा सीखने की आदत बनाइए।</p>
+          <p class="lead">रामायण, महाभारत, भगवद गीता, पुराण और बहुत कुछ, वीडियो कोर्स और ऑडियोबुक में। अपने हिसाब से सीखें, कहीं अटकें तो अपने आचार्य से पूछें, और रोज़ थोड़ा-थोड़ा सीखने की आदत बनाएँ।</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#download">Stra डाउनलोड करें <svg><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="#download">Stra डाउनलोड करें <svg><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a>
             <a class="btn btn-ghost" href="/hi/acharya/">आचार्य बनें</a>
           </div>
           <ul class="hero-facts">
-            <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-play"/></svg>वीडियो और ऑडियोबुक</li>
-            <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-lang"/></svg>हिंदी और इंग्लिश</li>
-            <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-eye"/></svg>मुफ़्त प्रीव्यू</li>
+            <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-play"/></svg>वीडियो और ऑडियोबुक</li>
+            <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-lang"/></svg>हिंदी और इंग्लिश</li>
+            <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-eye"/></svg>मुफ़्त प्रीव्यू</li>
           </ul>
         </div>
         <div class="hero-art">
@@ -242,15 +285,15 @@
               </div>
             </div>
             <div class="float-card fc-1" aria-hidden="true">
-              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg></span>
+              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg></span>
               <span><strong>12 दिन की स्ट्रीक</strong><small>इसे जारी रखें</small></span>
             </div>
             <div class="float-card fc-2" aria-hidden="true">
-              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-chat"/></svg></span>
+              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-chat"/></svg></span>
               <span><strong>सवाल का जवाब आया</strong><small>आपके आचार्य से</small></span>
             </div>
             <div class="float-card fc-3" aria-hidden="true">
-              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-headphones"/></svg></span>
+              <span class="icon-box"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-headphones"/></svg></span>
               <span><strong>ऑडियोबुक</strong><small>रामायण · हिंदी</small></span>
             </div>
           </div>
@@ -261,15 +304,15 @@
     <!-- ===== Topics wheel ===== -->
     <section class="topics" aria-labelledby="topics-title">
       <div class="wrap section-head center reveal">
-        <span class="eyebrow">परंपराओं को जानिए</span>
+        <span class="eyebrow">परंपराओं को जानें</span>
         <h2 id="topics-title">कहानियाँ, ग्रंथ और <em>धर्म का ज्ञान।</em></h2>
-        <p>भगवान, ग्रंथ, त्योहार और परंपराएँ, सब एक ही जगह।<span class="wheel-hint"> देखने के लिए पहिए को घुमाइए।</span></p>
+        <p>भगवान, ग्रंथ, त्योहार और परंपराएँ, सब एक ही जगह।<span class="wheel-hint"> देखने के लिए पहिए को घुमाएँ।</span></p>
       </div>
       <div class="ring-stage" data-ring>
         <ul class="ring" aria-label="Stra पर सीखने के विषय">
           <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/ramayana.webp" alt="श्रीराम, सीता, लक्ष्मण और हनुमान, राजा रवि वर्मा की पेंटिंग" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>रामायण</b><small>शास्त्र</small></span></li>
           <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/mahabharata.webp" alt="आमने-सामने खड़ी पांडव और कौरव सेनाएँ, महाभारत की पुरानी पेंटिंग" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>महाभारत</b><small>शास्त्र</small></span></li>
-          <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/gita.webp" alt="अर्जुन को गीता का ज्ञान देते श्रीकृष्ण, कश्मीरी शैली की पेंटिंग" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>भगवद् गीता</b><small>शास्त्र</small></span></li>
+          <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/gita.webp" alt="अर्जुन को गीता का ज्ञान देते श्रीकृष्ण, कश्मीरी शैली की पेंटिंग" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>भगवद गीता</b><small>शास्त्र</small></span></li>
           <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/shiva.webp" alt="नंदी के साथ शिव और पार्वती, राजा रवि वर्मा का चित्र" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>शिव पुराण</b><small>पुराण</small></span></li>
           <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/skanda.webp" alt="मोर पर बैठे कार्तिकेय, राजा रवि वर्मा की पेंटिंग पर बना प्रिंट" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>स्कंद पुराण</b><small>पुराण</small></span></li>
           <li class="ring-item"><span class="ring-card"><img class="ring-img" src="/assets/img/topics/vishnu.webp" alt="लक्ष्मी और भूदेवी के साथ शेषनाग पर विष्णु, राजा रवि वर्मा की पेंटिंग" width="360" height="360" loading="lazy" decoding="async" draggable="false"><b>भगवान विष्णु</b><small>भगवान</small></span></li>
@@ -292,8 +335,8 @@
         <div class="course-head">
           <div class="section-head reveal">
             <span class="eyebrow">चुनिंदा कोर्स</span>
-            <h2 id="courses-title">शुरुआत कीजिए <em>सबसे पसंदीदा कोर्स से।</em></h2>
-            <p>Stra के आचार्यों के सबसे ज़्यादा रेटिंग वाले कोर्स। किसी मुफ़्त कोर्स से शुरू करें, या पेड कोर्स ख़रीदने से पहले उसके मुफ़्त प्रीव्यू देखें।</p>
+            <h2 id="courses-title">शुरुआत करें <em>सबसे पसंदीदा कोर्स से।</em></h2>
+            <p>Stra के आचार्यों के सबसे ज़्यादा रेटिंग वाले कोर्स। किसी मुफ़्त कोर्स से शुरू करें, या पेड कोर्स खरीदने से पहले उसके मुफ़्त प्रीव्यू देखें।</p>
           </div>
           <div class="course-filters reveal" role="group" aria-label="कोर्स दिखाएँ">
             <button type="button" class="course-filter" data-kind="all" aria-pressed="true">सभी</button>
@@ -307,7 +350,7 @@
           <li class="course-skel" aria-hidden="true"></li>
         </ul>
         <noscript><p class="course-note">चुनिंदा कोर्स देखने के लिए Stra ऐप खोलें।</p></noscript>
-        <p class="course-all reveal"><a class="btn btn-ghost" href="/hi/learn/#courses">सारे कोर्स देखें <svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a></p>
+        <p class="course-all reveal"><a class="btn btn-primary" href="/hi/courses/">सारे कोर्स देखें <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a></p>
       </div>
     </section>
 
@@ -316,52 +359,52 @@
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">ऐप के अंदर</span>
-          <h2 id="app-title">देखिए, <em>Stra कैसे काम करता है।</em></h2>
-          <p>वह स्क्रीन देखिए जो आप रोज़ इस्तेमाल करेंगे, शिक्षार्थी के रूप में भी और आचार्य के रूप में भी।</p>
+          <h2 id="app-title">देखें, <em>Stra कैसे काम करता है।</em></h2>
+          <p>वे स्क्रीन देखें जो आप रोज़ इस्तेमाल करेंगे, चाहे आप सीखते हों या सिखाते हों।</p>
         </div>
         <ul class="shots" data-shots tabindex="0" aria-label="ऐप की स्क्रीन">
           <li class="shot reveal">
             <figure>
-              <div class="shot-phone"><img src="/assets/img/app/hi/learner-home-300.webp" srcset="/assets/img/app/hi/learner-home-300.webp 300w, /assets/img/app/hi/learner-home-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="Stra की होम स्क्रीन, एक ख़ास कथा, आगे देखने वाले पाठ और आपके कोर्स के साथ"></div>
-              <figcaption><small class="shot-tag">शिक्षार्थी ऐप</small><b>होम</b><span>जहाँ छोड़ा था वहीं से शुरू करें, और अपने सारे कोर्स एक जगह देखें।</span></figcaption>
+              <div class="shot-phone"><img src="/assets/img/app/hi/learner-home-300.webp" srcset="/assets/img/app/hi/learner-home-300.webp 300w, /assets/img/app/hi/learner-home-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="Stra की होम स्क्रीन, एक खास कथा, आगे देखने वाले पाठ और आपके कोर्स के साथ"></div>
+              <figcaption><small class="shot-tag">सीखने वालों का ऐप</small><b>होम</b><span>जहाँ छोड़ा था वहीं से शुरू करें, और अपने सारे कोर्स एक जगह देखें।</span></figcaption>
             </figure>
           </li>
           <li class="shot reveal">
             <figure>
-              <div class="shot-phone"><img src="/assets/img/app/hi/search-300.webp" srcset="/assets/img/app/hi/search-300.webp 300w, /assets/img/app/hi/search-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="सर्च स्क्रीन, कैटेगरी और रेटिंग व दाम के साथ कोर्स की लिस्ट"></div>
-              <figcaption><small class="shot-tag">शिक्षार्थी ऐप</small><b>खोजें और देखें</b><span>भगवान, ग्रंथ, त्योहार या परंपरा के हिसाब से कोर्स खोजें।</span></figcaption>
+              <div class="shot-phone"><img src="/assets/img/app/hi/search-300.webp" srcset="/assets/img/app/hi/search-300.webp 300w, /assets/img/app/hi/search-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="सर्च स्क्रीन, कैटेगरी और रेटिंग व कीमत के साथ कोर्स की लिस्ट"></div>
+              <figcaption><small class="shot-tag">सीखने वालों का ऐप</small><b>कोर्स सर्च करें</b><span>भगवान, ग्रंथ, त्योहार या परंपरा के हिसाब से कोर्स खोजें।</span></figcaption>
             </figure>
           </li>
           <li class="shot reveal">
             <figure>
-              <div class="shot-phone"><img src="/assets/img/app/hi/course-buy-300.webp" srcset="/assets/img/app/hi/course-buy-300.webp 300w, /assets/img/app/hi/course-buy-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="ख़रीदने से पहले कोर्स का पेज, जिसमें अध्याय, पाठ, मुफ़्त प्रीव्यू, कीमत और ‘अभी ख़रीदें’ बटन है"></div>
-              <figcaption><small class="shot-tag">शिक्षार्थी ऐप</small><b>कोर्स का पेज</b><span>कोर्स लेने से पहले रेटिंग, अध्याय, पाठ और मुफ़्त प्रीव्यू देख लें।</span></figcaption>
+              <div class="shot-phone"><img src="/assets/img/app/hi/course-buy-300.webp" srcset="/assets/img/app/hi/course-buy-300.webp 300w, /assets/img/app/hi/course-buy-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="खरीदने से पहले कोर्स का पेज, जिसमें अध्याय, पाठ, मुफ़्त प्रीव्यू, कीमत और ‘अभी खरीदें’ बटन है"></div>
+              <figcaption><small class="shot-tag">सीखने वालों का ऐप</small><b>कोर्स का पेज</b><span>कोर्स लेने से पहले रेटिंग, अध्याय, पाठ और मुफ़्त प्रीव्यू देख लें।</span></figcaption>
             </figure>
           </li>
           <li class="shot reveal">
             <figure>
               <div class="shot-phone"><img src="/assets/img/app/hi/lessons-300.webp" srcset="/assets/img/app/hi/lessons-300.webp 300w, /assets/img/app/hi/lessons-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="एक कोर्स के पाठ की लिस्ट, क्या सीखेंगे और कौन-से पाठ मुफ़्त हैं"></div>
-              <figcaption><small class="shot-tag">शिक्षार्थी ऐप</small><b>अध्याय और पाठ</b><span>पहले जानें कि क्या सीखेंगे, फिर पाठ क्रम से चलाएँ।</span></figcaption>
+              <figcaption><small class="shot-tag">सीखने वालों का ऐप</small><b>अध्याय और पाठ</b><span>पहले जानें कि क्या सीखेंगे, फिर पाठ क्रम से चलाएँ।</span></figcaption>
             </figure>
           </li>
           <li class="shot reveal">
             <figure>
-              <div class="shot-phone"><img src="/assets/img/app/hi/progress-300.webp" srcset="/assets/img/app/hi/progress-300.webp 300w, /assets/img/app/hi/progress-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="प्रगति स्क्रीन, आगे देखने वाला कोर्स और देखने का इतिहास"></div>
-              <figcaption><small class="shot-tag">शिक्षार्थी ऐप</small><b>आपकी प्रगति</b><span>ठीक उसी सेकंड से आगे देखें, और जो देखा उसकी लिस्ट पाएँ।</span></figcaption>
+              <div class="shot-phone"><img src="/assets/img/app/hi/progress-300.webp" srcset="/assets/img/app/hi/progress-300.webp 300w, /assets/img/app/hi/progress-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="प्रगति स्क्रीन, आगे देखने वाला कोर्स और वॉच हिस्ट्री"></div>
+              <figcaption><small class="shot-tag">सीखने वालों का ऐप</small><b>आपकी प्रगति</b><span>ठीक उसी सेकंड से आगे देखें, और जो देखा उसकी लिस्ट पाएँ।</span></figcaption>
             </figure>
           </li>
           <li class="shot reveal">
             <figure>
               <div class="shot-phone"><img src="/assets/img/app/hi/acharya-home-300.webp" srcset="/assets/img/app/hi/acharya-home-300.webp 300w, /assets/img/app/hi/acharya-home-600.webp 600w" sizes="240px" width="300" height="620" loading="lazy" decoding="async" alt="Stra Acharya की होम स्क्रीन, कमाई, स्टूडेंट्स, लाइव कोर्स और जवाब बाकी सवालों के साथ"></div>
-              <figcaption><small class="shot-tag">आचार्य ऐप</small><b>Stra Acharya</b><span>आचार्य अपने स्टूडेंट्स, बिक्री, कमाई और सवाल एक जगह देखते हैं।</span></figcaption>
+              <figcaption><small class="shot-tag">आचार्यों का ऐप</small><b>Stra Acharya</b><span>आचार्य अपने स्टूडेंट्स, बिक्री, कमाई और सवाल एक जगह देखते हैं।</span></figcaption>
             </figure>
           </li>
         </ul>
         <div class="shots-nav">
-          <button class="shots-btn prev" type="button" data-dir="-1" aria-label="पिछली स्क्रीन"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></button>
-          <button class="shots-btn" type="button" data-dir="1" aria-label="अगली स्क्रीन"><svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></button>
+          <button class="shots-btn prev" type="button" data-dir="-1" aria-label="पिछली स्क्रीन"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></button>
+          <button class="shots-btn" type="button" data-dir="1" aria-label="अगली स्क्रीन"><svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></button>
         </div>
-        <p class="shots-note">ये Stra ऐप की स्क्रीन हैं। कोर्स के नाम, दाम और आँकड़े सिर्फ़ नमूने के लिए हैं।</p>
+        <p class="shots-note">ये Stra ऐप की स्क्रीन हैं। कोर्स के नाम, कीमत और नंबर सिर्फ़ सैंपल हैं।</p>
       </div>
     </section>
 
@@ -371,38 +414,38 @@
         <div class="section-head reveal">
           <span class="eyebrow">आपको क्या मिलता है</span>
           <h2 id="features-title">मन लगाकर सीखने के लिए <em>सब कुछ एक जगह।</em></h2>
-          <p>शिक्षार्थियों के लिए एक आसान ऐप, और सिखाने वाले आचार्यों के लिए पूरा स्टूडियो।</p>
+          <p>सीखने वालों के लिए एक आसान ऐप, और सिखाने वाले आचार्यों के लिए पूरा स्टूडियो।</p>
         </div>
         <div class="feature-grid">
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-shield"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-shield"/></svg></span>
             <h3>वेरिफ़ाइड आचार्यों से सीखें</h3>
             <p>हर आचार्य को Stra अप्रूव करता है, और हर कोर्स लाइव होने से पहले चेक होता है।</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-play"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-play"/></svg></span>
             <h3>वीडियो कोर्स, सही क्रम में</h3>
-            <p>पाठ अध्याय के हिसाब से लगे होते हैं, और जहाँ आचार्य जोड़ें वहाँ PDF नोट्स भी मिलते हैं। जहाँ छोड़ा था, वहीं से आगे बढ़िए।</p>
+            <p>पाठ अध्याय के हिसाब से लगे होते हैं, और जहाँ आचार्य जोड़ें वहाँ PDF नोट्स भी मिलते हैं। जहाँ छोड़ा था, वहीं से आगे बढ़ें।</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-headphones"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-headphones"/></svg></span>
             <h3>रास्ते में सुनने के लिए ऑडियोबुक</h3>
-            <p>स्क्रीन बंद करके सुनिए, स्पीड बदलिए, और रात को कहानी सुनते-सुनते सोने के लिए स्लीप टाइमर लगाइए।</p>
+            <p>स्क्रीन बंद करके सुनें, स्पीड बदलें, और रात को कहानी सुनते-सुनते सोने के लिए स्लीप टाइमर लगाएँ।</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-eye"/></svg></span>
-            <h3>ख़रीदने से पहले देख लीजिए</h3>
-            <p>पहले मुफ़्त प्रीव्यू वाले पाठ देखिए। कुछ कोर्स और ऑडियोबुक तो पूरे मुफ़्त हैं।</p>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-eye"/></svg></span>
+            <h3>खरीदने से पहले देख लें</h3>
+            <p>पहले मुफ़्त प्रीव्यू वाले पाठ देखें। कुछ कोर्स और ऑडियोबुक तो पूरे मुफ़्त हैं।</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-chat"/></svg></span>
-            <h3>अपने आचार्य से पूछिए</h3>
-            <p>किसी कहानी या मतलब पर अटक गए? कोर्स में अपना सवाल पूछिए। आचार्य और बाकी शिक्षार्थी जवाब देते हैं, और आपको नोटिफ़िकेशन आ जाता है।</p>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-chat"/></svg></span>
+            <h3>अपने आचार्य से पूछें</h3>
+            <p>किसी कहानी या मतलब पर अटक गए? कोर्स में अपना सवाल पूछें। आचार्य और बाकी स्टूडेंट्स जवाब देते हैं, और आपको नोटिफ़िकेशन आ जाता है।</p>
           </article>
           <article class="feature reveal">
-            <span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-lang"/></svg></span>
+            <span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-lang"/></svg></span>
             <h3>हिंदी और इंग्लिश</h3>
-            <p>ऐप को अपनी पसंद की भाषा में चलाइए, लाइट या डार्क मोड में।</p>
+            <p>ऐप को अपनी पसंद की भाषा में चलाएँ, लाइट या डार्क मोड में।</p>
           </article>
         </div>
       </div>
@@ -417,26 +460,26 @@
         </div>
         <div class="audience-grid">
           <article class="audience reveal" id="learners">
-            <span class="tag">Stra · शिक्षार्थियों के लिए</span>
-            <h3>अपने लिए सही कोर्स ढूँढिए।</h3>
-            <p>भगवान, ग्रंथ, त्योहार या परंपरा के हिसाब से कोर्स देखिए, और भरोसेमंद आचार्यों से सीखिए।</p>
+            <span class="tag">Stra · सीखने वालों के लिए</span>
+            <h3>अपने लिए सही कोर्स ढूँढें।</h3>
+            <p>भगवान, ग्रंथ, त्योहार या परंपरा के हिसाब से कोर्स देखें, और भरोसेमंद आचार्यों से सीखें।</p>
             <ul class="checks">
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>कैटेगरी के हिसाब से देखें, कोर्स और आचार्य सर्च करें</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>मुफ़्त प्रीव्यू देखें, फिर एक टैप में कोर्स लें</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>अपनी प्रगति देखें और रोज़ की स्ट्रीक बनाए रखें</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>पसंद के आचार्यों को फ़ॉलो करें और उनके कोर्स को रेटिंग दें</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>कैटेगरी के हिसाब से देखें, कोर्स और आचार्य सर्च करें</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>मुफ़्त प्रीव्यू देखें, फिर एक टैप में कोर्स लें</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>अपनी प्रगति देखें और रोज़ की स्ट्रीक बनाए रखें</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>पसंद के आचार्यों को फ़ॉलो करें और उनके कोर्स को रेटिंग दें</li>
             </ul>
             <a class="btn btn-primary" href="/hi/learn/">Stra पर सीखना देखें</a>
           </article>
           <article class="audience acharya reveal" id="acharyas">
             <span class="tag">Stra Acharya · सिखाने वालों के लिए</span>
-            <h3>अपना ज्ञान बाँटिए। साथ में कमाइए।</h3>
-            <p>फ़ोन या कंप्यूटर से कोर्स बनाइए। होस्टिंग, पेमेंट और स्टूडेंट्स तक कोर्स पहुँचाना, ये सब Stra सँभालता है।</p>
+            <h3>अपना ज्ञान बाँटें। साथ में कमाएँ।</h3>
+            <p>फ़ोन या कंप्यूटर से कोर्स बनाएँ। होस्टिंग, पेमेंट और स्टूडेंट्स तक कोर्स पहुँचाना, ये सब Stra संभालता है।</p>
             <ul class="checks">
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>वीडियो कोर्स या ऑडियोबुक बनाइए, टाइटल और कवर के लिए AI की मदद के साथ</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>एक साथ कई पाठ अपलोड करें, PDF नोट्स और मुफ़्त प्रीव्यू जोड़ें</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>अपनी कीमत ख़ुद रखें और देखें कि हर बिक्री पर कितना मिलेगा</li>
-              <li><svg><use href="/assets/icons.svg?v=9a7e2517#i-check"/></svg>सवालों के जवाब दें, अपने स्टूडेंट्स देखें और कमाई बैंक में निकालें</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>वीडियो कोर्स या ऑडियोबुक बनाएँ, टाइटल और कवर के लिए AI की मदद के साथ</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>एक साथ कई पाठ अपलोड करें, PDF नोट्स और मुफ़्त प्रीव्यू जोड़ें</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>अपनी कीमत खुद रखें और देखें कि हर बिक्री पर कितना मिलेगा</li>
+              <li><svg><use href="/assets/icons.svg?v=3ba27c0b#i-check"/></svg>सवालों के जवाब दें, अपने स्टूडेंट्स देखें और कमाई बैंक में निकालें</li>
             </ul>
             <a class="btn btn-primary" href="/hi/acharya/">आचार्य बनें</a>
           </article>
@@ -458,28 +501,29 @@
         </div>
         <div class="steps-panel" id="steps-learner" role="tabpanel" aria-labelledby="tab-learner">
           <ol class="steps">
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-phone"/></svg><b>1</b></span><div><h3>Stra डाउनलोड करें</h3><p>मोबाइल नंबर और OTP से साइन इन करें। हिंदी या इंग्लिश चुनें।</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-eye"/></svg><b>2</b></span><div><h3>कोर्स चुनें</h3><p>विषय के हिसाब से देखें, पढ़ें कि क्या सीखेंगे, और मुफ़्त प्रीव्यू देखें।</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-shield"/></svg><b>3</b></span><div><h3>कोर्स लें</h3><p>मुफ़्त कोर्स तुरंत शुरू करें, या UPI या कार्ड से सुरक्षित पेमेंट करें।</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg><b>4</b></span><div><h3>रोज़ सीखें</h3><p>अपने हिसाब से देखें या सुनें, सवाल पूछें और अपनी स्ट्रीक चालू रखें।</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-phone"/></svg><b>1</b></span><div><h3>Stra डाउनलोड करें</h3><p>मोबाइल नंबर और OTP से साइन इन करें। हिंदी या इंग्लिश चुनें।</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-eye"/></svg><b>2</b></span><div><h3>कोर्स चुनें</h3><p>विषय के हिसाब से देखें, पढ़ें कि क्या सीखेंगे, और मुफ़्त प्रीव्यू देखें।</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-shield"/></svg><b>3</b></span><div><h3>कोर्स लें</h3><p>मुफ़्त कोर्स तुरंत शुरू करें, या UPI या कार्ड से सुरक्षित पेमेंट करें।</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg><b>4</b></span><div><h3>रोज़ सीखें</h3><p>अपने हिसाब से देखें या सुनें, सवाल पूछें और अपनी स्ट्रीक चालू रखें।</p></div></li>
           </ol>
           <div class="steps-foot">
-            <p>पहले बिना साइन इन किए देखिए। साइन इन तभी करें, जब कोर्स लेना हो।</p>
-            <a class="btn btn-primary" href="#download">Stra डाउनलोड करें <svg><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a>
+            <p>पहले बिना साइन इन किए देखें। साइन इन तभी करें, जब कोर्स लेना हो।</p>
+            <a class="btn btn-primary" href="#download">Stra डाउनलोड करें <svg><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a>
           </div>
         </div>
         <div class="steps-panel" id="steps-acharya" role="tabpanel" aria-labelledby="tab-acharya" hidden>
           <ol class="steps">
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-users"/></svg><b>1</b></span><div><h3>आचार्य बनकर जुड़ें</h3><p>Stra Acharya डाउनलोड करें, मोबाइल नंबर से साइन अप करें और अप्रूवल के लिए अपनी प्रोफ़ाइल भेजें।</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-shield"/></svg><b>2</b></span><div><h3>एक बार वेरिफ़िकेशन</h3><p>ऐप या ब्राउज़र में, KYC के लिए बैंक की डिटेल डालें और छोटा-सा वीडियो KYC रिकॉर्ड करें।</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-upload"/></svg><b>3</b></span><div><h3>अपना कोर्स बनाएँ</h3><p>वीडियो कोर्स या ऑडियोबुक चुनें, पाठ, कवर और अपनी कीमत जोड़ें।</p></div></li>
-            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=9a7e2517#i-wallet"/></svg><b>4</b></span><div><h3>लाइव करें और कमाएँ</h3><p>कोर्स रिव्यू के लिए भेजें। अप्रूव होते ही शिक्षार्थी उसे ले सकते हैं और आपकी कमाई शुरू हो जाती है।</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-users"/></svg><b>1</b></span><div><h3>आचार्य बनकर जुड़ें</h3><p>Stra Acharya डाउनलोड करें, मोबाइल नंबर से साइन अप करें और अप्रूवल के लिए अपनी प्रोफ़ाइल भेजें।</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-shield"/></svg><b>2</b></span><div><h3>एक बार वेरिफ़िकेशन</h3><p>ऐप या ब्राउज़र में, KYC के लिए बैंक की डिटेल डालें और छोटा-सा वीडियो KYC रिकॉर्ड करें।</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-upload"/></svg><b>3</b></span><div><h3>अपना कोर्स बनाएँ</h3><p>वीडियो कोर्स या ऑडियोबुक चुनें, पाठ, कवर और अपनी कीमत जोड़ें।</p></div></li>
+            <li class="step"><span class="step-dot"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-wallet"/></svg><b>4</b></span><div><h3>लाइव करें और कमाएँ</h3><p>कोर्स रिव्यू के लिए भेजें। अप्रूव होते ही स्टूडेंट्स उसे ले सकते हैं और आपकी कमाई शुरू हो जाती है।</p></div></li>
           </ol>
           <div class="steps-foot">
             <p>फ़ाइल साइज़ और टिप्स के साथ पूरा तरीका देखना है?</p>
-            <a class="btn btn-primary" href="/hi/acharya/#tour">आचार्य गाइड देखें <svg><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="/hi/acharya/#tour">आचार्य गाइड देखें <svg><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a>
           </div>
         </div>
+        <p class="faq-more reveal"><a class="btn btn-ghost" href="/hi/how-it-works/">Stra कैसे काम करता है, पूरा तरीका <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a></p>
       </div>
     </section>
 
@@ -492,7 +536,7 @@
             <div class="st-head"><h4>आपकी स्ट्रीक</h4><svg class="st-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01" stroke-linecap="round"/></svg></div>
             <div class="app-card st-card">
               <div class="st-top">
-                <div class="streak-num"><svg><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg><div><b>12</b><p>दिन की स्ट्रीक</p></div></div>
+                <div class="streak-num"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg><div><b>12</b><p>दिन की स्ट्रीक</p></div></div>
                 <span class="st-pill">आज पूरा</span>
               </div>
               <p class="st-lead">इसे जारी रखें!</p>
@@ -501,7 +545,7 @@
               <p>सबसे लंबी स्ट्रीक: 12 दिन</p>
             </div>
             <div class="app-card st-cal">
-              <div class="st-month"><span class="st-chev">&lsaquo;</span><div><strong>दिसंबर 2026</strong><small>12 सक्रिय दिन</small></div><span class="st-chev">&rsaquo;</span></div>
+              <div class="st-month"><span class="st-chev">&lsaquo;</span><div><strong>दिसंबर 2026</strong><small>12 एक्टिव दिन</small></div><span class="st-chev">&rsaquo;</span></div>
               <div class="cal">
                 <span>र</span><span>सो</span><span>मं</span><span>बु</span><span>गु</span><span>शु</span><span>श</span>
                 <span></span><span></span><span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="on">4</span><span class="on">5</span><span class="on">6</span><span class="on">7</span><span class="on">8</span><span class="on">9</span><span class="on">10</span><span class="on">11</span><span class="on today">12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
@@ -511,7 +555,7 @@
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>होम</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>खोजें</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="10" width="4.5" height="10" rx="1"/><rect x="9.75" y="6" width="4.5" height="14" rx="1"/><rect x="16.5" y="4" width="4.5" height="16" rx="1"/></svg>प्रगति</span>
-              <span class="on"><i><svg><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg></i>स्ट्रीक</span>
+              <span class="on"><i><svg><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg></i>स्ट्रीक</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>प्रोफ़ाइल</span>
             </nav>
           </div>
@@ -524,9 +568,9 @@
             <p>साधना का मतलब है रोज़ का अभ्यास। Stra आपको कभी-कभार नहीं, रोज़ सीखने में मदद करता है।</p>
           </div>
           <ul class="list-points">
-            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-flame"/></svg></span><div><h3>स्ट्रीक और माइलस्टोन</h3><p>सीखने का हर दिन गिना जाता है। नए माइलस्टोन पूरे कीजिए और अपनी सबसे लंबी स्ट्रीक देखिए।</p></div></li>
-            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-sparkle"/></svg></span><div><h3>एक दिन छूट गया? ठीक कर लीजिए</h3><p>कभी-कभी दिन छूट ही जाता है। टूटी स्ट्रीक ठीक कीजिए और सीखना जारी रखिए।</p></div></li>
-            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=9a7e2517#i-play"/></svg></span><div><h3>जहाँ छोड़ा था, वहीं से</h3><p>आपकी प्रगति, देखने का इतिहास और अगला पाठ, सब बस एक टैप दूर।</p></div></li>
+            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-flame"/></svg></span><div><h3>स्ट्रीक और माइलस्टोन</h3><p>सीखने का हर दिन गिना जाता है। नए माइलस्टोन पूरे करें और अपनी सबसे लंबी स्ट्रीक देखें।</p></div></li>
+            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-sparkle"/></svg></span><div><h3>एक दिन छूट गया? ठीक कर लें</h3><p>कभी-कभी दिन छूट ही जाता है। टूटी स्ट्रीक ठीक करें और सीखना जारी रखें।</p></div></li>
+            <li class="reveal"><span class="icon-box"><svg><use href="/assets/icons.svg?v=3ba27c0b#i-play"/></svg></span><div><h3>जहाँ छोड़ा था, वहीं से</h3><p>आपकी प्रगति, वॉच हिस्ट्री और अगला पाठ, सब बस एक टैप दूर।</p></div></li>
           </ul>
         </div>
       </div>
@@ -540,12 +584,13 @@
           <div class="section-head" style="margin-bottom:24px">
             <h2 id="about-title">सीखने वालों और <em>आचार्यों</em> को एक साथ लाना।</h2>
           </div>
-          <p>सच्चे शिक्षार्थियों को अक्सर अच्छे गुरु नहीं मिलते, और अच्छे गुरु उन तक पहुँच नहीं पाते जो सीखना चाहते हैं। Stra दोनों को एक जगह ले आता है।</p>
-          <p>आचार्य, विद्वान और कथावाचक यहाँ अच्छे से बने कोर्स और ऑडियोबुक डालते हैं। हर आचार्य अप्रूव होता है और हर कोर्स लाइव होने से पहले चेक होता है, ताकि शिक्षार्थियों को पता रहे कि वे क्या और किस क्रम में सीखेंगे।</p>
+          <p>मन से सीखने वालों को अक्सर अच्छे गुरु नहीं मिलते, और अच्छे गुरु उन तक पहुँच नहीं पाते जो सीखना चाहते हैं। Stra दोनों को एक जगह ले आता है।</p>
+          <p>आचार्य, विद्वान और कथावाचक यहाँ सही क्रम में बने कोर्स और ऑडियोबुक डालते हैं। हर आचार्य अप्रूव होता है और हर कोर्स लाइव होने से पहले चेक होता है, ताकि आपको पहले से पता रहे कि क्या और किस क्रम में सीखेंगे।</p>
+          <p class="about-more"><a class="btn btn-ghost" href="/hi/about/">Stra के बारे में और जानें <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a></p>
         </div>
         <div class="vm">
           <div class="vm-card reveal"><h3>हमारी सोच</h3><p>सनातन धर्म का ज्ञान हर किसी के लिए, उसकी अपनी भाषा में, सीखना आसान बनाना।</p></div>
-          <div class="vm-card reveal"><h3>हमारा मकसद</h3><p>भरोसेमंद आचार्यों को सिखाने का आसान और सही तरीका देना, और शिक्षार्थियों को साफ़ रास्ता।</p></div>
+          <div class="vm-card reveal"><h3>हमारा मकसद</h3><p>भरोसेमंद आचार्यों को सिखाने का आसान और सही तरीका देना, और सीखने वालों को साफ़ रास्ता।</p></div>
         </div>
       </div>
     </section>
@@ -554,10 +599,10 @@
     <section class="block team" id="team" aria-labelledby="team-title">
       <div class="wrap team-wrap">
         <div class="team-intro reveal">
-          <span class="eyebrow">संस्थापक टीम</span>
+          <span class="eyebrow">फ़ाउंडिंग टीम</span>
           <div class="section-head" style="margin-bottom:0">
             <h2 id="team-title">Stra के <em>पीछे के लोग।</em></h2>
-            <p>Stra को एक छोटी टीम बनाती है, जो पहले विचार से लेकर आपके हाथ में ऐप तक सब सँभालती है: प्रोडक्ट, इंजीनियरिंग और टेस्टिंग।</p>
+            <p>Stra को एक छोटी-सी टीम बनाती है, जो पहले आइडिया से लेकर आपके फ़ोन के ऐप तक सब संभालती है: प्रोडक्ट, इंजीनियरिंग और टेस्टिंग।</p>
           </div>
         </div>
         <ul class="team-cards" role="list">
@@ -567,16 +612,16 @@
               <div class="pcard-info">
                 <span class="pcard-no">01</span>
                 <h3>Pranav Prattap Singh</h3>
-                <p class="pcard-role">संस्थापक</p>
+                <p class="pcard-role">फ़ाउंडर</p>
               </div>
             </li>
             <li class="pcard pcard--photo reveal">
               <span class="pcard-bgname" aria-hidden="true">Shubham</span>
-              <div class="pcard-photo"><img src="/assets/img/team/shubham-840.webp" srcset="/assets/img/team/shubham-420.webp 420w, /assets/img/team/shubham-840.webp 840w" sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 270px" width="840" height="988" loading="lazy" decoding="async" alt=""></div>
+              <div class="pcard-photo"><img class="pcard-up" src="/assets/img/team/shubham-840.webp" srcset="/assets/img/team/shubham-420.webp 420w, /assets/img/team/shubham-840.webp 840w" sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 270px" width="840" height="988" loading="lazy" decoding="async" alt=""></div>
               <div class="pcard-info">
                 <span class="pcard-no">02</span>
                 <h3>Shubham Mukherjee</h3>
-                <p class="pcard-role">सह-संस्थापक</p>
+                <p class="pcard-role">को-फ़ाउंडर</p>
               </div>
             </li>
             <li class="pcard pcard--photo reveal">
@@ -599,11 +644,11 @@
             </li>
             <li class="pcard pcard--photo reveal">
               <span class="pcard-bgname" aria-hidden="true">Akhand</span>
-              <div class="pcard-photo"><img src="/assets/img/team/akhand-840.webp" srcset="/assets/img/team/akhand-420.webp 420w, /assets/img/team/akhand-840.webp 840w" sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 270px" width="840" height="1094" loading="lazy" decoding="async" alt=""></div>
+              <div class="pcard-photo"><img src="/assets/img/team/akhand-840.webp?v=b097a20e" srcset="/assets/img/team/akhand-420.webp?v=b097a20e 420w, /assets/img/team/akhand-840.webp?v=b097a20e 840w" sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 270px" width="840" height="1050" loading="lazy" decoding="async" alt=""></div>
               <div class="pcard-info">
                 <span class="pcard-no">05</span>
                 <h3>Akhand Pratap Singh</h3>
-                <p class="pcard-role">फ्रंटएंड डेवलपर और QA टेस्टर</p>
+                <p class="pcard-role">फ़्रंटएंड डेवलपर और QA टेस्टर</p>
               </div>
             </li>
             <li class="pcard pcard--photo reveal">
@@ -630,7 +675,7 @@
             <h2 id="blogs-title">कथाएँ, उनके अर्थ <em>और आसान गाइड।</em></h2>
             <p>शास्त्र, त्योहार और रोज़ के अभ्यास पर Stra के आचार्यों के छोटे-छोटे लेख।</p>
           </div>
-          <a class="btn btn-ghost blog-all reveal" href="/hi/blogs/">सारे ब्लॉग देखें <svg aria-hidden="true"><use href="/assets/icons.svg?v=9a7e2517#i-arrow"/></svg></a>
+          <a class="btn btn-ghost blog-all reveal" href="/hi/blogs/">सारे ब्लॉग देखें <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a>
         </div>
         <ul class="blog-grid" aria-busy="true" aria-label="नए ब्लॉग">
           <li class="course-skel" aria-hidden="true"></li>
@@ -651,13 +696,14 @@
         </div>
         <div class="faq">
           <details><summary>Stra क्या है?</summary><p>Stra सनातन धर्म सीखने का ऐप है। यहाँ वेरिफ़ाइड आचार्य रामायण-महाभारत, पुराण, भगवान, त्योहार और परंपराओं पर वीडियो कोर्स और ऑडियोबुक से सिखाते हैं, और आप अपने फ़ोन पर अपने हिसाब से सीखते हैं।</p></details>
-          <details><summary>क्या पैसे देने से पहले कोर्स देख सकते हैं?</summary><p>हाँ। ज़्यादातर कोर्स में कुछ पाठ मुफ़्त प्रीव्यू होते हैं, जिन्हें आप ख़रीदने से पहले देख सकते हैं। कुछ कोर्स और ऑडियोबुक तो पूरे मुफ़्त हैं।</p></details>
+          <details><summary>क्या पैसे देने से पहले कोर्स देख सकते हैं?</summary><p>हाँ। ज़्यादातर कोर्स में कुछ पाठ मुफ़्त प्रीव्यू होते हैं, जिन्हें आप खरीदने से पहले देख सकते हैं। कुछ कोर्स और ऑडियोबुक तो पूरे मुफ़्त हैं।</p></details>
           <details><summary>Stra किन भाषाओं में है?</summary><p>ऐप हिंदी और इंग्लिश दोनों में चलता है। हर कोर्स उसी भाषा में होता है जो उसके आचार्य चुनते हैं, और यह कोर्स पेज पर लिखा रहता है।</p></details>
           <details><summary>क्या पहले से कुछ पता होना ज़रूरी है?</summary><p>नहीं। बहुत से कोर्स बिल्कुल शुरुआत से हैं और कहानियाँ व बातें आसान शब्दों में समझाते हैं। हर कोर्स पेज पर लिखा होता है कि आप क्या सीखेंगे और उसके लिए क्या चाहिए।</p></details>
           <details><summary>कोर्स के पैसे कैसे दें?</summary><p>आप ऐप में ही UPI या कार्ड से सुरक्षित पेमेंट कर सकते हैं।</p></details>
           <details><summary>Stra पर आचार्य कैसे बनें?</summary><p>Stra Acharya ऐप डाउनलोड करें, मोबाइल नंबर से साइन अप करें और अपनी प्रोफ़ाइल भेजें। Stra से अप्रूवल मिलने और बैंक KYC व छोटा-सा वीडियो KYC होने के बाद, आप अपना पहला कोर्स बना सकते हैं, उसकी कीमत रख सकते हैं और उसे रिव्यू के लिए भेज सकते हैं।</p></details>
-          <details><summary>आचार्यों को पैसे कैसे मिलते हैं?</summary><p>हर बिक्री आपके कमाई वाले डैशबोर्ड में दिखती है। KYC के बाद आप ₹500 या उससे ज़्यादा कितने भी पैसे अपने बैंक खाते में मँगवा सकते हैं।</p></details>
+          <details><summary>आचार्यों को पैसे कैसे मिलते हैं?</summary><p>हर बिक्री आपके कमाई वाले डैशबोर्ड में दिखती है। KYC के बाद आप ₹500 या उससे ज़्यादा कितने भी पैसे अपने बैंक खाते में निकाल सकते हैं।</p></details>
         </div>
+        <p class="faq-more reveal"><a class="btn btn-ghost" href="/hi/faq/">सारे सवाल देखें <svg aria-hidden="true"><use href="/assets/icons.svg?v=3ba27c0b#i-arrow"/></svg></a></p>
       </div>
     </section>
 
@@ -667,16 +713,16 @@
         <div class="cta-band reveal">
           <div>
             <div class="coin" aria-hidden="true"><div class="coin-inner"><span class="coin-face"></span><span class="coin-face back"></span></div></div>
-            <h2 id="download-title">अपना अगला पाठ आज ही शुरू कीजिए।</h2>
+            <h2 id="download-title">अपना अगला पाठ आज ही शुरू करें।</h2>
             <p>सीखने के लिए Stra डाउनलोड करें, सिखाने के लिए Stra Acharya। शुरुआत मुफ़्त है, Android और iOS पर।</p>
           </div>
           <div class="store-btns">
             <!-- TODO: replace # with the real Play Store / App Store links once the apps are published -->
             <a class="store" href="#download" aria-label="Google Play से Stra लें (लिंक जल्द आएगा)">
-              <svg><use href="/assets/icons.svg?v=9a7e2517#i-play-store"/></svg><span><small>डाउनलोड करें</small><b>Google Play</b></span>
+              <svg><use href="/assets/icons.svg?v=3ba27c0b#i-play-store"/></svg><span><small>डाउनलोड करें</small><b>Google Play</b></span>
             </a>
             <a class="store" href="#download" aria-label="App Store से Stra डाउनलोड करें (लिंक जल्द आएगा)">
-              <svg><use href="/assets/icons.svg?v=9a7e2517#i-apple"/></svg><span><small>डाउनलोड करें</small><b>App Store</b></span>
+              <svg><use href="/assets/icons.svg?v=3ba27c0b#i-apple"/></svg><span><small>डाउनलोड करें</small><b>App Store</b></span>
             </a>
           </div>
         </div>
@@ -689,24 +735,25 @@
       <div class="foot-grid">
         <div class="foot-about">
           <a class="brand" href="/hi/" aria-label="Stra होम"><img src="/assets/img/logo-128.png" alt="" width="40" height="40" loading="lazy"><span>Stra<b>.</b></span></a>
-          <p>सच्चे आचार्यों से सनातन धर्म सीखिए, वीडियो कोर्स और ऑडियोबुक से।</p>
+          <p>सच्चे आचार्यों से सनातन धर्म सीखें, वीडियो कोर्स और ऑडियोबुक से।</p>
         </div>
         <div>
-          <h3>सीखिए</h3>
+          <h3>सीखें</h3>
           <ul>
-            <li><a href="#courses">कोर्स</a></li>
+            <li><a href="/hi/courses/">कोर्स</a></li>
             <li><a href="#features">फ़ीचर्स</a></li>
-            <li><a href="#how">कैसे काम करता है</a></li>
-            <li><a href="#about">हमारे बारे में</a></li>
-            <li><a href="#team">टीम</a></li>
+            <li><a href="/hi/how-it-works/">कैसे काम करता है</a></li>
+            <li><a href="/hi/about/">हमारे बारे में</a></li>
+            <li><a href="/hi/team/">टीम</a></li>
             <li><a href="/hi/blogs/">ब्लॉग</a></li>
-            <li><a href="#faq">आम सवाल</a></li>
+            <li><a href="/hi/faq/">आम सवाल</a></li>
+            <li><a href="/hi/contact/">संपर्क</a></li>
           </ul>
         </div>
         <div>
           <h3>ऐप</h3>
           <ul>
-            <li><a href="/hi/learn/">शिक्षार्थियों के लिए Stra</a></li>
+            <li><a href="/hi/learn/">सीखने वालों के लिए Stra</a></li>
             <li><a href="/hi/acharya/">सिखाने वालों के लिए Stra Acharya</a></li>
             <li><a href="#download">डाउनलोड</a></li>
           </ul>
@@ -730,10 +777,10 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=65078f4b" defer></script>
-  <script src="/js/api.js?v=5f8f82ba" defer></script>
-  <script src="/js/courses.js?v=b0bd7ee7" defer></script>
-  <script src="/js/blogs.js?v=c8e2a08a" defer></script>
-  <script type="module" src="/js/stage3d.js?v=5cc5aafe"></script>
+  <script src="/js/main.js?v=df78a97e" defer onerror="document.documentElement.classList.add('no-js')"></script>
+  <script src="/js/api.js?v=f732c013" defer></script>
+  <script src="/js/courses.js?v=6c653ba3" defer></script>
+  <script src="/js/blogs.js?v=dc295b4f" defer></script>
+  <script type="module" src="/js/stage3d.js?v=73f8671d"></script>
 </body>
 </html>
