@@ -213,7 +213,7 @@ def english_left(html):
             k = norm(t)
             if not k or SAME.match(k) or k in KEEP or k in ("Read in English", "EN"):
                 continue
-            latin = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9\-]*", k) if w not in BRAND_WORDS and len(w) > 1]
+            latin = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9\-]*", k.replace("Stra Live", "Stra")) if w not in BRAND_WORDS and len(w) > 1]
             if latin and not DEVANAGARI.search(k):
                 bad.append(k)
             elif latin and DEVANAGARI.search(k):
