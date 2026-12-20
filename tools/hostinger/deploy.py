@@ -119,7 +119,7 @@ class Server:
                 return job()
             except (ftplib.error_temp, ftplib.error_proto, EOFError, OSError) as e:
                 if n == 3:
-                    raise Stop('The connection was lost: ' + type(e).__name__)
+                    raise Stop('The connection was lost: %s %s' % (type(e).__name__, str(e)[:80]))
                 time.sleep(3 * (n + 1))
                 try:
                     self.ftp.close()
@@ -136,8 +136,10 @@ class Server:
             def job():
                 try:
                     return {posixpath.basename(n.rstrip('/')) for n in self.ftp.nlst(self.path(folder))}
-                except ftplib.error_perm:
-                    pass
+                except (ftplib.error_perm, ftplib.error_temp) as e:
+                    # Hostinger answers 450 for a folder that is not there
+                    if not str(e).startswith(('550', '450')):
+                        raise
                 try:
                     self.ftp.cwd(self.path(folder))
                     self.ftp.cwd(self.root)
@@ -160,9 +162,9 @@ class Server:
             try:
                 self.ftp.retrbinary('RETR ' + self.path(rel), buf.write)
             except ftplib.error_perm as e:
-                if str(e).startswith('550'):
+                if 'no such file' in str(e).lower():
                     return None
-                raise
+                raise Stop('The server does not let us read %s (%s). Nothing is replaced without reading it first.' % (rel, str(e)[:3]))
             return buf.getvalue()
         return self.again(job)
 

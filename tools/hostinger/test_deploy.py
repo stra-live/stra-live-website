@@ -50,6 +50,12 @@ def main():
         tls_data_required = True
         log_prefix = ''
 
+        def ftp_NLST(self, path):      # like Hostinger: 450 for a folder that is not there
+            if not os.path.exists(path):
+                self.respond('450 No such file or directory')
+                return None
+            return super().ftp_NLST(path)
+
     server = ThreadedFTPServer(('127.0.0.1', 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     port = str(server.address[1])
