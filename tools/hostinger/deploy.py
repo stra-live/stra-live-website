@@ -37,6 +37,8 @@ import urllib.request
 STATE = '.stra-deploy.json'
 BACKUP = '.stra-backup'
 TEMP = '.stra-new'
+# Hostinger's servers are reached by IP address and show a certificate for *.hstgr.io
+CERT_NAME = 'ftp.hstgr.io'
 BEGIN, END = '# BEGIN Stra website', '# END Stra website'
 
 
@@ -73,6 +75,8 @@ class Server:
         ftp = FTPS(context=ctx, timeout=60, encoding='utf-8')
         try:
             ftp.connect(host, int(env.get('FTP_PORT') or 21))
+            if re.fullmatch(r'[0-9.]+', host):
+                ftp.host = CERT_NAME      # the name to look for in the certificate
             ftp.login(env['FTP_USER'].strip(), env['FTP_PASSWORD'])
         except ssl.SSLCertVerificationError as e:
             raise Stop('The server\'s certificate does not match FTP_HOST (%s). Use the host name that Hostinger shows, '
@@ -237,7 +241,7 @@ def main():
     state = server.read(STATE)
     if state is None and not (top or set()) & {'index.php', 'index.html', 'default.php', 'assets'}:
         raise Stop('This does not look like the website\'s folder (no index file in it). Set FTP_DIR to the folder of '
-                   'stralive.com, for example domains/stralive.com/public_html')
+                   'stralive.com, for example ' + ('public_html' if 'public_html' in (top or ()) else 'domains/stralive.com/public_html'))
     try:
         known = json.loads(state)['files'] if state else {}
     except (ValueError, KeyError):
