@@ -57,6 +57,11 @@ jobs:
           FTP_DIR: ${{ vars.FTP_DIR }}
           FTP_ANY_CERT: ${{ vars.FTP_ANY_CERT }}
           SITE_URL: https://stralive.com/
+          SENT_LIST: ${{ runner.temp }}/sent.txt
       - name: Check the live site
         if: steps.reach.outputs.reached == 'yes' && inputs.mode == 'deploy'
         run: python3 tools/hostinger/check.py https://stralive.com
+      - name: Tell Bing and others about new and changed pages
+        if: steps.reach.outputs.reached == 'yes' && inputs.mode == 'deploy'
+        continue-on-error: true
+        run: python3 tools/hostinger/indexnow.py site "$RUNNER_TEMP/sent.txt"

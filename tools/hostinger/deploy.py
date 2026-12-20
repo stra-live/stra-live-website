@@ -318,6 +318,8 @@ def main():
         if url and broken(url):
             server.write('.htaccess', old_rules or b'')
             raise Stop('The site gave a server error with the new .htaccess, so the earlier one was put back')
+    if os.environ.get('SENT_LIST'):
+        pathlib.Path(os.environ['SENT_LIST']).write_text('\n'.join(todo), encoding='utf-8')
     print('Done: %d files sent, nothing deleted' % len(todo))
 
 

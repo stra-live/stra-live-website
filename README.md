@@ -261,6 +261,8 @@ built again so that new courses and blogs get their finished page. (A new one op
    older one is kept in `.stra-backup/` on the server. In the server's `.htaccess` only the part between the
    `Stra website` lines is ours.
 4. `check.py` opens every page of the live site.
+5. `indexnow.py` tells Bing and other search engines which pages are new or changed (Google uses `sitemap.xml` instead).
+   Its key is the `<key>.txt` file in the main folder; it is public by design.
 
 Hostinger's firewall blocks some of GitHub's machines, so the upload tries up to five different ones.
 

@@ -25,7 +25,7 @@ if (server && !/^https:\/\/[a-z0-9.-]+$/i.test(server)) throw new Error('STRA_AP
 if (server) process.env.STRA_API_SERVER = server; else delete process.env.STRA_API_SERVER;
 
 // only what visitors need; a new top-level file or folder has to be added here
-const SITE_FILES = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', '.htaccess', 'assets', 'css', 'js', 'hi',
+const SITE_FILES = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'dbdf91e28d9bd74f4ca39d38f376c9ac.txt', '.htaccess', 'assets', 'css', 'js', 'hi',
   'about', 'accessibility', 'acharya', 'blogs', 'contact', 'courses', 'credits', 'delete-account', 'faq', 'how-it-works', 'learn',
   'privacy', 'refund-policy', 'team', 'terms'];
 const NOT_SITE = ['README.md', '_redirects', 'netlify', 'tools'];
@@ -39,6 +39,9 @@ const file = (p) => path.join(OUT, p);
 const read = (p) => fs.readFileSync(file(p), 'utf8');
 const write = (p, s) => { fs.mkdirSync(path.dirname(file(p)), { recursive: true }); fs.writeFileSync(file(p), s); };
 const pages = () => fs.readdirSync(OUT, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.html'));
+
+// our own to-do notes stay in the repo, not in the public pages
+for (const p of pages()) write(p, read(p).replace(/[ \t]*<!--(?:(?!-->)[\s\S])*?TODO(?:(?!-->)[\s\S])*-->[ \t]*\r?\n?/g, ''));
 
 /* ---------- another API server ---------- */
 if (server) {
