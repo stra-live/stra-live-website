@@ -72,22 +72,33 @@ class Server:
         if env.get('FTP_ANY_CERT') == '1':
             ctx.check_hostname = False
             ctx.verify_mode = ssl.CERT_NONE
-        ftp = FTPS(context=ctx, timeout=60, encoding='utf-8')
-        try:
-            ftp.connect(host, int(env.get('FTP_PORT') or 21))
-            if re.fullmatch(r'[0-9.]+', host):
-                ftp.host = CERT_NAME      # the name to look for in the certificate
-            ftp.login(env['FTP_USER'].strip(), env['FTP_PASSWORD'])
-        except ssl.SSLCertVerificationError as e:
-            raise Stop('The server\'s certificate does not match FTP_HOST (%s). Use the host name that Hostinger shows, '
-                       'or set the variable FTP_ANY_CERT to 1.' % e.verify_message)
-        except ftplib.error_perm as e:
-            raise Stop('Login was refused: ' + str(e)[:3] + '. Check the FTP user name and password.')
-        except OSError as e:
-            if self.ftp:
-                raise      # it worked before: again() tries once more
-            raise Stop('No FTP server answers at FTP_HOST (%s). The domain name leads to the CDN, which has no FTP: use the '
-                       'server\'s IP address from hPanel > Files > FTP Accounts.' % type(e).__name__)
+        tries = 1 if self.ftp else 4      # later on, again() does the trying
+        for n in range(1, tries + 1):
+            ftp = FTPS(context=ctx, timeout=30, encoding='utf-8')
+            step = 'connecting'
+            try:
+                ftp.connect(host, int(env.get('FTP_PORT') or 21))
+                if re.fullmatch(r'[0-9.]+', host):
+                    ftp.host = CERT_NAME      # the name to look for in the certificate
+                step = 'starting TLS'
+                ftp.auth()
+                step = 'logging in'
+                ftp.login(env['FTP_USER'].strip(), env['FTP_PASSWORD'].strip('\r\n'))
+                break
+            except ssl.SSLCertVerificationError as e:
+                raise Stop('The server\'s certificate does not match FTP_HOST (%s). Use the host name that Hostinger shows, '
+                           'or set the variable FTP_ANY_CERT to 1.' % e.verify_message)
+            except ftplib.error_perm as e:
+                raise Stop('Login was refused: ' + str(e)[:3] + '. Check the FTP user name and password.')
+            except (OSError, EOFError, ftplib.error_temp) as e:
+                ftp.close()
+                if self.ftp:
+                    raise
+                print('  no answer while %s (%s), try %d of %d' % (step, type(e).__name__, n, tries), flush=True)
+                if n == tries:
+                    raise Stop('The FTP server does not answer. FTP_HOST must be the server\'s IP address from hPanel > Files > '
+                               'FTP Accounts: the domain name leads to the CDN, which has no FTP.')
+                time.sleep(5 * n)
         ftp.prot_p()
         if env.get('FTP_DIR', '').strip():
             try:
