@@ -267,7 +267,8 @@ def main():
         return
 
     def keep(rel, data):
-        copy = BACKUP + '/' + rel
+        # a copy named .htaccess would be obeyed by the server, so it gets another name
+        copy = BACKUP + '/' + re.sub(r'(^|/)\.htaccess$', r'\1htaccess.txt', rel)
         if server.read(copy) is None:
             server.write(copy, data)
 

@@ -94,7 +94,7 @@ for path in ('/no-such-page', '/courses/no-such-page', '/hi/no-such-page/'):
     expect('<title>' in status(path, 404)[2], path + ' has no 404 page')
 for path in ('/tools/hi.json', '/README.md', '/netlify/edge-functions/home.js'):
     status(path, 404)
-for path in ('/.stra-deploy.json', '/.stra-backup/robots.txt'):
+for path in ('/.stra-deploy.json', '/.stra-backup/robots.txt', '/.stra-backup/htaccess.txt'):
     status(path, 403)
 home = status('/', 200)
 expect('data-courses="featured"' in home[2], 'the home page is not the new one')

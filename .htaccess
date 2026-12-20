@@ -38,6 +38,7 @@ RewriteRule ^(hi/)?courses/[^/]*?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4
 RewriteRule ^(hi/)?courses/[^/]*?[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/?$ /$1courses/course/index.html [L]
 </IfModule>
 
+RedirectMatch 403 ^/\.stra
 ErrorDocument 404 /404.html
 Options -Indexes
 

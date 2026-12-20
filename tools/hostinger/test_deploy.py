@@ -64,7 +64,7 @@ def main():
     def same_old():
         for rel, data in OLD.items():
             if rel in ('robots.txt', '.htaccess'):
-                assert (root / '.stra-backup' / rel).read_bytes() == data, rel + ' has no copy'
+                assert (root / '.stra-backup' / rel.replace('.htaccess', 'htaccess.txt')).read_bytes() == data, rel + ' has no copy'
             else:
                 assert (root / rel).read_bytes() == data, rel + ' changed'
         assert OLD['.htaccess'] in (root / '.htaccess').read_bytes(), 'older rules are gone'
