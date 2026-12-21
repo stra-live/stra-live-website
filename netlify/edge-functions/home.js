@@ -25,7 +25,7 @@ export default async (request, context) => {
   const ms = 2500;
   const all = Promise.all([
     getJSON(API + '/courses?sort=rating&size=100&page=0', ms).then(coursesOf),
-    getJSON(API + '/courses/featured?limit=6', ms).then(coursesOf),
+    getJSON(API + '/courses/featured?limit=5', ms).then(coursesOf),
     getJSON(API + '/blogs?language=' + (hi ? 'hi' : 'en') + '&size=4', ms).then(blogsOf)
   ]).catch(() => null);
   const res = await context.next();

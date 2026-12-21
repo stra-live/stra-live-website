@@ -3,7 +3,7 @@
 
    Two places use this file:
 
-   - Home page, <section data-courses="featured" data-limit="6" data-min="20">
+   - Home page, <section data-courses="featured" data-limit="5" data-min="20">
      The top rated courses, ranked by a weighted rating:
          score = (ratings x average + data-min x average of all courses)
                  / (ratings + data-min)
@@ -206,7 +206,7 @@
      Home page: featured courses
      ========================================================= */
   if (MODE === 'featured') {
-    var LIMIT = parseInt(section.getAttribute('data-limit'), 10) || 6;
+    var LIMIT = parseInt(section.getAttribute('data-limit'), 10) || 5;
     var MIN = parseInt(section.getAttribute('data-min'), 10);
     if (!(MIN >= 0)) MIN = 20;
     var filters = [].slice.call(section.querySelectorAll('.course-filter'));

@@ -130,7 +130,7 @@ passes `/public/v1/...` and `/consumer/v1/...` on to the API (server to server, 
 
 | Where | Element | Shows |
 |---|---|---|
-| Home page | `<section data-courses="featured" data-limit="6" data-min="20">` | the top courses |
+| Home page | `<section data-courses="featured" data-limit="5" data-min="20">` | the top courses |
 | `/courses/` | `<section data-courses="all" data-size="12" data-max="30">` | up to 30 courses, with filters and "Load more" |
 
 **Top courses on the home page.** Every course with ratings is ranked by a weighted rating
@@ -141,7 +141,7 @@ passes `/public/v1/...` and `/consumer/v1/...` on to the API (server to server, 
 A course with only a few ratings is pulled towards the average of all courses, so 2 ratings of
 5 stars do not beat 400 ratings of 4.8. Once a course has many more than `data-min` (20) ratings,
 its score is close to its own average. Ties go to the course with more learners. The first
-`data-limit` (6) are shown. If fewer courses have ratings, the rest comes from Stra's own featured
+`data-limit` (5) are shown. If fewer courses have ratings, the rest comes from Stra's own featured
 list (`GET /courses/featured`). "See all courses" under them opens `/courses/`.
 
 **All courses on /courses/.** The four filters (sort, type, price, language) sit at the
