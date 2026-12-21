@@ -96,6 +96,17 @@
   }
 
   /* ---------- structured data: same as courseLd() in netlify/edge-functions/lib/render.js ---------- */
+  /* the organisation, the same on every page: orgNode() in netlify/edge-functions/lib/render.js */
+  function orgNode() {
+    var o = {
+      '@type': 'Organization', '@id': SITE + '/#org', name: 'Stra Live', alternateName: 'Stra', url: SITE + '/',
+      logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo-512.png', width: 512, height: 512 },
+      image: SITE + '/assets/img/og-stra.jpg',
+      description: L('Stra Live is a learning platform for Sanatan Dharma. Verified Acharyas teach video courses and audiobooks on the Ramayana, Mahabharata, Gita and Puranas, in Hindi and English, with free previews.', 'Stra Live सनातन धर्म सीखने का प्लेटफ़ॉर्म है। वेरिफ़ाइड आचार्य रामायण, महाभारत, गीता और पुराणों पर वीडियो कोर्स और ऑडियोबुक हिंदी और इंग्लिश में सिखाते हैं, मुफ़्त प्रीव्यू के साथ।'),
+      parentOrganization: { '@type': 'Organization', name: 'Matraa Online Consultants Private Limited' }
+    };
+    return o;
+  }
   function courseLd(c) {
     var home = SITE + LANG, url = home + pathOf(c);
     var run = { '@type': 'CourseInstance', courseMode: 'Online' };
@@ -103,7 +114,7 @@
     if (c.acharya) run.instructor = { '@type': 'Person', name: c.acharya };
     var ld = {
       '@type': 'Course', '@id': url + '#course', url: url, name: c.title, description: c.desc || c.title,
-      provider: { '@type': 'Organization', '@id': SITE + '/#org', name: 'Stra', url: SITE + '/' },
+      provider: { '@id': SITE + '/#org' },
       hasCourseInstance: run
     };
     if (c.image) ld.image = c.image.charAt(0) === '/' ? SITE + c.image : c.image;
@@ -115,7 +126,7 @@
     }
     return {
       '@context': 'https://schema.org',
-      '@graph': [ld, {
+      '@graph': [ld, orgNode(), {
         '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [
           { '@type': 'ListItem', position: 1, name: L('Home', 'होम'), item: home + '/' },
           { '@type': 'ListItem', position: 2, name: L('Courses', 'कोर्स'), item: home + '/courses/' },

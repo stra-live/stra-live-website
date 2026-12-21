@@ -40,39 +40,102 @@
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.search+location.hash)}}})(document.documentElement);</script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://stralive.com/learn/#webpage",
-        "url": "https://stralive.com/learn/",
-        "name": "For learners: Ramayana, Gita & Puranas online | Stra",
-        "description": "Learn the Ramayana, Mahabharata, Gita and Puranas with video courses and audiobooks by verified Acharyas. Free previews, in Hindi and English.",
-        "isPartOf": { "@id": "https://stralive.com/#website" },
-        "about": { "@id": "https://stralive.com/#org" },
-        "breadcrumb": { "@id": "https://stralive.com/learn/#breadcrumb" },
-        "inLanguage": "en-IN"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://stralive.com/learn/#webpage",
+      "url": "https://stralive.com/learn/",
+      "name": "For learners: Ramayana, Gita & Puranas online | Stra",
+      "description": "Learn the Ramayana, Mahabharata, Gita and Puranas with video courses and audiobooks by verified Acharyas. Free previews, in Hindi and English.",
+      "isPartOf": {
+        "@id": "https://stralive.com/#website"
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://stralive.com/learn/#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://stralive.com/" },
-          { "@type": "ListItem", "position": 2, "name": "For learners", "item": "https://stralive.com/learn/" }
-        ]
+      "about": {
+        "@id": "https://stralive.com/#org"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Can I listen to lessons with my screen off?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Audiobooks keep playing in the background, with speed control and a sleep timer." } },
-          { "@type": "Question", "name": "What if I do not understand something in a lesson?", "acceptedAnswer": { "@type": "Answer", "text": "Ask a doubt on the course. The Acharya and other learners can answer, and you get a notification when they do." } },
-          { "@type": "Question", "name": "Will I lose my place if I stop in the middle?", "acceptedAnswer": { "@type": "Answer", "text": "No. Stra remembers where you stopped, so you can resume from the same point, and shows your progress for every course." } },
-          { "@type": "Question", "name": "Can I use Stra without an account?", "acceptedAnswer": { "@type": "Answer", "text": "You can browse courses as a guest. To enroll, track progress and ask doubts, sign in with your mobile number and an OTP." } }
-        ]
+      "breadcrumb": {
+        "@id": "https://stralive.com/learn/#breadcrumb"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://stralive.com/learn/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stralive.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "For learners",
+          "item": "https://stralive.com/learn/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I listen to lessons with my screen off?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Audiobooks keep playing in the background, with speed control and a sleep timer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I do not understand something in a lesson?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask a doubt on the course. The Acharya and other learners can answer, and you get a notification when they do."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I lose my place if I stop in the middle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Stra remembers where you stopped, so you can resume from the same point, and shows your progress for every course."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Stra without an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can browse courses as a guest. To enroll, track progress and ask doubts, sign in with your mobile number and an OTP."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://stralive.com/#org",
+      "name": "Stra Live",
+      "alternateName": "Stra",
+      "url": "https://stralive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://stralive.com/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://stralive.com/assets/img/og-stra.jpg",
+      "description": "Stra Live is a learning platform for Sanatan Dharma. Verified Acharyas teach video courses and audiobooks on the Ramayana, Mahabharata, Gita and Puranas, in Hindi and English, with free previews.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Matraa Online Consultants Private Limited"
       }
-    ]
-  }
+    }
+  ]
+}
   </script>
 </head>
 <body>

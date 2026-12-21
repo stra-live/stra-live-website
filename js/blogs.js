@@ -324,7 +324,16 @@
      Written into the page's own block, <script id="ld-page">. On Netlify the edge
      function writes the same data before the page is sent (postLd() in
      netlify/edge-functions/lib/render.js): change both together. */
-  var ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Stra', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo-512.png', width: 512, height: 512 } };
+  /* the organisation, the same on every page: orgNode() in netlify/edge-functions/lib/render.js */
+  function orgNode(hindi) {
+    return {
+      '@type': 'Organization', '@id': SITE + '/#org', name: 'Stra Live', alternateName: 'Stra', url: SITE + '/',
+      logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo-512.png', width: 512, height: 512 },
+      image: SITE + '/assets/img/og-stra.jpg',
+      description: hindi ? 'Stra Live सनातन धर्म सीखने का प्लेटफ़ॉर्म है। वेरिफ़ाइड आचार्य रामायण, महाभारत, गीता और पुराणों पर वीडियो कोर्स और ऑडियोबुक हिंदी और इंग्लिश में सिखाते हैं, मुफ़्त प्रीव्यू के साथ।' : 'Stra Live is a learning platform for Sanatan Dharma. Verified Acharyas teach video courses and audiobooks on the Ramayana, Mahabharata, Gita and Puranas, in Hindi and English, with free previews.',
+      parentOrganization: { '@type': 'Organization', name: 'Matraa Online Consultants Private Limited' }
+    };
+  }
   function postLd(b, full) {
     var url = canonicalUrl(b);
     var image = b.cover || b.seoImage;
@@ -339,7 +348,7 @@
       ld.author = { '@type': 'Person', name: b.author };
       if (b.authorRole) ld.author.jobTitle = b.authorRole;
     }
-    ld.publisher = full ? ORG : { '@id': SITE + '/#org' };
+    ld.publisher = full ? orgNode(b.language === 'hi') : { '@id': SITE + '/#org' };
     if (b.category) ld.articleSection = b.category;
     if (b.readMinutes) ld.timeRequired = 'PT' + b.readMinutes + 'M';
     if (full) {
@@ -533,7 +542,7 @@
 
     writeLd(function (graph, ld) {
       var home = SITE + (b.language === 'hi' ? '/hi' : '');
-      ld['@graph'] = [postLd(b, true), {
+      ld['@graph'] = [postLd(b, true), orgNode(b.language === 'hi'), {
         '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [
           { '@type': 'ListItem', position: 1, name: b.language === 'hi' ? 'होम' : 'Home', item: home + '/' },
           { '@type': 'ListItem', position: 2, name: b.language === 'hi' ? 'ब्लॉग' : 'Blogs', item: home + '/blogs/' },

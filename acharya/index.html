@@ -40,49 +40,132 @@
   <script>(function(d){d.classList.remove('no-js');var t,l;try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));var o={};try{o=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}if(o.size&&o.size!==100)d.style.fontSize=o.size+'%';['contrast','links','readable','still','guide','simple'].forEach(function(k){if(o[k])d.classList.add('a11y-'+k)});if(l&&l!==d.lang){var a=document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){var p=a.getAttribute('href').replace(/^https?:\/\/[^/]+/,'');if(p!==location.pathname)location.replace(p+location.search+location.hash)}}})(document.documentElement);</script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://stralive.com/acharya/#webpage",
-        "url": "https://stralive.com/acharya/",
-        "name": "For Acharyas: teach Sanatan Dharma and earn | Stra",
-        "description": "Teach Sanatan Dharma on Stra. Create video courses or audiobooks from your phone or computer, set your own price and withdraw earnings to your bank.",
-        "isPartOf": { "@id": "https://stralive.com/#website" },
-        "about": { "@id": "https://stralive.com/#org" },
-        "breadcrumb": { "@id": "https://stralive.com/acharya/#breadcrumb" },
-        "inLanguage": "en-IN"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://stralive.com/acharya/#webpage",
+      "url": "https://stralive.com/acharya/",
+      "name": "For Acharyas: teach Sanatan Dharma and earn | Stra",
+      "description": "Teach Sanatan Dharma on Stra. Create video courses or audiobooks from your phone or computer, set your own price and withdraw earnings to your bank.",
+      "isPartOf": {
+        "@id": "https://stralive.com/#website"
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://stralive.com/acharya/#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://stralive.com/" },
-          { "@type": "ListItem", "position": 2, "name": "For Acharyas", "item": "https://stralive.com/acharya/" }
-        ]
+      "about": {
+        "@id": "https://stralive.com/#org"
       },
-      {
-        "@type": "MobileApplication",
-        "name": "Stra Acharya",
-        "operatingSystem": "Android, iOS",
-        "applicationCategory": "BusinessApplication",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-        "publisher": { "@id": "https://stralive.com/#org" }
+      "breadcrumb": {
+        "@id": "https://stralive.com/acharya/#breadcrumb"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Can I make a course only from my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Stra Acharya app lets you create a course, upload lessons, set the price and send it for review from your phone. You can also use the Acharya web studio on a computer for large uploads." } },
-          { "@type": "Question", "name": "Why do I need to do a video KYC?", "acceptedAnswer": { "@type": "Answer", "text": "Video KYC is a short one-time recording that confirms you are a real person. It keeps the platform trustworthy for learners and is needed before your first course." } },
-          { "@type": "Question", "name": "Can I offer a course for free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can set any price, add an offer price, or make a course completely free. You can also mark single lessons as free previews." } },
-          { "@type": "Question", "name": "Can I change a course after it is live?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open the live course and choose Edit course. You work on a copy while learners keep the live version, then send your changes for review. Learners keep their progress after the update." } },
-          { "@type": "Question", "name": "How and when do I get paid?", "acceptedAnswer": { "@type": "Answer", "text": "Each sale appears in your earnings dashboard. Once your bank KYC is verified, you can request a payout to your bank account for any amount from ₹500." } },
-          { "@type": "Question", "name": "Which file types can I upload?", "acceptedAnswer": { "@type": "Answer", "text": "Video: MP4, MOV, MKV or WebM, up to 8 GB per lesson. Audio: MP3, M4A, AAC, WAV, OGG or FLAC, up to 2 GB. Notes as PDF. Covers as JPG, PNG or WebP." } }
-        ]
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://stralive.com/acharya/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stralive.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "For Acharyas",
+          "item": "https://stralive.com/acharya/"
+        }
+      ]
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Stra Acharya",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "BusinessApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "publisher": {
+        "@id": "https://stralive.com/#org"
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I make a course only from my phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Stra Acharya app lets you create a course, upload lessons, set the price and send it for review from your phone. You can also use the Acharya web studio on a computer for large uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do I need to do a video KYC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Video KYC is a short one-time recording that confirms you are a real person. It keeps the platform trustworthy for learners and is needed before your first course."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I offer a course for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can set any price, add an offer price, or make a course completely free. You can also mark single lessons as free previews."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change a course after it is live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Open the live course and choose Edit course. You work on a copy while learners keep the live version, then send your changes for review. Learners keep their progress after the update."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How and when do I get paid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each sale appears in your earnings dashboard. Once your bank KYC is verified, you can request a payout to your bank account for any amount from ₹500."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which file types can I upload?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Video: MP4, MOV, MKV or WebM, up to 8 GB per lesson. Audio: MP3, M4A, AAC, WAV, OGG or FLAC, up to 2 GB. Notes as PDF. Covers as JPG, PNG or WebP."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://stralive.com/#org",
+      "name": "Stra Live",
+      "alternateName": "Stra",
+      "url": "https://stralive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://stralive.com/assets/img/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://stralive.com/assets/img/og-stra.jpg",
+      "description": "Stra Live is a learning platform for Sanatan Dharma. Verified Acharyas teach video courses and audiobooks on the Ramayana, Mahabharata, Gita and Puranas, in Hindi and English, with free previews.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Matraa Online Consultants Private Limited"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>

@@ -55,6 +55,20 @@ export function headDesc(d) {
 }
 export function noindex(html) { return setMeta(html, 'robots', 'noindex, follow'); }
 // "<" is written as \u003c, so text from the API can never close the script tag
+// The organisation's structured data, the same on every page: orgNode() in js/blogs.js and js/course.js
+const ORG_DESC = 'Stra Live is a learning platform for Sanatan Dharma. Verified Acharyas teach video courses and audiobooks on the Ramayana, Mahabharata, Gita and Puranas, in Hindi and English, with free previews.';
+const ORG_DESC_HI = 'Stra Live सनातन धर्म सीखने का प्लेटफ़ॉर्म है। वेरिफ़ाइड आचार्य रामायण, महाभारत, गीता और पुराणों पर वीडियो कोर्स और ऑडियोबुक हिंदी और इंग्लिश में सिखाते हैं, मुफ़्त प्रीव्यू के साथ।';
+const ORG_SAME_AS = [];
+export function orgNode(hi) {
+  const o = {
+    '@type': 'Organization', '@id': SITE + '/#org', name: 'Stra Live', alternateName: 'Stra', url: SITE + '/',
+    logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo-512.png', width: 512, height: 512 },
+    image: SITE + '/assets/img/og-stra.jpg', description: hi ? ORG_DESC_HI : ORG_DESC,
+    parentOrganization: { '@type': 'Organization', name: 'Matraa Online Consultants Private Limited' }
+  };
+  if (ORG_SAME_AS.length) o.sameAs = ORG_SAME_AS;
+  return o;
+}
 export function setLd(html, ld) {
   const json = JSON.stringify(ld).replace(/</g, '\\u003c');
   return html.replace(/(<script type="application\/ld\+json" id="ld-page">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
@@ -234,7 +248,7 @@ export function courseListLd(ld, courses, hi) {
     const item = {
       '@type': 'Course', '@id': url + '#course', url, name: c.title,
       description: c.title + '. ' + kind + (c.acharya ? (hi ? ', आचार्य ' : ' by ') + c.acharya : '') + (hi ? ', Stra पर' : ' on Stra') + (facts.length ? ': ' + facts.join(', ') : '') + (hi ? '।' : '.'),
-      provider: { '@type': 'Organization', '@id': SITE + '/#org', name: 'Stra', url: SITE + '/' },
+      provider: { '@id': SITE + '/#org' },
       hasCourseInstance: run
     };
     if (c.image) item.image = httpsUrl(c.image);
@@ -279,7 +293,7 @@ export function courseLd(c, hi) {
   if (c.acharya) run.instructor = { '@type': 'Person', name: c.acharya };
   const ld = {
     '@type': 'Course', '@id': url + '#course', url, name: c.title, description: c.desc || c.title,
-    provider: { '@type': 'Organization', '@id': SITE + '/#org', name: 'Stra', url: SITE + '/' },
+    provider: { '@id': SITE + '/#org' },
     hasCourseInstance: run
   };
   if (c.image) ld.image = httpsUrl(c.image);
@@ -291,7 +305,7 @@ export function courseLd(c, hi) {
   }
   return {
     '@context': 'https://schema.org',
-    '@graph': [ld, {
+    '@graph': [ld, orgNode(hi), {
       '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [
         { '@type': 'ListItem', position: 1, name: hi ? 'होम' : 'Home', item: home + '/' },
         { '@type': 'ListItem', position: 2, name: hi ? 'कोर्स' : 'Courses', item: home + '/courses/' },
@@ -413,7 +427,7 @@ export function postLd(b, full) {
     if (b.authorRole) ld.author.jobTitle = b.authorRole;
   }
   ld.publisher = full
-    ? { '@type': 'Organization', '@id': SITE + '/#org', name: 'Stra', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo-512.png', width: 512, height: 512 } }
+    ? orgNode(b.language === 'hi')
     : { '@id': SITE + '/#org' };
   if (b.category) ld.articleSection = b.category;
   if (b.readMinutes) ld.timeRequired = 'PT' + b.readMinutes + 'M';
@@ -429,7 +443,7 @@ export function blogLd(b) {
   const hi = b.language === 'hi', home = SITE + (hi ? '/hi' : ''), url = blogUrl(b);
   return {
     '@context': 'https://schema.org',
-    '@graph': [postLd(b, true), {
+    '@graph': [postLd(b, true), orgNode(hi), {
       '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [
         { '@type': 'ListItem', position: 1, name: hi ? 'होम' : 'Home', item: home + '/' },
         { '@type': 'ListItem', position: 2, name: hi ? 'ब्लॉग' : 'Blogs', item: home + '/blogs/' },

@@ -283,7 +283,7 @@
     if (c.acharya) run.instructor = { '@type': 'Person', name: c.acharya };
     var item = {
       '@type': 'Course', '@id': url + '#course', url: url, name: c.title, description: describe(c),
-      provider: { '@type': 'Organization', '@id': 'https://stralive.com/#org', name: 'Stra', url: 'https://stralive.com/' },
+      provider: { '@id': 'https://stralive.com/#org' },
       hasCourseInstance: run
     };
     if (c.thumbnail) item.image = c.thumbnail.charAt(0) === '/' ? 'https://stralive.com' + c.thumbnail : c.thumbnail;
