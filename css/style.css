@@ -1353,6 +1353,10 @@ main .section-head { translate: 0 var(--par, 0px); }
 .course-filter:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
 .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .course, .course-skel { min-width: 0; }
+/* home page: the last, shorter row of cards sits in the middle instead of leaning left */
+[data-courses="featured"] .course-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+[data-courses="featured"] .course, [data-courses="featured"] .course-skel { flex: 0 1 calc((100% - 40px) / 3); }
+[data-courses="featured"] .course-empty { flex: 1 1 100%; }
 .course-link {
   display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit;
   border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line-soft);
@@ -1411,11 +1415,14 @@ main .section-head { translate: 0 var(--par, 0px); }
 .course-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius-lg); }
 .course-note { margin-top: 18px; color: var(--muted); font-size: .85rem; }
 @media (max-width: 980px) { .course-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 980px) { [data-courses="featured"] .course, [data-courses="featured"] .course-skel { flex-basis: calc((100% - 20px) / 2); } }
 @media (max-width: 640px) {
   .course-head { margin-bottom: 28px; }
   /* phones: one row you can swipe, the next card peeks in */
   .course-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; }
   .course-grid::-webkit-scrollbar { display: none; }
+  [data-courses="featured"] .course-grid { display: grid; flex-wrap: nowrap; }
+  [data-courses="featured"] .course, [data-courses="featured"] .course-skel { flex: none; }
   .course, .course-skel { scroll-snap-align: start; }
   .course-empty { grid-column: auto; }
   /* a message in place of the cards takes the full width */
