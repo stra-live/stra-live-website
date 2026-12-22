@@ -649,9 +649,11 @@
   "Resume from the exact second, and see what you watched.": "ठीक उसी सेकंड से आगे देखें, और जो देखा उसकी लिस्ट पाएँ।",
   "Screens from the Stra app. Course names, prices and numbers are sample data.": "ये Stra ऐप की स्क्रीन हैं। कोर्स के नाम, कीमत और नंबर सिर्फ़ सैंपल हैं।",
   "See the rating, chapters, lessons and free previews before you enroll.": "कोर्स लेने से पहले रेटिंग, अध्याय, पाठ और मुफ़्त प्रीव्यू देख लें।",
+  "The Stra Acharya home screen with earnings, students, live courses and doubts to answer": "Stra Acharya की होम स्क्रीन, कमाई, स्टूडेंट्स, लाइव कोर्स और जवाब बाकी सवालों के साथ",
   "The Stra home screen with a featured story, lessons to continue and enrolled courses": "Stra की होम स्क्रीन, एक खास कथा, आगे देखने वाले पाठ और आपके कोर्स के साथ",
   "The lesson list of a course, with what you will learn and free preview lessons marked": "एक कोर्स के पाठ की लिस्ट, क्या सीखेंगे और कौन-से पाठ मुफ़्त हैं",
   "The progress screen with a course to resume and the watch history": "प्रगति स्क्रीन, आगे देखने वाला कोर्स और वॉच हिस्ट्री",
+  "The search screen with category chips and a list of courses with ratings and prices": "सर्च स्क्रीन, कैटेगरी और रेटिंग व कीमत के साथ कोर्स की लिस्ट",
   "Your progress": "आपकी प्रगति",
   "Done today": "आज पूरा",
   "Keep it going!": "इसे जारी रखें!",
@@ -673,6 +675,7 @@
   "Backend Lead": "बैकएंड लीड",
   "The Stra app, moving through its home, search, course, lessons and progress screens": "Stra ऐप, जो अपनी होम, खोज, कोर्स, पाठ और प्रगति स्क्रीन दिखाता है",
   "The Stra app, moving through a course page, its lessons, your progress, the home screen and search": "Stra ऐप, जो कोर्स पेज, उसके पाठ, आपकी प्रगति, होम स्क्रीन और खोज दिखाता है",
+  "The Stra Acharya app home screen, with earnings, students, live courses and doubts to answer": "Stra Acharya ऐप की होम स्क्रीन, जिसमें कमाई, स्टूडेंट्स, लाइव कोर्स और जवाब बाकी सवाल हैं",
   "Krishna's teachings to Arjuna, explained simply, one chapter at a time.": "श्रीकृष्ण ने अर्जुन को जो सिखाया, आसान भाषा में, एक-एक अध्याय करके।",
   "(120)": "(120)",
   "1.2k learners": "1.2k स्टूडेंट्स",
@@ -1073,10 +1076,7 @@
   "Blogs on this topic": "इस विषय के ब्लॉग",
   "Read Stra's blogs on this topic: stories, meanings and simple guides from Stra's Acharyas.": "इस विषय पर Stra के ब्लॉग पढ़ें: Stra के आचार्यों से कहानियाँ, अर्थ और आसान गाइड।",
   "Stories, meanings and simple guides on this topic, from Stra's Acharyas.": "इस विषय पर Stra के आचार्यों से कहानियाँ, अर्थ और आसान गाइड।",
-  "On this website we use Google Analytics to count visits and see which pages are read. It does not collect your name or contact details, and we shorten IP addresses. It does not run if your browser sends a \"Do Not Track\" signal.": "इस वेबसाइट पर हम विज़िट गिनने और यह देखने के लिए गूगल एनालिटिक्स इस्तेमाल करते हैं कि कौन से पेज पढ़े जाते हैं। यह आपका नाम या संपर्क विवरण इकट्ठा नहीं करता, और हम IP पते छोटे कर देते हैं। अगर आपका ब्राउज़र \"डू नॉट ट्रैक\" संकेत भेजता है तो यह चलता ही नहीं।",
-  "The search screen with category chips and a list of courses with prices": "सर्च स्क्रीन, कैटेगरी और कीमत के साथ कोर्स की लिस्ट",
-  "The Stra Acharya home screen with live courses, lessons and a button to create a new course": "Stra Acharya की होम स्क्रीन, लाइव कोर्स, पाठ और नया कोर्स बनाने के बटन के साथ",
-  "The Stra Acharya app home screen, with live courses, lessons and a button to create a new course": "Stra Acharya ऐप की होम स्क्रीन, लाइव कोर्स, पाठ और नया कोर्स बनाने के बटन के साथ"
+  "On this website we use Google Analytics to count visits and see which pages are read. It does not collect your name or contact details, and we shorten IP addresses. It does not run if your browser sends a \"Do Not Track\" signal.": "इस वेबसाइट पर हम विज़िट गिनने और यह देखने के लिए गूगल एनालिटिक्स इस्तेमाल करते हैं कि कौन से पेज पढ़े जाते हैं। यह आपका नाम या संपर्क विवरण इकट्ठा नहीं करता, और हम IP पते छोटे कर देते हैं। अगर आपका ब्राउज़र \"डू नॉट ट्रैक\" संकेत भेजता है तो यह चलता ही नहीं।"
  },
  "keep": [
   "Ramapanchayan, Raja Ravi Varma (Lithograph)",
