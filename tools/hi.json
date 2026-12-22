@@ -1080,7 +1080,10 @@
   "Banner and link preview:": "बैनर और लिंक प्रीव्यू:",
   ", Unknown artist, about 1830, British Museum collection. Public domain.": ", कलाकार का नाम पता नहीं, लगभग 1830, ब्रिटिश म्यूज़ियम का संग्रह। पब्लिक डोमेन।",
   "Yoga blog cover:": "योग ब्लॉग का कवर:",
-  ", Company School painting, early 19th century, British Museum collection. Public domain.": ", कंपनी स्कूल की पेंटिंग, 19वीं सदी की शुरुआत, ब्रिटिश म्यूज़ियम का संग्रह। पब्लिक डोमेन।"
+  ", Company School painting, early 19th century, British Museum collection. Public domain.": ", कंपनी स्कूल की पेंटिंग, 19वीं सदी की शुरुआत, ब्रिटिश म्यूज़ियम का संग्रह। पब्लिक डोमेन।",
+  "When you sign up for the launch announcement": "जब आप लॉन्च की सूचना के लिए साइन अप करते हैं",
+  "Your name, mobile number and email, used to tell you when the app is live and, if you tick the box, to send you offers by email, WhatsApp and SMS. This is a separate list, not an app account.": "आपका नाम, मोबाइल नंबर और ईमेल। इनका इस्तेमाल ऐप लाइव होने पर आपको बताने के लिए होता है, और अगर आप बॉक्स चुनते हैं तो ईमेल, व्हाट्सऐप और SMS से ऑफ़र भेजने के लिए। यह एक अलग लिस्ट है, ऐप अकाउंट नहीं।",
+  "Every email from us has an unsubscribe link; for WhatsApp or SMS, reply STOP or write to": "हमारे हर ईमेल में सदस्यता छोड़ने का लिंक होता है। व्हाट्सऐप या SMS के लिए STOP लिखकर जवाब दें, या यहाँ लिखें:"
  },
  "keep": [
   "Ramapanchayan, Raja Ravi Varma (Lithograph)",
@@ -1132,6 +1135,7 @@
   "Stra Live",
   "Matraa Online Consultants Private Limited",
   "Krishna Arjuna Gita",
-  "Bharadwaja"
+  "Bharadwaja",
+  "info@stralive.com"
  ]
 }
