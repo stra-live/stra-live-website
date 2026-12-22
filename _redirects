@@ -3,6 +3,8 @@
 # Old links, /blogs/post/<slug>, move to the clean one.
 /blogs/post/:slug      /blogs/:slug                301
 /hi/blogs/post/:slug   /hi/blogs/:slug             301
+/blogs/category/:slug      /blogs/category/index.html      200
+/hi/blogs/category/:slug   /hi/blogs/category/index.html   200
 /blogs/:slug           /blogs/post/index.html      200
 /hi/blogs/:slug        /hi/blogs/post/index.html   200
 

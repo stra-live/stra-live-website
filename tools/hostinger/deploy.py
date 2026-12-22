@@ -214,9 +214,9 @@ def merge(old, ours):
 
 
 def stand_in(rel):
-    """The page that shows "not found" for a course or blog that is gone."""
-    m = re.match(r'(hi/)?(courses|blogs)/_page/[^/]+\.html$', rel)
-    return (m.group(1) or '') + {'courses': 'courses/course/index.html', 'blogs': 'blogs/post/index.html'}[m.group(2)] if m else None
+    """The page that shows "not found" for a course, blog or blog topic that is gone."""
+    m = re.match(r'(hi/)?(courses|blogs/category|blogs)/_page/[^/]+\.html$', rel)
+    return (m.group(1) or '') + {'courses': 'courses/course/index.html', 'blogs': 'blogs/post/index.html', 'blogs/category': 'blogs/category/index.html'}[m.group(2)] if m else None
 
 
 def order(rel):

@@ -9,6 +9,9 @@
    - <section data-blogs data-limit="4">  home page: the newest blogs
    - <section data-blog-list>             /blogs/: every blog, newest first,
                                           with topic filters
+   - <section data-blog-list data-blog-topic>
+                                          /blogs/category/<topic>/: the blogs of
+                                          one topic (same rules as lib/render.js)
    - <article data-blog-post>             /blogs/<slug>: one blog
                                           /blogs/post/?preview=<token>: an
                                           unpublished blog, for admins to check
@@ -38,6 +41,34 @@
   // The API sends one of these six topics, in English. The Hindi pages show them in Hindi.
   var TOPIC_HI = { 'Scripture': 'शास्त्र', 'Deity': 'भगवान', 'Festival': 'त्योहार', 'Tradition': 'परंपरा', 'Daily practice': 'रोज़ की आदत', 'Other': 'अन्य' };
   function topic(c) { return hi && TOPIC_HI[c] ? TOPIC_HI[c] : c; }
+  // a topic's address: /blogs/category/<name in lower case>/ (catSlug() in lib/render.js)
+  var NOT_WORD;
+  try { NOT_WORD = new RegExp('[^\\p{L}\\p{M}\\p{N}]+', 'gu'); } catch (e) { NOT_WORD = /[^a-z0-9\u0900-\u097f]+/g; }
+  function catSlug(name) { return String(name || '').trim().toLowerCase().replace(NOT_WORD, '-').replace(/^-+|-+$/g, ''); }
+  function catHref(name) { return BASE + LANG + '/blogs/category/' + encodeURIComponent(catSlug(name)) + '/'; }
+  // the same words as topicWords() in lib/render.js
+  function topicWords(name) {
+    var t = topic(name);
+    return hi ? {
+      name: t, title: t + ' पर ब्लॉग, सनातन धर्म', h1: t + ' ब्लॉग', lead: t + ' विषय के सभी ब्लॉग, सबसे नए पहले।'
+    } : {
+      name: t, title: t + ' blogs on Sanatan Dharma', h1: t + ' blogs', lead: 'Every Stra blog filed under ' + t + ', newest first.'
+    };
+  }
+  // the links to the topic pages under the blog cards; current: the topic shown now ('' on /blogs/)
+  function fillTopics(nav, all, current) {
+    if (!nav) return;
+    var seen = {}, names = [];
+    all.forEach(function (b) { var k = catSlug(b.category); if (k && !seen[k]) { seen[k] = 1; names.push(b.category); } });
+    names.sort();
+    var links = names.filter(function (n) { return catSlug(n) !== current; });
+    if (!links.length && !current) return;
+    nav.textContent = '';
+    nav.appendChild(el('span', 'blog-topics-label', current ? L('More topics', 'और विषय') : L('Browse by topic', 'विषय के अनुसार देखें')));
+    if (current) { var all_ = el('a', null, L('All blogs', 'सारे ब्लॉग')); all_.href = BASE + LANG + '/blogs/'; nav.appendChild(all_); }
+    links.forEach(function (n) { var a = el('a', null, topic(n)); a.href = catHref(n); nav.appendChild(a); });
+    nav.hidden = false;
+  }
 
   /* ---------- Reading the API ---------- */
   function str(v) { return typeof v === 'string' ? v.trim() : ''; }
@@ -86,9 +117,9 @@
     });
   }
   // every approved blog, newest first: pages of 100 (the most the API allows)
-  function loadAll() {
+  function loadAll(lang) {
     function page(n, got) {
-      return getJSON(API + '/blogs?language=' + BLOG_LANG + '&size=100&page=' + n).then(function (j) {
+      return getJSON(API + '/blogs?language=' + (lang || BLOG_LANG) + '&size=100&page=' + n).then(function (j) {
         got = got.concat(blogsOf(j));
         return j && j.page && j.page.hasNext && n < 19 ? page(n + 1, got) : got;
       });
@@ -115,7 +146,8 @@
     var m = b.readMinutes || Math.max(1, Math.round(textOf(b.content).split(/\s+/).filter(Boolean).length / 200));
     return m + L(' min read', ' मिनट में पढ़ें');
   }
-  function postPath(slug) { return LANG + '/blogs/' + encodeURIComponent(slug); }
+  // a blog has one address, in its own language (lang: the blog's language; none: this page's)
+  function postPath(slug, lang) { return (lang ? (lang === 'hi' ? '/hi' : '') : LANG) + '/blogs/' + encodeURIComponent(slug); }
   // the one public address of a blog: in the blog's own language, whichever page shows it
   function canonicalUrl(b) { return SITE + (b.language === 'hi' ? '/hi' : '') + '/blogs/' + encodeURIComponent(b.slug); }
   function postUrl(b) { return BASE + postPath(b.slug); }
@@ -142,9 +174,10 @@
     var m = el('div', cls);
     if (b.cover) {
       var img = el('img');
-      img.src = b.cover; img.alt = ''; img.decoding = 'async';
-      if (!eager) img.loading = 'lazy';
-      img.width = 640; img.height = 360;
+      // eager: the picture on top of a blog: loads first, described by the blog's title (a card's picture is only decoration)
+      img.src = b.cover; img.alt = eager ? b.title : ''; img.decoding = 'async';
+      if (eager) img.setAttribute('fetchpriority', 'high'); else img.loading = 'lazy';
+      img.width = eager ? 1280 : 640; img.height = eager ? 720 : 360;
       img.onerror = function () { img.remove(); m.classList.add('no-img'); };
       m.appendChild(img);
     } else m.classList.add('no-img');
@@ -195,7 +228,10 @@
   if (home) {
     var hGrid = home.querySelector('.blog-grid');
     var LIMIT = Math.min(100, parseInt(home.getAttribute('data-limit'), 10) || 4);
-    (API ? getJSON(API + '/blogs?language=' + BLOG_LANG + '&size=' + LIMIT).then(blogsOf) : Promise.reject()).then(function (all) {
+    // no Hindi blogs yet: the Hindi page shows the English ones
+    (API ? getJSON(API + '/blogs?language=' + BLOG_LANG + '&size=' + LIMIT).then(blogsOf).then(function (a) {
+      return a.length || !hi ? a : getJSON(API + '/blogs?language=en&size=' + LIMIT).then(blogsOf);
+    }) : Promise.reject()).then(function (all) {
       // no blogs yet: keep the section, with a short note in place of the cards
       if (!all.length) { msgBox(hGrid, NO_BLOGS); return; }
       hGrid.textContent = '';
@@ -208,15 +244,44 @@
   if (list) {
     var lGrid = list.querySelector('.blog-grid');
     var bar = list.querySelector('.blog-filters');
-    (API ? loadAll() : Promise.reject()).then(function (all) {
+    var topicsNav = list.querySelector('[data-blog-topics]');
+    // /blogs/category/<topic>/: only the blogs of this topic
+    var onTopic = list.hasAttribute('data-blog-topic'), topicSlug = '';
+    if (onTopic) {
+      var tm = location.pathname.match(/\/blogs\/category\/([^/]+)\/?$/);
+      try { topicSlug = tm ? decodeURIComponent(tm[1]).trim().toLowerCase() : ''; } catch (e) { topicSlug = ''; }
+    }
+    var fellBack = false;
+    (API ? loadAll().then(function (a) {
+      if (a.length || !hi || onTopic) return a;
+      fellBack = true;
+      return loadAll('en');
+    }) : Promise.reject()).then(function (everything) {
+      var all = onTopic ? everything.filter(function (b) { return catSlug(b.category) === topicSlug; }) : everything;
       lGrid.textContent = '';
       lGrid.removeAttribute('aria-busy');
+      if (fellBack && everything.length && !list.querySelector('[data-lang-note]')) {
+        var note = el('p', 'course-note', 'अभी हिंदी में ब्लॉग नहीं हैं। ये ब्लॉग अंग्रेज़ी में हैं।');
+        note.setAttribute('data-lang-note', '');
+        lGrid.parentNode.insertBefore(note, lGrid);
+      }
+      if (onTopic) {
+        var w = all.length ? topicWords(all[0].category) : null;
+        var h1 = document.getElementById('page-title'), crumb = document.querySelector('[data-topic-crumb]'), lead = document.querySelector('[data-topic-lead]');
+        var shown = w ? w.h1 : L('Topic not found', 'विषय नहीं मिला');
+        if (h1) h1.textContent = shown;
+        if (crumb) crumb.textContent = w ? w.name : shown;
+        if (lead) lead.textContent = w ? w.lead : L('There are no blogs on this topic yet, or the link is not complete.', 'इस विषय में अभी कोई ब्लॉग नहीं है, या लिंक अधूरा है।');
+        document.title = (w ? w.title : shown) + ' | Stra';
+      }
+      // the topic pages of a language only list that language's blogs, so there are none to link to when English blogs stand in
+      if (!fellBack) fillTopics(topicsNav, everything, onTopic ? topicSlug : '');
       if (!all.length) {
         msgBox(lGrid, NO_BLOGS);
         return;
       }
       all.forEach(function (b, i) { lGrid.appendChild(card(b, i === 0)); });
-      writeLd(function (graph) { graph[0].blogPost = all.map(function (b) { return postLd(b, false); }); });
+      if (!onTopic) writeLd(function (graph) { graph[0].blogPost = all.map(function (b) { return postLd(b, false); }); });
       // topic filters, only when there is more than one topic
       var cats = [];
       all.forEach(function (b) { if (b.category && cats.indexOf(b.category) < 0) cats.push(b.category); });
@@ -303,7 +368,9 @@
         if (!b || !b.title) return notFound();
         showPost(b, false);
         // three other blogs under the post
-        getJSON(API + '/blogs?language=' + BLOG_LANG + '&size=4').then(blogsOf).then(function (all) {
+        getJSON(API + '/blogs?language=' + BLOG_LANG + '&size=4').then(blogsOf).then(function (a) {
+          return a.length || !hi ? a : getJSON(API + '/blogs?language=en&size=4').then(blogsOf);
+        }).then(function (all) {
           showMore(all.filter(function (x) { return x.slug !== b.slug; }).slice(0, 3));
         }).catch(function () { showMore([]); });
       }).catch(function (e) {
@@ -473,7 +540,9 @@
     var langBtn = document.querySelector('.lang-btn');
     if (langBtn) {
       var lh = langBtn.getAttribute('href').split('?')[0];
-      langBtn.setAttribute('href', preview ? lh + location.search : lh.replace(/\/blogs\/post\/.*$/, '/blogs/' + encodeURIComponent(b.slug)));
+      // on a page in the blog's own language the other language's button goes to that language's list of blogs;
+      // on a page in the other language it goes to the blog's own page
+      langBtn.setAttribute('href', preview ? lh + location.search : BASE + (b.language === BLOG_LANG ? (hi ? '' : '/hi') + '/blogs/' : postPath(b.slug, b.language)));
     }
 
     if (preview) {
@@ -491,6 +560,18 @@
     inLang(titleEl, b).textContent = b.title;
     if (crumb) crumb.textContent = b.title;
     if (b.excerpt) { inLang(leadEl, b).textContent = b.excerpt; leadEl.hidden = false; } else leadEl.hidden = true;
+    // a blog in the other language than the page's: a note, and a link to the blog's own page (langNote() in lib/render.js)
+    var oldNote = document.querySelector('.blog-post-wrap [data-lang-note]');
+    if (oldNote) oldNote.remove();
+    if (!preview && b.language !== BLOG_LANG) {
+      var ln = el('p', 'course-note', hi ? 'यह ब्लॉग अंग्रेज़ी में लिखा गया है। ' : 'This blog is written in Hindi. ');
+      ln.setAttribute('data-lang-note', '');
+      var lk = el('a', null, hi ? 'Read it on the English page' : 'हिंदी पेज पर पढ़ें');
+      lk.href = BASE + postPath(b.slug, b.language);
+      lk.lang = b.language;
+      ln.appendChild(lk);
+      metaEl.parentNode.insertBefore(ln, metaEl);
+    }
     metaEl.textContent = '';
     var ml = metaLine(b, true);
     while (ml.firstChild) metaEl.appendChild(ml.firstChild);

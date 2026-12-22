@@ -4,7 +4,9 @@
   var hi = root.lang === 'hi';
   function L(en, h) { return hi ? h : en; }
   // motion is off if the device asks for it, or if the visitor chose "Stop animations"
-  var reduced = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || root.classList.contains('a11y-still');
+  var reduced = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || root.classList.contains('a11y-still')
+    // a blog article is for reading: no reveals, no moving headings, no 3D background
+    || !!document.querySelector('[data-blog-post]');
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (reduced) root.classList.add('reduce-motion');
 

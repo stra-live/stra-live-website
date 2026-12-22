@@ -25,7 +25,7 @@ if (server && !/^https:\/\/[a-z0-9.-]+$/i.test(server)) throw new Error('STRA_AP
 if (server) process.env.STRA_API_SERVER = server; else delete process.env.STRA_API_SERVER;
 
 // only what visitors need; a new top-level file or folder has to be added here
-const SITE_FILES = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'google5c637905370de35b.html', 'dbdf91e28d9bd74f4ca39d38f376c9ac.txt', '.htaccess', 'assets', 'css', 'js', 'hi',
+const SITE_FILES = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'sitemap-pages.xml', 'sitemap-blog-categories.xml', 'sitemap-blogs.xml', 'site.webmanifest', 'google5c637905370de35b.html', 'dbdf91e28d9bd74f4ca39d38f376c9ac.txt', '.htaccess', 'assets', 'css', 'js', 'hi',
   'about', 'accessibility', 'acharya', 'blogs', 'contact', 'courses', 'credits', 'delete-account', 'faq', 'how-it-works', 'learn',
   'privacy', 'refund-policy', 'team', 'terms'];
 const NOT_SITE = ['README.md', '_redirects', 'netlify', 'tools'];
@@ -101,7 +101,7 @@ const blogs = (await Promise.all(['en', 'hi'].map((l) => retry('Blogs', () => li
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const SLUG = /^[\p{L}\p{M}\p{N}_-]{1,180}$/u;
-const counts = { courses: 0, blogs: 0 };
+const counts = { courses: 0, blogs: 0, topics: 0 };
 const jobs = [];
 const results = new Map();
 const put = (to, fn, url, from, kind) => jobs.push(async () => {
@@ -123,20 +123,28 @@ for (const hi of ['', '/hi']) {
     if (SLUG.test(b.slug)) put(dir + 'blogs/_page/' + b.slug + '.html', blogFn, hi + '/blogs/' + encodeURIComponent(b.slug), dir + 'blogs/post/index.html', 'blogs');
   }
 }
-put('sitemap.xml', sitemapFn, '/sitemap.xml', 'sitemap.xml');
+for (const f of ['sitemap-pages.xml', 'sitemap-blog-categories.xml', 'sitemap-blogs.xml', 'sitemap.xml']) put(f, sitemapFn, '/' + f, f);
+// the topic pages (/blogs/category/<topic>/): one finished page for every topic that has blogs, in each language
+for (const hi of [false, true]) {
+  const dir = hi ? 'hi/' : '';
+  for (const c of lib.categoriesOf(blogs.filter((b) => (b.language === 'hi') === hi))) {
+    if (SLUG.test(c.slug)) put(dir + 'blogs/category/_page/' + c.slug + '.html', blogFn, lib.catPath(c.name, hi), dir + 'blogs/category/index.html', 'topics');
+  }
+}
 await inTurn(jobs);
 for (const [to, html] of results) write(to, html);
 
+
 // The pages behind a course or blog that has no finished page yet. The browser fills them in;
 // search engines wait for the finished page, which the next build adds.
-for (const p of ['courses/course', 'hi/courses/course', 'blogs/post', 'hi/blogs/post']) write(p + '/index.html', lib.noindex(read(p + '/index.html')));
+for (const p of ['courses/course', 'hi/courses/course', 'blogs/post', 'hi/blogs/post', 'blogs/category', 'hi/blogs/category']) write(p + '/index.html', lib.noindex(read(p + '/index.html')));
 
 /* ---------- last checks ---------- */
 const problems = [];
 for (const p of pages()) {
   const html = read(p);
   for (const m of html.matchAll(/\b(?:href|src)="(\/(?:assets|css|js)\/[^"?#]+)/g)) if (!fs.existsSync(file(m[1]))) problems.push(p + ' needs ' + m[1]);
-  if (/^(hi\/)?(index|(about|acharya|learn|team|faq|contact|courses|blogs|how-it-works)\/index|(courses|blogs)\/_page\/.+)\.html$/.test(p) && /<meta name="robots" content="[^"]*noindex/.test(html)) problems.push(p + ' is hidden from search engines');
+  if (/^(hi\/)?(index|(about|acharya|learn|team|faq|contact|courses|blogs|how-it-works)\/index|(courses|blogs|blogs\/category)\/_page\/.+)\.html$/.test(p) && /<meta name="robots" content="[^"]*noindex/.test(html)) problems.push(p + ' is hidden from search engines');
 }
 if (problems.length) throw new Error('The build is not right:\n' + [...new Set(problems)].join('\n'));
-console.log('Built ' + pages().length + ' pages: ' + counts.courses + ' course pages and ' + counts.blogs + ' blog pages, in both languages');
+console.log('Built ' + pages().length + ' pages: ' + counts.courses + ' course pages and ' + counts.blogs + ' blog pages and ' + counts.topics + ' blog topic pages, in both languages');

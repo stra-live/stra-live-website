@@ -50,9 +50,22 @@ def moves(path, to, **more):
     expect(code == 301 and urllib.parse.urljoin(LIVE, re.sub(r'^https?://(localhost|127\.0\.0\.1)(:\d+)?', '', where)) == LIVE + to, '%s answers %s %s, not a move to %s' % (path, code, where, to))
 
 
+# sitemap.xml is the index of three sitemaps: the pages, the blog topics and the blogs
 code, _, xml = get('/sitemap.xml')
-urls = re.findall(r'<loc>([^<]+)</loc>', xml)
-expect(code == 200 and len(urls) >= 20, 'sitemap.xml is not right')
+parts = re.findall(r'<loc>([^<]+)</loc>', xml)
+expect(code == 200 and '<sitemapindex' in xml and [p[len(LIVE):] for p in parts] == ['/sitemap-pages.xml', '/sitemap-blog-categories.xml', '/sitemap-blogs.xml'],
+       'sitemap.xml is not the index of the three sitemaps')
+urls = []
+for part in parts:
+    pcode, _, body = get(part[len(LIVE):])
+    found = re.findall(r'<loc>([^<]+)</loc>', body)
+    expect(pcode == 200 and '<urlset' in body and found, part + ' is not right')
+    if part.endswith(('sitemap-blog-categories.xml', 'sitemap-blogs.xml')):
+        # the exact time of the last edit, like 2026-12-20T00:33:55Z
+        for row in re.findall(r'<url>(.*?)</url>', body, re.S):
+            expect(re.search(r'<lastmod>\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ</lastmod>', row), part + ' has a row without the time of its last edit: ' + row.strip()[:90])
+    urls += found
+expect(len(urls) >= 20 and len(urls) == len(set(urls)), 'the sitemaps are not right (too few pages, or a page twice)')
 
 
 def page(url):
@@ -77,7 +90,8 @@ with concurrent.futures.ThreadPoolExecutor(8) as pool:
         expect(got[0] == 200, 'link %s answers %s' % (path, got[0]))
 
 course = next((u[len(LIVE):] for u in urls if re.match(LIVE + r'/courses/.', u)), None)
-blog = next((u[len(LIVE):] for u in urls if re.match(LIVE + r'/(hi/)?blogs/.', u)), None)
+blog = next((u[len(LIVE):] for u in urls if re.match(LIVE + r'/(hi/)?blogs/(?!category/).', u)), None)
+topic = next((u[len(LIVE):] for u in urls if re.match(LIVE + r'/(hi/)?blogs/category/.', u)), None)
 if course:
     cid = course[-36:]
     expect('data-ssr' in status('/courses/another-title-' + cid, 200)[2], 'a course with another title is not found by its id')
@@ -87,7 +101,10 @@ if blog:
     moves('/blogs/post/' + slug, '/blogs/' + slug)
     moves('/hi/blogs/post/?p=' + slug, '/hi/blogs/' + slug)
     expect('"blog-post" data-ssr' not in status('/blogs/' + slug + '?preview=x', 200)[2] and 'noindex' in status('/blogs/' + slug + '?preview=x', 200)[2], 'a preview shows the finished page')
-for path in ('/courses/x-00000000-0000-4000-8000-000000000000', '/blogs/a-blog-that-is-new'):
+if topic:
+    expect('data-ssr' in status(topic, 200)[2], topic + ' is not a finished page')
+moves('/blogs/category/', '/blogs/')
+for path in ('/courses/x-00000000-0000-4000-8000-000000000000', '/blogs/a-blog-that-is-new', '/blogs/category/a-topic-that-is-new'):
     expect('noindex' in status(path, 200)[2], path + ' should not be indexed')
 status('/blogs/post/?preview=x', 200)
 for path in ('/no-such-page', '/courses/no-such-page', '/hi/no-such-page/'):

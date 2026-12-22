@@ -24,6 +24,14 @@ RewriteRule ^(hi/)?blogs/post/?$ /$1blogs/%1 [R=301,L,NE,QSD]
 RewriteCond $2 !=index.html
 RewriteRule ^(hi/)?blogs/post/([^/]+)/?$ /$1blogs/$2 [R=301,L]
 
+# A blog topic: /blogs/category/<topic>/, the finished page or (a new topic) the page that the browser fills in
+RewriteRule ^(hi/)?blogs/category/?$ /$1blogs/ [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1blogs/category/_page/$2.html -f
+RewriteRule ^(hi/)?blogs/category/([^/]+?)/?$ /$1blogs/category/_page/$2.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(hi/)?blogs/category/([^/]+?)/?$ /$1blogs/category/index.html [L]
+
 # One blog: the finished page, or (a new blog, or a preview) the page that the browser fills in
 RewriteCond %{QUERY_STRING} !(^|&)preview=
 RewriteCond %{DOCUMENT_ROOT}/$1blogs/_page/$2.html -f

@@ -19,7 +19,10 @@ SITE = 'https://stralive.com'
 def main():
     site = pathlib.Path(sys.argv[1])
     key = next(p.stem for p in site.glob('*.txt') if re.fullmatch(r'[0-9a-f]{32}', p.stem))
-    known = set(re.findall(r'<loc>([^<]+)</loc>', (site / 'sitemap.xml').read_text(encoding='utf-8')))
+    # sitemap.xml only lists the three sitemaps (pages, blog topics, blogs): the pages are in those
+    known = set()
+    for name in ('sitemap-pages.xml', 'sitemap-blog-categories.xml', 'sitemap-blogs.xml'):
+        known |= set(re.findall(r'<loc>([^<]+)</loc>', (site / name).read_text(encoding='utf-8')))
     if sys.argv[2] == '--all':
         urls = known
     else:

@@ -1,7 +1,7 @@
 /* Stra – 3D hero stage: orbiting mandala rings and rising diya sparks (the golden lotus is hidden with data-stage-nolotus).
    Three.js loads from a CDN after the page. If it cannot load, or WebGL is off, the page looks the same without it. */
 const canvas = document.querySelector('.stage3d');
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still') || !!document.querySelector('[data-blog-post]');
 
 // Three.js is fetched only after the page has fully loaded and the browser is idle, so it never slows the page down.
 function boot() {
@@ -10,6 +10,7 @@ function boot() {
     .catch(() => canvas.remove());
 }
 function whenIdle() { (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(boot, { timeout: 2000 }); }
+if (canvas && reduced) canvas.remove();
 if (canvas && !reduced) {
   if (document.readyState === 'complete') whenIdle();
   else window.addEventListener('load', whenIdle, { once: true });

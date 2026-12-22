@@ -101,16 +101,18 @@ export function emptyGrid(html, marker, gridClass, note) {
 }
 // The page for a course or blog that does not exist: same words as in js/course.js and js/blogs.js
 export function notFound(html, kind, hi) {
-  const blog = kind === 'blog';
-  const title = blog ? (hi ? 'ब्लॉग नहीं मिला' : 'Blog not found') : (hi ? 'कोर्स नहीं मिला' : 'Course not found');
-  const note = blog
+  const blog = kind === 'blog', topicPage = kind === 'topic';
+  const title = topicPage ? (hi ? 'विषय नहीं मिला' : 'Topic not found') : blog ? (hi ? 'ब्लॉग नहीं मिला' : 'Blog not found') : (hi ? 'कोर्स नहीं मिला' : 'Course not found');
+  const note = topicPage ? (hi ? 'इस विषय में अभी कोई ब्लॉग नहीं है, या लिंक अधूरा है।' : 'There are no blogs on this topic yet, or the link is not complete.')
+    : blog
     ? (hi ? 'हो सकता है यह ब्लॉग हटा दिया गया हो, या अभी पब्लिश न हुआ हो।' : 'This blog may have been removed, or it is not published yet.')
     : (hi ? 'हो सकता है यह कोर्स हटा दिया गया हो, या लिंक अधूरा हो।' : 'This course may have been removed, or the link is not complete.');
   return noindex(html)
     .replace(/<title>[^<]*<\/title>/, '<title>' + title + ' | Stra</title>')
     .replace(/\n *<link rel="(?:canonical|alternate)"[^>]*>/g, '')
     .replace(/<h1 id="page-title">[^<]*<\/h1>/, '<h1 id="page-title">' + title + '</h1>')
-    .replace(/(<li aria-current="page" data-(?:blog|course)-crumb>)[^<]*/, '$1' + title)
+    .replace(/(<li aria-current="page" data-(?:blog|course|topic)-crumb>)[^<]*/, '$1' + title)
+    .replace(/(<p class="lead" data-topic-lead>)[^<]*/, '$1' + note)
     .replace(/(<p class="lead blog-post-lead") hidden><\/p>/, '$1>' + note + '</p>')
     .replace(/<article class="cd" data-course aria-busy="true">[\s\S]*?<\/article>/, '<article class="cd is-empty" data-course><p class="course-empty">' + note + '</p></article>')
     .replace(/(<article class="blog-post" data-blog-post) aria-busy="true">/, '$1>')
@@ -388,6 +390,53 @@ export async function allBlogs(lang) {
 }
 // the blog's own language decides its one public address, whichever page shows it
 export function blogUrl(b) { return SITE + (b.language === 'hi' ? '/hi' : '') + '/blogs/' + encodeURIComponent(b.slug); }
+
+/* ---------- blog topics (categories) ----------
+   The API gives each blog one topic name (Deity, Scripture, ...). A topic has its own page,
+   /blogs/category/<name in lower case>/, in each language that has blogs in it. The same rules
+   are in js/blogs.js (catSlug). */
+export const topicName = topic;
+// A blog in the other language than the page's, opened on that page: a note, and a link to the blog's own-language page
+// (the same words in js/blogs.js)
+export function langNote(b, hi) {
+  if ((b.language === 'hi') === hi) return '';
+  const own = (b.language === 'hi' ? '/hi' : '') + '/blogs/' + encodeURIComponent(b.slug);
+  return hi ? '<p class="course-note" data-lang-note>यह ब्लॉग अंग्रेज़ी में लिखा गया है। <a href="' + own + '" lang="en">Read it on the English page</a></p>'
+    : '<p class="course-note" data-lang-note>This blog is written in Hindi. <a href="' + own + '" lang="hi">हिंदी पेज पर पढ़ें</a></p>';
+}
+// Hindi pages with no Hindi blog yet show the English blogs, with this note (same words in js/blogs.js)
+export const fallbackNote = (hi) => hi ? '<p class="course-note" data-lang-note>अभी हिंदी में ब्लॉग नहीं हैं। ये ब्लॉग अंग्रेज़ी में हैं।</p>' : ''; 
+export const catSlug = (name) => String(name || '').trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+export const catPath = (name, hi) => (hi ? '/hi' : '') + '/blogs/category/' + encodeURIComponent(catSlug(name)) + '/';
+// the day a blog was last edited (never earlier than it was published), as a number
+export const blogTime = (b) => Math.max(Date.parse(b.date) || 0, Date.parse(b.updated) || 0);
+// the topics in use, A to Z: { name, slug, count, lastmod: the newest edit of a blog in it }
+export function categoriesOf(blogs) {
+  const by = new Map();
+  for (const b of blogs) {
+    const slug = catSlug(b.category);
+    if (!slug) continue;
+    const c = by.get(slug) || { name: b.category, slug, count: 0, time: 0 };
+    c.count++;
+    c.time = Math.max(c.time, blogTime(b));
+    by.set(slug, c);
+  }
+  return [...by.values()].sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0))
+    .map((c) => ({ name: c.name, slug: c.slug, count: c.count, lastmod: c.time ? new Date(c.time).toISOString() : '' }));
+}
+// The blog list does not say when a blog was last edited; the blog itself does (updatedAt).
+// Fills in `updated` for every blog, a few at a time. A blog that cannot be read is an error, so a wrong date is never written.
+export async function withBlogDates(blogs, at = 6) {
+  const out = blogs.map((b) => ({ ...b }));
+  let next = 0;
+  await Promise.all(Array.from({ length: at }, async () => {
+    while (next < out.length) {
+      const b = out[next++];
+      b.updated = toBlog(await getJSON(API + '/blogs/' + encodeURIComponent(b.slug), 8000)).updated;
+    }
+  }));
+  return out;
+}
 function langAttr(b, hi) { return (b.language === 'hi') !== hi ? ' lang="' + b.language + '"' : ''; }
 // metaLine() in js/blogs.js
 function blogMeta(b, hi, long) {
@@ -397,9 +446,11 @@ function blogMeta(b, hi, long) {
     + (d ? '<time datetime="' + esc(b.date) + '">' + d + (long ? ', ' + time(b.date) : '') + '</time>' : '')
     + '<span>' + mins + (hi ? ' मिनट में पढ़ें' : ' min read') + '</span>';
 }
+// lazy: a card (the picture is only decoration, the title is next to it); not lazy: the picture on top of a blog,
+// which is the first thing seen, so it loads first and has a description (the blog's title)
 function coverHtml(b, lazy) {
   return '<div class="blog-media' + (b.cover ? '' : ' no-img') + '">'
-    + (b.cover ? '<img src="' + esc(b.cover) + '" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : '') + ' width="640" height="360">' : '') + '</div>';
+    + (b.cover ? '<img src="' + esc(b.cover) + '" alt="' + (lazy ? '' : esc(b.title)) + '" decoding="async"' + (lazy ? ' loading="lazy"' : ' fetchpriority="high"') + ' width="' + (lazy ? 640 : 1280) + '" height="' + (lazy ? 360 : 720) + '"' + '>' : '') + '</div>';
 }
 // card() in js/blogs.js
 export function blogCard(b, hi, icons, big) {
@@ -448,6 +499,51 @@ export function blogLd(b) {
         { '@type': 'ListItem', position: 1, name: hi ? 'होम' : 'Home', item: home + '/' },
         { '@type': 'ListItem', position: 2, name: hi ? 'ब्लॉग' : 'Blogs', item: home + '/blogs/' },
         { '@type': 'ListItem', position: 3, name: b.title, item: url }
+      ]
+    }]
+  };
+}
+
+/* ---------- the page of one blog topic: /blogs/category/<topic>/ ----------
+   Same words as topicMeta() in js/blogs.js. */
+export function topicWords(name, hi) {
+  const t = topic(name, hi);
+  return hi ? {
+    name: t, title: t + ' पर ब्लॉग, सनातन धर्म', h1: t + ' ब्लॉग',
+    desc: 'Stra के आचार्यों के ' + t + ' ब्लॉग: सनातन धर्म पर कहानियाँ, अर्थ और आसान गाइड।',
+    lead: t + ' विषय के सभी ब्लॉग, सबसे नए पहले।'
+  } : {
+    name: t, title: t + ' blogs on Sanatan Dharma', h1: t + ' blogs',
+    desc: t + " blogs from Stra's Acharyas: stories, meanings and simple guides on Sanatan Dharma.",
+    lead: 'Every Stra blog filed under ' + t + ', newest first.'
+  };
+}
+// the links to the topic pages, under the blog cards (nav[data-blog-topics] in blogs/index.html and blogs/category/index.html)
+export function topicsNav(blogs, hi, current) {
+  const cats = categoriesOf(blogs).filter((c) => c.slug !== current);
+  const home = (hi ? '/hi' : '') + '/blogs/';
+  if (!cats.length && !current) return '';
+  return '<span class="blog-topics-label">' + (current ? (hi ? 'और विषय' : 'More topics') : (hi ? 'विषय के अनुसार देखें' : 'Browse by topic')) + '</span>'
+    + (current ? '<a href="' + home + '">' + (hi ? 'सारे ब्लॉग' : 'All blogs') + '</a>' : '')
+    + cats.map((c) => '<a href="' + esc(catPath(c.name, hi)) + '">' + esc(topic(c.name, hi)) + '</a>').join('');
+}
+export function fillTopics(html, blogs, hi, current) {
+  const inner = topicsNav(blogs, hi, current);
+  return inner ? html.replace(/<nav class="blog-topics"([^>]*?) data-blog-topics hidden><\/nav>/, (m, attrs) => '<nav class="blog-topics"' + attrs + ' data-blog-topics>' + inner + '</nav>') : html;
+}
+export function topicLd(cat, blogs, hi) {
+  const w = topicWords(cat.name, hi), home = SITE + (hi ? '/hi' : ''), url = SITE + catPath(cat.name, hi);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [{
+      '@type': 'CollectionPage', '@id': url + '#page', url, name: w.title + ' | Stra', description: w.desc, inLanguage: hi ? 'hi-IN' : 'en-IN',
+      isPartOf: { '@id': SITE + '/#website' }, publisher: { '@id': SITE + '/#org' },
+      mainEntity: { '@type': 'ItemList', numberOfItems: blogs.length, itemListElement: blogs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: blogUrl(b) })) }
+    }, orgNode(hi), {
+      '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: hi ? 'होम' : 'Home', item: home + '/' },
+        { '@type': 'ListItem', position: 2, name: hi ? 'ब्लॉग' : 'Blogs', item: home + '/blogs/' },
+        { '@type': 'ListItem', position: 3, name: w.name, item: url }
       ]
     }]
   };
@@ -554,7 +650,7 @@ export function blogPage(html, b, others, hi) {
   put(/<h1 id="page-title">[^<]*<\/h1>/, '<h1 id="page-title"' + lang + '>' + esc(b.title) + '</h1>');
   put(/<li aria-current="page" data-blog-crumb>[^<]*<\/li>/, '<li aria-current="page" data-blog-crumb>' + esc(b.title) + '</li>');
   if (b.excerpt) put(/<p class="lead blog-post-lead" hidden><\/p>/, '<p class="lead blog-post-lead"' + lang + '>' + esc(b.excerpt) + '</p>');
-  put(/<p class="blog-post-meta"><\/p>/, '<p class="blog-post-meta">' + (b.category ? '<span class="blog-cat">' + esc(topic(b.category, hi)) + '</span>' : '')
+  put(/<p class="blog-post-meta"><\/p>/, langNote(b, hi) + '<p class="blog-post-meta">' + (b.category ? '<span class="blog-cat">' + esc(topic(b.category, hi)) + '</span>' : '')
     + blogMeta(b, hi, true) + updated + '</p>' + shareLinks(b, hi, icons, false));
   put(/<article class="blog-post" data-blog-post aria-busy="true">/, '<article class="blog-post" data-blog-post data-ssr' + lang + '>');
   put(/<div class="blog-post-cover"><\/div>/, b.cover ? '<div class="blog-post-cover">' + coverHtml(b, false) + '</div>' : '<div class="blog-post-cover" hidden></div>');

@@ -1485,6 +1485,16 @@ html.reduce-motion .course-skel { animation: none; }
      topics wrap to two rows, the corners follow the buttons instead of cutting into "All" */
   border-radius: 22px; }
 .blog-filters[hidden] { display: none; }
+/* links to the topic pages, under the blog cards */
+.blog-topics { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 40px; }
+.blog-topics[hidden] { display: none; }
+.blog-topics-label { color: var(--muted); font-size: .92rem; margin-right: 4px; }
+.blog-topics a {
+  min-height: 40px; display: inline-flex; align-items: center; padding: 8px 18px; border: 1px solid var(--line); border-radius: var(--radius-pill);
+  background: var(--pill-bg); color: var(--text); font-weight: 600; font-size: .92rem; text-decoration: none; transition: background .2s, color .2s;
+}
+.blog-topics a:hover { background: var(--btn); color: #fff; }
+.blog-topics a:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
 /* one blog */
 .blog-post-wrap { max-width: 760px; }
 .blog-post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; color: var(--muted); font-size: .92rem; margin-top: 18px; margin-left: -14px; clip-path: inset(-6px -6px -6px 14px); }

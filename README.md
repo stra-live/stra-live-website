@@ -42,7 +42,10 @@ netlify/              Netlify edge functions that write courses and blogs into t
 assets/icons.svg      Line icon sprite, used as <svg><use href="/assets/icons.svg#i-name"/></svg>
 assets/img/           Logo, favicon, hero images (WebP + JPG), social share image
 robots.txt        Crawling rules + sitemap link
-sitemap.xml       Pages for search engines (add every new page here; courses and blogs are added by an edge function)
+sitemap.xml       Sitemap index: lists the three sitemaps below
+sitemap-pages.xml Every page (add every new page here; courses are added by an edge function)
+sitemap-blog-categories.xml  Every blog topic, with the time of the last edit of a blog in it (added by the edge function)
+sitemap-blogs.xml Every blog, with the exact time it was last edited (added by the edge function)
 site.webmanifest  App name and icon for browsers
 google….html      Proves to Google Search Console that the site is ours; do not remove or change
 .htaccess         Clean course and blog addresses, non-www redirect, 404 (Hostinger)
@@ -66,7 +69,7 @@ changed. It adds a `?v=` version to those links on every page, so visitors who
 have an older copy cached get the new file straight away.
 
 Each new page also needs its pair of `hreflang` links, an entry in `PAGES` in
-`tools/i18n.py`, and both URLs in `sitemap.xml`.
+`tools/i18n.py`, and both URLs in `sitemap-pages.xml`.
 
 ## Structured data (schema.org)
 
@@ -97,7 +100,7 @@ into the page before it is sent, with the right title, description, canonical li
 | `home.js` | `/`: top courses and newest blogs |
 | `course-meta.js` | `/courses/` and each course |
 | `blog-meta.js` | `/blogs/` and each blog, and the 301 from old blog links |
-| `sitemap.js` | adds every course and blog to `/sitemap.xml` |
+| `sitemap.js` | fills the sitemaps: courses into `/sitemap-pages.xml`, topics into `/sitemap-blog-categories.xml`, blogs into `/sitemap-blogs.xml`, and the dates into the index `/sitemap.xml` |
 | `lib/render.js` | the shared code: the markup, the blog text cleaner, the structured data |
 
 - The markup in `lib/render.js` is the same as in `js/courses.js`, `js/course.js` and `js/blogs.js`. Change both together.
@@ -150,7 +153,7 @@ ones load as the end of the list comes near, while the API says `hasNext` (a "Lo
 there too, for keyboards). At most `data-max` (30) courses are shown; when the API has more, a note
 at the end says how many there are, and its "View more in the app" button goes to the download
 section, since the app has every course. A link to `/courses/#courses` lands on this list once the
-page has loaded. The page is in the header, the footer and `sitemap.xml` of every page, so
+page has loaded. The page is in the header, the footer and `sitemap-pages.xml` of every page, so
 search engines can show it as its own link under the site.
 
 **On each card:** cover (16:9), video or audiobook, free lessons, category, title, Acharya,
@@ -199,10 +202,20 @@ approved blogs only, newest first. `js/blogs.js` shows them in three places:
 | `/blogs/` | `<section data-blog-list>` | every blog, newest first, with topic filters |
 | `/blogs/<slug>` | `<article data-blog-post>` | one blog, plus 3 more to read |
 
+| `/blogs/category/<topic>/` | `<section data-blog-list data-blog-topic>` | the blogs of one topic (`Deity` is `/blogs/category/deity/`), with links to the other topics |
+
 A blog's link is `/blogs/<slug>`: `_redirects` serves `/blogs/post/index.html` for it (and the Hindi page), and the page reads the slug from the address. The admin portal's "View on website" links use the old form `/blogs/post/?p=<slug>`, and links shared earlier are `/blogs/post/` plus the slug; both still work: the edge function sends them on to the clean link with a 301, and the page itself does the same if the edge function is not running.
 
 **Topics.** The API sends one of `Scripture`, `Deity`, `Festival`, `Tradition`, `Daily practice`,
 `Other`. The Hindi pages show them in Hindi (`TOPIC_HI` in `js/blogs.js`).
+Each topic that has blogs has its own page, `/blogs/category/<topic in lower case>/` (and `/hi/...` for Hindi blogs):
+own title, description, canonical link and structured data (`CollectionPage`). `/blogs/` and every topic page link to the other topics.
+The edge function (`blog-meta.js`) writes the page, `build.mjs` writes one finished file per topic in `blogs/category/_page/`,
+and `.htaccess` maps the address to it. `/blogs/category/` on its own moves to `/blogs/`.
+
+**Sitemaps.** `/sitemap.xml` is an index of three sitemaps: the pages (with the courses), the blog topics and the blogs.
+The API's blog list has no edit time, so `withBlogDates()` (in `lib/render.js`) reads each blog once for its `updatedAt`;
+that time is the `<lastmod>` of the blog, and the newest one in a topic is the `<lastmod>` of the topic. If a blog cannot be read the build stops, so a guessed date is never written.
 
 **Language.** Each blog is written in one language (`language`: `en` or `hi`). The lists follow the
 page: English pages ask the API for English blogs only, Hindi pages for Hindi blogs only
@@ -237,7 +250,7 @@ same finished pages with the same code (see "Hostinger").
 - Open Graph + Twitter tags
 - One `<h1>`, then `<h2>`/`<h3>` in order
 - `alt` text on every meaningful image, `width`/`height` set
-- Add the URL to `sitemap.xml`
+- Add the URL to `sitemap-pages.xml`
 - Add the page to the footer, and check it in both light and dark theme
 
 ## Motion and 3D
@@ -262,7 +275,7 @@ built again so that new courses and blogs get their finished page. (A new one op
    older one is kept in `.stra-backup/` on the server. In the server's `.htaccess` only the part between the
    `Stra website` lines is ours.
 4. `check.py` opens every page of the live site.
-5. `indexnow.py` tells Bing and other search engines which pages are new or changed (Google uses `sitemap.xml` instead).
+5. `indexnow.py` tells Bing and other search engines which pages are new or changed (Google uses the sitemaps instead).
    Its key is the `<key>.txt` file in the main folder; it is public by design.
 
 Hostinger's firewall blocks some of GitHub's machines, so the upload tries up to five different ones.
