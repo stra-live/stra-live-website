@@ -174,8 +174,8 @@
     var m = el('div', cls);
     if (b.cover) {
       var img = el('img');
-      // eager: the picture on top of a blog: loads first, described by the blog's title (a card's picture is only decoration)
-      img.src = b.cover; img.alt = eager ? b.title : ''; img.decoding = 'async';
+      // eager: the picture on top of a blog: loads first; every blog picture is described by the blog's title
+      img.src = b.cover; img.alt = b.title || ''; img.decoding = 'async';
       if (eager) img.setAttribute('fetchpriority', 'high'); else img.loading = 'lazy';
       img.width = eager ? 1280 : 640; img.height = eager ? 720 : 360;
       img.onerror = function () { img.remove(); m.classList.add('no-img'); };
@@ -585,7 +585,7 @@
     coverEl.textContent = '';
     if (b.cover) coverEl.appendChild(cover(b, 'blog-media', true)); else coverEl.hidden = true;
     inLang(post, b);
-    renderContent(b.content, bodyEl);
+    renderContent(b.content, bodyEl, b.title);
     // a "# Title" typed as the first line comes through as plain text: drop it when it
     // repeats the title above, otherwise show it as a heading
     var first = bodyEl.firstElementChild;
@@ -606,7 +606,7 @@
     if (b.author && authorEl) {
       authorEl.textContent = '';
       if (b.authorPhoto) {
-        var ph = el('img'); ph.src = b.authorPhoto; ph.alt = ''; ph.width = 56; ph.height = 56; ph.loading = 'lazy';
+        var ph = el('img'); ph.src = b.authorPhoto; ph.alt = b.author || ''; ph.width = 56; ph.height = 56; ph.loading = 'lazy';
         ph.onerror = function () { ph.replaceWith(el('span', 'blog-avatar', b.author.charAt(0).toUpperCase())); };
         authorEl.appendChild(ph);
       } else authorEl.appendChild(el('span', 'blog-avatar', b.author.charAt(0).toUpperCase()));
@@ -666,7 +666,7 @@
   var ALLOWED = { P: 1, BR: 1, H2: 1, H3: 1, H4: 1, UL: 1, OL: 1, LI: 1, FIGURE: 1, IMG: 1, FIGCAPTION: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, S: 1, HR: 1, SPAN: 1, MARK: 1, DIV: 1, BLOCKQUOTE: 1, A: 1, TABLE: 1, TBODY: 1, TR: 1, TH: 1, TD: 1 };
   // the only class names that get through: colours, highlights, sizes, alignment, the table's scroll box
   var RT_CLASS = /^rt-(c|hl|size)-[a-z]+$|^rt-(center|right|table)$/;
-  function renderContent(html, into) {
+  function renderContent(html, into, fallbackAlt) {
     into.textContent = '';
     var doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
     function walk(node, out) {
@@ -692,7 +692,7 @@
         if (tag === 'IMG') {
           var src = safeUrl(n.getAttribute('src') || '');
           if (!src) return;
-          e.src = src; e.alt = n.getAttribute('alt') || ''; e.loading = 'lazy'; e.decoding = 'async';
+          e.src = src; e.alt = n.getAttribute('alt') || fallbackAlt || ''; e.loading = 'lazy'; e.decoding = 'async';
         }
         walk(n, e);
         out.appendChild(e);

@@ -133,7 +133,7 @@
     var media = el('div', 'course-media');
     if (c.thumbnail) {
       var img = el('img');
-      img.src = c.thumbnail; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.src = c.thumbnail; img.alt = c.title || ''; img.loading = 'lazy'; img.decoding = 'async';
       img.width = 640; img.height = 360;
       img.onerror = function () { img.remove(); media.classList.add('no-img'); };
       media.appendChild(img);

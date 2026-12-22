@@ -193,7 +193,7 @@
     var media = el('div', 'course-media');
     if (c.image) {
       var img = el('img');
-      img.alt = ''; img.width = 640; img.height = 360; img.decoding = 'async';
+      img.alt = c.title || ''; img.width = 640; img.height = 360; img.decoding = 'async';
       img.onerror = function () { img.remove(); media.classList.add('no-img'); };
       img.src = c.image;
       media.appendChild(img);
@@ -261,7 +261,7 @@
     function letter() { return el('span', 'blog-avatar', c.acharya.charAt(0).toUpperCase()); }
     if (c.photo) {
       var ph = el('img');
-      ph.alt = ''; ph.width = 56; ph.height = 56; ph.loading = 'lazy';
+      ph.alt = c.acharya || ''; ph.width = 56; ph.height = 56; ph.loading = 'lazy';
       ph.onerror = function () { ph.replaceWith(letter()); };
       ph.src = c.photo;
       who.appendChild(ph);

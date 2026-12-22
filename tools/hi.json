@@ -1076,7 +1076,11 @@
   "Blogs on this topic": "इस विषय के ब्लॉग",
   "Read Stra's blogs on this topic: stories, meanings and simple guides from Stra's Acharyas.": "इस विषय पर Stra के ब्लॉग पढ़ें: Stra के आचार्यों से कहानियाँ, अर्थ और आसान गाइड।",
   "Stories, meanings and simple guides on this topic, from Stra's Acharyas.": "इस विषय पर Stra के आचार्यों से कहानियाँ, अर्थ और आसान गाइड।",
-  "On this website we use Google Analytics to count visits and see which pages are read. It does not collect your name or contact details, and we shorten IP addresses. It does not run if your browser sends a \"Do Not Track\" signal.": "इस वेबसाइट पर हम विज़िट गिनने और यह देखने के लिए गूगल एनालिटिक्स इस्तेमाल करते हैं कि कौन से पेज पढ़े जाते हैं। यह आपका नाम या संपर्क विवरण इकट्ठा नहीं करता, और हम IP पते छोटे कर देते हैं। अगर आपका ब्राउज़र \"डू नॉट ट्रैक\" संकेत भेजता है तो यह चलता ही नहीं।"
+  "On this website we use Google Analytics to count visits and see which pages are read. It does not collect your name or contact details, and we shorten IP addresses. It does not run if your browser sends a \"Do Not Track\" signal.": "इस वेबसाइट पर हम विज़िट गिनने और यह देखने के लिए गूगल एनालिटिक्स इस्तेमाल करते हैं कि कौन से पेज पढ़े जाते हैं। यह आपका नाम या संपर्क विवरण इकट्ठा नहीं करता, और हम IP पते छोटे कर देते हैं। अगर आपका ब्राउज़र \"डू नॉट ट्रैक\" संकेत भेजता है तो यह चलता ही नहीं।",
+  "Banner and link preview:": "बैनर और लिंक प्रीव्यू:",
+  ", Unknown artist, about 1830, British Museum collection. Public domain.": ", कलाकार का नाम पता नहीं, लगभग 1830, ब्रिटिश म्यूज़ियम का संग्रह। पब्लिक डोमेन।",
+  "Yoga blog cover:": "योग ब्लॉग का कवर:",
+  ", Company School painting, early 19th century, British Museum collection. Public domain.": ", कंपनी स्कूल की पेंटिंग, 19वीं सदी की शुरुआत, ब्रिटिश म्यूज़ियम का संग्रह। पब्लिक डोमेन।"
  },
  "keep": [
   "Ramapanchayan, Raja Ravi Varma (Lithograph)",
@@ -1126,6 +1130,8 @@
   "AI",
   "stralive.com",
   "Stra Live",
-  "Matraa Online Consultants Private Limited"
+  "Matraa Online Consultants Private Limited",
+  "Krishna Arjuna Gita",
+  "Bharadwaja"
  ]
 }

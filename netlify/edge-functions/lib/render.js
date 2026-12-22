@@ -195,7 +195,7 @@ function priceHtml(c, hi) {
 }
 function mediaHtml(c, hi, icons, badge, lazy) {
   return '<div class="course-media' + (c.image ? '' : ' no-img') + '">'
-    + (c.image ? '<img src="' + esc(c.image) + '" alt=""' + (lazy ? ' loading="lazy"' : '') + ' decoding="async" width="640" height="360">' : '')
+    + (c.image ? '<img src="' + esc(c.image) + '" alt="' + esc(c.title || '') + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async" width="640" height="360">' : '')
     + '<span class="course-type">' + svg(icons, c.audio ? 'headphones' : 'play') + (c.audio ? (hi ? 'ऑडियोबुक' : 'Audiobook') : (hi ? 'वीडियो कोर्स' : 'Video course')) + '</span>'
     + badge + '</div>';
 }
@@ -317,7 +317,7 @@ export function courseLd(c, hi) {
   };
 }
 function avatar(name, photo) {
-  return photo ? '<img src="' + esc(photo) + '" alt="" width="56" height="56" loading="lazy">' : '<span class="blog-avatar">' + esc([...name][0].toUpperCase()) + '</span>';
+  return photo ? '<img src="' + esc(photo) + '" alt="' + esc(name) + '" width="56" height="56" loading="lazy">' : '<span class="blog-avatar">' + esc([...name][0].toUpperCase()) + '</span>';
 }
 // the page of one course: buyCard(), curriculum(), acharya() and show() in js/course.js
 export function courseBody(c, hi, icons) {
@@ -450,7 +450,7 @@ function blogMeta(b, hi, long) {
 // which is the first thing seen, so it loads first and has a description (the blog's title)
 function coverHtml(b, lazy) {
   return '<div class="blog-media' + (b.cover ? '' : ' no-img') + '">'
-    + (b.cover ? '<img src="' + esc(b.cover) + '" alt="' + (lazy ? '' : esc(b.title)) + '" decoding="async"' + (lazy ? ' loading="lazy"' : ' fetchpriority="high"') + ' width="' + (lazy ? 640 : 1280) + '" height="' + (lazy ? 360 : 720) + '"' + '>' : '') + '</div>';
+    + (b.cover ? '<img src="' + esc(b.cover) + '" alt="' + esc(b.title) + '" decoding="async"' + (lazy ? ' loading="lazy"' : ' fetchpriority="high"') + ' width="' + (lazy ? 640 : 1280) + '" height="' + (lazy ? 360 : 720) + '"' + '>' : '') + '</div>';
 }
 // card() in js/blogs.js
 export function blogCard(b, hi, icons, big) {
@@ -561,7 +561,7 @@ function attrOf(attrs, name) {
   const m = attrs.match(new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s"\'>]+))', 'i'));
   return m ? decode(m[1] ?? m[2] ?? m[3] ?? '') : '';
 }
-export function cleanContent(html) {
+export function cleanContent(html, fallbackAlt) {
   const open = [];   // what is open now: { tag, out } (out: false when the tag itself is not written)
   let out = '', dropping = '', depth = 0;
   const close = (o) => { if (o.out) out += '</' + o.out + '>'; };
@@ -591,7 +591,7 @@ export function cleanContent(html) {
     if (RT_CLASS.test(cls)) extra += ' class="' + cls + '"';
     if (tag === 'img') {
       const src = safeUrl(attrOf(attrs, 'src'));
-      if (src) out += '<img' + extra + ' src="' + esc(src) + '" alt="' + esc(attrOf(attrs, 'alt')) + '" loading="lazy" decoding="async">';
+      if (src) out += '<img' + extra + ' src="' + esc(src) + '" alt="' + esc(attrOf(attrs, 'alt') || fallbackAlt || '') + '" loading="lazy" decoding="async">';
       continue;
     }
     if (VOID.has(tag)) { out += '<' + tag + extra + '>'; continue; }
@@ -627,7 +627,7 @@ const plain = (html) => html.replace(/<[^>]*>/g, '').trim();
 // showPost() and showMore() in js/blogs.js, written into blogs/post/index.html
 export function blogPage(html, b, others, hi) {
   const icons = iconsOf(html), lang = langAttr(b, hi), ui = hi ? 'hi' : 'en';
-  let body = cleanContent(b.content);
+  let body = cleanContent(b.content, b.title);
   // a "# Title" typed as the first line: dropped when it repeats the title, else a heading
   const typed = body.match(/^\s*<p>\s*#{1,3}\s+([^<]+)<\/p>/);
   if (typed) {

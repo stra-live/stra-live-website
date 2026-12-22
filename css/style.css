@@ -110,6 +110,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .section-head h2 { font-family: var(--font-display); font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 14px 0 14px; }
 .section-head h2 em { font-style: italic; color: var(--brand-2); }
 .section-head p { color: var(--muted); font-size: 1.08rem; }
+/* inner pages: the page title (h1) must clearly stand above the section headings (h2) */
+body:has(.page-hero) .section-head h2 { font-size: clamp(1.65rem, 3.3vw, 2.45rem); }
 .center { text-align: center; margin-inline: auto; }
 .center .eyebrow::after { content: ""; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
 
@@ -1354,7 +1356,7 @@ main .section-head { translate: 0 var(--par, 0px); }
 .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .course, .course-skel { min-width: 0; }
 /* home page: the last, shorter row of cards sits in the middle instead of leaning left */
-[data-courses="featured"] .course-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+[data-courses="featured"] .course-grid { display: flex; flex-wrap: wrap; justify-content: flex-start; }
 [data-courses="featured"] .course, [data-courses="featured"] .course-skel { flex: 0 1 calc((100% - 40px) / 3); }
 [data-courses="featured"] .course-empty { flex: 1 1 100%; }
 .course-link {
